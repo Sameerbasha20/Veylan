@@ -11,7 +11,6 @@ const menus = [
   { key: 'services', label: 'Services', to: '/services' },
   { key: 'industries', label: 'Industries', to: '/industries' },
   { key: 'company', label: 'About', to: '/about' },
-  { key: 'pricing', label: 'Pricing', to: '/pricing' },
   { key: 'insights', label: 'Insights', to: '/insights' },
 ];
 
@@ -103,7 +102,7 @@ export default function Header() {
 
             <div className="nx-actions">
               <Link to="/contact?topic=quote" className="nx-btn ghost">Get a quote</Link>
-              <Link to="/contact" className="nx-btn primary">Talk to an expert <Icon name="arrowUpRight" size={15} /></Link>
+              <Link to="/pricing" className="nx-btn primary">Pricing <Icon name="arrowUpRight" size={15} /></Link>
               <button type="button" className="nx-burger" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen((o) => !o)}>
                 <span /><span />
               </button>
@@ -257,7 +256,7 @@ function MobileMenu({ onClose }) {
         ))}
       </ul>
       <div className="nx-mobile-cta">
-        <Link to="/contact" className="nx-btn primary" onClick={onClose}>Talk to an expert</Link>
+        <Link to="/pricing" className="nx-btn primary" onClick={onClose}>Pricing</Link>
         <Link to="/contact?topic=quote" className="nx-btn ghost" onClick={onClose}>Get a quote</Link>
         <a className="nx-mobile-phone" href={`tel:${company.supportPhone.replace(/[^+\d]/g, '')}`}><Icon name="phone" size={16} /> 24/7 support {company.supportPhone}</a>
       </div>
