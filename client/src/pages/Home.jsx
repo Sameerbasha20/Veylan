@@ -113,9 +113,6 @@ function WhoWeAre() {
             className="why-statement"
             text="We are an IT consulting and managed services partner for organizations that cannot afford downtime, security gaps or technology that holds them back."
           />
-          <Reveal as="p" className="lead who-lead" delay={0.1}>
-            Our team works as an extension of yours. We take responsibility for the full environment, explain decisions in plain terms and measure ourselves on one thing: technology that lets your people do their best work.
-          </Reveal>
           <Reveal delay={0.15}>
             <Link to="/about" className="text-link">More about Veylan Systems <Icon name="arrow" size={16} /></Link>
           </Reveal>

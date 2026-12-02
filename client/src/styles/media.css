@@ -71,3 +71,12 @@
   .cta-band { padding: 44px 28px; }
   .cta-section, .home .cta-section { padding: 16px 0 56px; }
 }
+
+/* Breathing room after the last stacked service card */
+.stack { padding-bottom: 72px; }
+
+/* Challenges: tighter */
+.section.problems { padding: 88px 0 96px; }
+.problems .section-head { margin-bottom: 40px; }
+.problems .flip { height: 290px; }
+.problems .h2 { font-size: clamp(34px, 4.2vw, 56px); }
