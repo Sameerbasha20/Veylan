@@ -9,15 +9,21 @@ const API_URL = process.env.SITE_API_URL || 'https://veylan-api.onrender.com';
 /** Insight slugs: live list from the API when reachable, otherwise the seed articles. */
 async function insightSlugs() {
   try {
-    const res = await fetch(`${API_URL}/api/insights`, { signal: AbortSignal.timeout(8000) });
+    const res = await fetch(`${API_URL}/api/insights`, { signal: AbortSignal.timeout(20000) });
     if (res.ok) {
       const data = await res.json();
-      const list = Array.isArray(data) ? data : data.articles || [];
+      const list = Array.isArray(data) ? data : data.items || data.articles || [];
       if (list.length) return list.map((a) => ({ slug: a.slug, date: a.date }));
     }
   } catch { /* fall back to the seed file */ }
-  const seed = JSON.parse(readFileSync(new URL('../server/src/seed-insights.json', import.meta.url), 'utf8'));
-  return seed.map((a) => ({ slug: a.slug, date: a.date }));
+  // The seed file is only present in the full repo (Vercel uploads the client folder alone).
+  try {
+    const seed = JSON.parse(readFileSync(new URL('../server/src/seed-insights.json', import.meta.url), 'utf8'));
+    return seed.map((a) => ({ slug: a.slug, date: a.date }));
+  } catch {
+    console.warn('[sitemap] Article list unavailable; sitemap will list pages and services only.');
+    return [];
+  }
 }
 
 /** Adds absolute share-image URLs to index.html and writes sitemap.xml and robots.txt into the build. */
