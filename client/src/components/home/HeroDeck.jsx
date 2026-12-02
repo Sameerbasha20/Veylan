@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { featuredServices as services } from '../../content/site.js';
+import { featuredServices as services, stock } from '../../content/site.js';
 import Icon from '../Icon.jsx';
 
 /**
@@ -61,7 +61,8 @@ export default function HeroDeck({ scrollSpread }) {
             >
               <Link to={`/services/${s.slug}`} className="deck-link" onFocus={() => !compact && setHovered(i)} onBlur={() => setHovered(null)}>
                 <div className="deck-art" aria-hidden="true">
-                  <span className="art" />
+                  {stock.serviceArt[s.slug] && <img className="deck-photo" src={stock.serviceArt[s.slug]} alt="" loading="eager" />}
+                  <span className="art art-tint" />
                   <span className="deck-icon"><Icon name={s.icon} size={30} stroke={1.6} /></span>
                 </div>
                 <div className="deck-body">

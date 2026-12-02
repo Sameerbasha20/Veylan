@@ -35,22 +35,20 @@ export default function ClientStories() {
         </div>
 
         <div className="stories-grid">
-          <Reveal className="case-card" y={50}>
-            <div className="case-img">
-              <img src={caseStudy.image} alt="" loading="lazy" />
-              <span className="case-label">{caseStudy.label}</span>
-              <SampleTag className="on-img" />
-            </div>
-            <div className="case-body">
-              <p className="case-client">{caseStudy.client}</p>
-              <h3>{caseStudy.title}</h3>
-              <div className="case-cols">
-                <div><p className="mini-label">Challenge</p><p>{caseStudy.challenge}</p></div>
-                <div><p className="mini-label">Approach</p><p>{caseStudy.approach}</p></div>
+          <Reveal className="case-card case-photo" y={50}>
+            <img className="case-bg" src={caseStudy.image} alt="" loading="lazy" />
+            <div className="case-over">
+              <div className="case-tags">
+                <span className="case-label">{caseStudy.label}</span>
+                <SampleTag />
               </div>
-              <ul className="case-outcomes">
-                {caseStudy.outcomes.map((o) => <li key={o}><Icon name="check" size={15} stroke={2.4} /> {o}</li>)}
-              </ul>
+              <div className="case-main">
+                <p className="case-client">{caseStudy.client}</p>
+                <h3>{caseStudy.title}</h3>
+                <ul className="case-outcomes">
+                  {caseStudy.outcomes.map((o) => <li key={o}><Icon name="check" size={15} stroke={2.4} /> {o}</li>)}
+                </ul>
+              </div>
             </div>
           </Reveal>
 

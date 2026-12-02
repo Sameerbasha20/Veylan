@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { featuredServices as services, serviceHighlights, serviceHome, stock } from '../../content/site.js';
-import { serviceVisual } from '../Visuals.jsx';
 import Icon from '../Icon.jsx';
 
 function StackCard({ s, i, n, progress }) {
@@ -18,7 +17,6 @@ function StackCard({ s, i, n, progress }) {
   const scale = useTransform(progress, [start, 1], [1, last ? 1 : targetScale], { clamp: true });
   const dim = useTransform(progress, [start, end], [0, last ? 0 : 0.18], { clamp: true });
   const artScale = useTransform(scrollYProgress, [0, 1], [1.25, 1]);
-  const Visual = serviceVisual[s.slug];
 
   return (
     <div className="stack-slot" ref={cardRef}>
@@ -44,7 +42,6 @@ function StackCard({ s, i, n, progress }) {
             {stock.serviceArt[s.slug] && <img className="stack-photo" src={stock.serviceArt[s.slug]} alt="" loading="lazy" />}
             <span className="art art-tint" />
           </motion.div>
-          <div className="stack-visual">{Visual && <Visual />}</div>
         </div>
         <motion.span className="stack-dim" style={{ opacity: dim }} aria-hidden="true" />
       </motion.article>
