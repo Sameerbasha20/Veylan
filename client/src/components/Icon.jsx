@@ -79,7 +79,13 @@ const paths = {
     </>
   ),
   spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />,
-  play: <path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" />,
+  linkedin: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="3.5" />
+      <path d="M8 10.5V16M8 7.6v.1M11.5 16v-3.2c0-1.4 1-2.3 2.2-2.3s2 .9 2 2.3V16M11.5 10.5V16" />
+    </>
+  ),
+  play:<path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" />,
   quote: <path d="M9.5 7C6.5 8 5 10.5 5 13.5V17h5v-5H7.6c.3-1.8 1.2-3 2.9-3.7L9.5 7Zm9 0c-3 1-4.5 3.5-4.5 6.5V17h5v-5h-2.4c.3-1.8 1.2-3 2.9-3.7L18.5 7Z" fill="currentColor" stroke="none" />,
   database: (
     <>
