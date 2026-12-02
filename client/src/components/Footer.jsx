@@ -4,19 +4,22 @@ import Icon from './Icon.jsx';
 
 const tel = (n) => `tel:${n.replace(/[^+\d]/g, '')}`;
 
+// Short column headings so the footer stays on one compact row
+const groupLabels = ['Managed IT', 'Security', 'Consulting'];
+
 const companyLinks = [
   ['/about', 'About us'],
   ['/industries', 'Industries'],
   ['/pricing', 'Pricing'],
   ['/about#partners', 'Partners'],
-  ['/contact', 'Contact'],
+  ['/insights', 'Insights'],
 ];
 
 const supportLinks = [
   ['/support', 'Client support'],
   [company.portalUrl, 'Client portal', true],
-  ['/insights', 'Insights'],
   ['/faq', 'FAQ'],
+  ['/contact', 'Contact'],
 ];
 
 export default function Footer() {
@@ -24,70 +27,53 @@ export default function Footer() {
   return (
     <footer className="ft">
       <div className="container">
-        <div className="ft-top">
+        <div className="ft-main">
           <div className="ft-brand">
             <Link to="/" aria-label="Veylan Systems home">
-              <img className="ft-logo" src="/brand/logo-white.png" alt="Veylan Systems" width="210" height="104" />
+              <img className="ft-logo" src="/brand/logo-white.png" alt="Veylan Systems" width="150" height="74" />
             </Link>
-            <p>{company.tagline} One accountable team for your devices, cloud, security and IT strategy.</p>
-            <div className="ft-brand-actions">
-              <Link to="/contact" className="btn btn-primary">Talk to an expert <Icon name="arrow" size={16} /></Link>
-              <a className="ft-social" href={company.linkedin} target="_blank" rel="noreferrer" aria-label="Veylan Systems on LinkedIn"><Icon name="linkedin" size={20} /></a>
+            <p>Managed IT, cybersecurity and cloud for growing businesses.</p>
+            <ul className="ft-contact">
+              <li><Icon name="phone" size={15} /><a href={tel(company.supportPhone)}>{company.supportPhone}</a><small>24/7</small></li>
+              <li><Icon name="mail" size={15} /><a href={`mailto:${company.email}`}>{company.email}</a></li>
+              <li><Icon name="pin" size={15} /><span>{company.location}</span></li>
+            </ul>
+          </div>
+
+          <nav className="ft-links" aria-label="Footer">
+            {serviceGroups.map((g, i) => (
+              <div key={g.title} className="ft-col">
+                <h4 title={g.title}>{groupLabels[i] || g.title}</h4>
+                <ul>
+                  {g.slugs.map((slug) => (
+                    <li key={slug}><Link to={`/services/${slug}`}>{serviceBySlug[slug].title}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="ft-col">
+              <h4>Company</h4>
+              <ul>{companyLinks.map(([to, label]) => <li key={label}><Link to={to}>{label}</Link></li>)}</ul>
             </div>
-          </div>
-
-          <div className="ft-contact-cards">
-            <a className="ft-card" href={tel(company.supportPhone)}>
-              <span className="ft-card-icon"><Icon name="phone" size={20} /></span>
-              <span><small>24/7 critical support</small><strong>{company.supportPhone}</strong></span>
-            </a>
-            <a className="ft-card" href={`mailto:${company.email}`}>
-              <span className="ft-card-icon"><Icon name="mail" size={20} /></span>
-              <span><small>Email us</small><strong>{company.email}</strong></span>
-            </a>
-            <Link className="ft-card" to="/contact">
-              <span className="ft-card-icon"><Icon name="pin" size={20} /></span>
-              <span><small>Visit us</small><strong>{company.address}</strong></span>
-            </Link>
-          </div>
-        </div>
-
-        <nav className="ft-links" aria-label="Footer">
-          {serviceGroups.map((g) => (
-            <div key={g.title} className="ft-col">
-              <h4>{g.title}</h4>
+            <div className="ft-col">
+              <h4>Support</h4>
               <ul>
-                {g.slugs.map((slug) => (
-                  <li key={slug}><Link to={`/services/${slug}`}>{serviceBySlug[slug].title}</Link></li>
+                {supportLinks.map(([to, label, external]) => (
+                  <li key={label}>{external ? <a href={to}>{label}</a> : <Link to={to}>{label}</Link>}</li>
                 ))}
               </ul>
             </div>
-          ))}
-          <div className="ft-col">
-            <h4>Company</h4>
-            <ul>{companyLinks.map(([to, label]) => <li key={label}><Link to={to}>{label}</Link></li>)}</ul>
-          </div>
-          <div className="ft-col">
-            <h4>Support</h4>
-            <ul>
-              {supportLinks.map(([to, label, external]) => (
-                <li key={label}>{external ? <a href={to}>{label}</a> : <Link to={to}>{label}</Link>}</li>
-              ))}
-              <li className="ft-hours"><Icon name="clock" size={14} /> {company.hours}</li>
-            </ul>
-          </div>
-        </nav>
+          </nav>
+        </div>
 
         <div className="ft-bottom">
-          <span className="ft-copy">
-            <img src="/brand/mark-white.png" alt="" width="30" height="14" />
-            © {new Date().getFullYear()} Veylan Systems. All rights reserved.
-          </span>
+          <span className="ft-copy">© {new Date().getFullYear()} Veylan Systems. All rights reserved.</span>
           <span className="ft-legal">
-            <Link to="/privacy">Privacy policy</Link>
-            <Link to="/terms">Terms of use</Link>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
+            <a className="ft-social" href={company.linkedin} target="_blank" rel="noreferrer" aria-label="Veylan Systems on LinkedIn"><Icon name="linkedin" size={17} /></a>
             <button type="button" className="ft-top-btn" onClick={toTop} aria-label="Back to top">
-              Back to top <span><Icon name="arrow" size={14} className="up" /></span>
+              <Icon name="arrow" size={14} className="up" />
             </button>
           </span>
         </div>
