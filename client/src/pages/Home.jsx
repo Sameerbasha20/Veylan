@@ -49,8 +49,8 @@ export default function Home() {
       <Industries />
       <CtaBand
         title="Let's talk about your IT."
-        text="Book a consultation with our team. We'll review your current environment and outline practical next steps, in writing and with no obligation."
-        label="Book a consultation"
+        text="Speak with our team. We'll review your current environment and outline practical next steps, in writing and with no obligation."
+        label="Talk to an expert"
       />
     </div>
   );
@@ -83,7 +83,7 @@ function Hero() {
           Veylan Systems designs, secures and supports the technology growing organizations rely on, from everyday help desk support to cloud, cybersecurity and long-term IT strategy.
         </motion.p>
         <motion.div className="hero-actions center" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.75, ease }}>
-          <Link to="/contact" className="btn btn-primary btn-lg">Book a consultation <Icon name="arrow" size={18} /></Link>
+          <Link to="/contact" className="btn btn-primary btn-lg">Talk to an expert <Icon name="arrow" size={18} /></Link>
           <button type="button" className="btn btn-outline-light btn-lg watch-btn" onClick={() => setVideoOpen(true)}>
             <span className="play-dot"><Icon name="play" size={14} /></span> Watch the overview
           </button>

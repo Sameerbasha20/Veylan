@@ -85,7 +85,7 @@ export default function ProcessTrack({ heading }) {
           >
             <img src="/brand/mark-white.png" alt="" width="64" height="31" />
             <h3>Most clients are fully set up within a month.</h3>
-            <Link to="/contact" className="btn btn-white">Book a consultation <Icon name="arrow" size={17} /></Link>
+            <Link to="/contact" className="btn btn-white">Talk to an expert <Icon name="arrow" size={17} /></Link>
           </motion.article>
         </motion.div>
       </div>

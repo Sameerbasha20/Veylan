@@ -217,7 +217,7 @@ export default function ServiceDetail() {
             <StaggerItem>
               <Link to="/contact" className="ready-card primary">
                 <Icon name="spark" size={22} />
-                <strong>Book a consultation</strong>
+                <strong>Talk to an expert</strong>
                 <span>30 minutes, then a written summary of what to fix first.</span>
               </Link>
             </StaggerItem>
