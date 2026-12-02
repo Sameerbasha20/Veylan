@@ -1,0 +1,135 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { useSeo } from '../hooks/useSeo.js';
+import { categories, fetchArticles } from '../content/insights.js';
+import PageHero from '../components/PageHero.jsx';
+import CtaBand from '../components/CtaBand.jsx';
+import Icon from '../components/Icon.jsx';
+import { Reveal } from '../components/motion.jsx';
+
+const ease = [0.22, 1, 0.36, 1];
+const categoryIcon = { Security: 'shield', Cloud: 'cloud', 'Managed IT': 'server', Strategy: 'compass' };
+
+export function formatDate(iso) {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+export function ArticleCard({ a, i }) {
+  return (
+    <Link to={`/insights/${a.slug}`} className={`article-card tone-${i % 6}`}>
+      <div className="article-card-top">
+        <span className="art" aria-hidden="true" />
+        <span className="article-chip"><Icon name={categoryIcon[a.category]} size={14} /> {a.category}</span>
+      </div>
+      <div className="article-card-body">
+        <span className="article-meta">{formatDate(a.date)} · {a.minutes} min read</span>
+        <h3>{a.title}</h3>
+        <p>{a.excerpt}</p>
+        <span className="card-link">Read article <Icon name="arrow" size={16} /></span>
+      </div>
+    </Link>
+  );
+}
+
+export default function Insights() {
+  useSeo({
+    title: 'Insights: Practical IT Advice for Growing Businesses, Veylan Systems',
+    description: 'Plain-language articles on security, cloud, managed IT and IT planning from the Veylan Systems team.',
+  });
+  const [cat, setCat] = useState('All');
+  const [articles, setArticles] = useState(null); // null = loading
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    fetchArticles().then(setArticles).catch((e) => setError(e.message));
+  }, []);
+
+  const list = articles || [];
+  const featured = list.find((a) => a.featured) || list[0];
+  const rest = list.filter((a) => a !== featured);
+  const shown = cat === 'All' ? rest : list.filter((a) => a.category === cat);
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Insights"
+        title="Practical IT advice, *without the jargon.*"
+        sub="Short, plain-language articles on security, cloud and running IT well, written for owners and office managers rather than IT specialists."
+        compact
+      />
+
+      {error && (
+        <section className="section"><div className="container"><p className="form-alert">{error} Please refresh the page.</p></div></section>
+      )}
+      {articles === null && !error && (
+        <section className="section"><div className="container insights-loading"><span className="spinner dark" /> Loading articles...</div></section>
+      )}
+      {articles && articles.length === 0 && (
+        <section className="section"><div className="container center"><p className="lead">New articles are on their way. Check back soon.</p></div></section>
+      )}
+
+      {featured && (
+      <section className="section insights-featured">
+        <div className="container">
+          <Reveal y={50}>
+            <Link to={`/insights/${featured.slug}`} className="featured-article tone-0">
+              <div className="featured-art">
+                <span className="art" aria-hidden="true" />
+                <span className="article-chip"><Icon name={categoryIcon[featured.category]} size={14} /> {featured.category}</span>
+                <span className="featured-label">Featured</span>
+              </div>
+              <div className="featured-body">
+                <span className="article-meta">{formatDate(featured.date)} · {featured.minutes} min read</span>
+                <h2>{featured.title}</h2>
+                <p>{featured.excerpt}</p>
+                <span className="btn btn-primary">Read article <Icon name="arrow" size={17} /></span>
+              </div>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+      )}
+
+      {rest.length > 0 && (
+      <section className="section section-mist insights-list">
+        <div className="container">
+          <div className="insights-toolbar">
+            <Reveal as="h2" className="h2">Latest articles</Reveal>
+            <div className="faq-tabs" role="tablist" aria-label="Filter articles by topic">
+              {categories.map((c) => (
+                <button key={c} role="tab" aria-selected={cat === c} className={`faq-tab ${cat === c ? 'on' : ''}`} onClick={() => setCat(c)}>
+                  {cat === c && <motion.span layoutId="insight-tab-bg" className="faq-tab-bg" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+                  <span className="faq-tab-label">{c}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <motion.div className="articles-grid" layout>
+            <AnimatePresence mode="popLayout">
+              {shown.map((a, i) => (
+                <motion.div
+                  key={a.slug}
+                  layout
+                  initial={{ opacity: 0, y: 40, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
+                  transition={{ duration: 0.5, delay: i * 0.05, ease }}
+                >
+                  <ArticleCard a={a} i={list.indexOf(a)} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+          {shown.length === 0 && <p className="lead insights-empty">No articles in this topic yet.</p>}
+        </div>
+      </section>
+      )}
+
+      <CtaBand
+        title="Want advice for your own setup?"
+        text="Articles only go so far. In a free 30-minute review we'll look at your actual systems and tell you what we'd fix first."
+      />
+    </>
+  );
+}

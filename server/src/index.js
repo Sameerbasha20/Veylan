@@ -1,0 +1,231 @@
+import express from 'express';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import cookieParser from 'cookie-parser';
+import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { createEnquiry, listEnquiries, getEnquiry, updateEnquiry, deleteEnquiry, stats, STATUSES } from './db.js';
+import {
+  ARTICLE_CATEGORIES, ARTICLE_STATUSES, listArticles, getArticle, getPublishedArticleBySlug,
+  slugTaken, createArticle, updateArticle, deleteArticle,
+} from './db.js';
+import { checkCredentials, issueSession, clearSession, readSession, requireAdmin } from './auth.js';
+import { sendEnquiryEmails } from './mail.js';
+
+const app = express();
+const PORT = Number(process.env.PORT || 4000);
+const here = dirname(fileURLToPath(import.meta.url));
+const clientDist = resolve(here, '../../client/dist');
+
+app.set('trust proxy', 1);
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+        imgSrc: ["'self'", 'data:'],
+        scriptSrc: ["'self'"],
+        connectSrc: ["'self'"],
+      },
+    },
+  }),
+);
+app.use(express.json({ limit: '50kb' }));
+app.use(cookieParser());
+
+// ---------- Public API ----------
+
+const SERVICES = ['Managed IT', 'Help desk', 'Cybersecurity', 'Backup and recovery', 'Cloud and Microsoft 365', 'Compliance', 'IT strategy', 'Software and automation', 'Not sure yet'];
+const TEAM_SIZES = ['1 to 9', '10 to 50', '51 to 200', '201 to 500', '500+'];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_RE = /^[+()\d\s.-]{7,20}$/;
+
+function validateEnquiry(body = {}) {
+  const errors = {};
+  const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  const data = {
+    name: str(body.name, 120),
+    email: str(body.email, 200).toLowerCase(),
+    phone: str(body.phone, 30),
+    company: str(body.company, 160),
+    teamSize: str(body.teamSize, 20),
+    interests: Array.isArray(body.interests) ? body.interests.filter((i) => SERVICES.includes(i)) : [],
+    message: str(body.message, 4000),
+    source: str(body.source, 200),
+  };
+  if (!data.name) errors.name = 'Please tell us your name.';
+  if (!EMAIL_RE.test(data.email)) errors.email = 'Please enter a valid email address.';
+  if (data.phone && !PHONE_RE.test(data.phone)) errors.phone = "That doesn't look like a valid phone number.";
+  if (!data.company) errors.company = 'Please add your company name.';
+  if (!TEAM_SIZES.includes(data.teamSize)) errors.teamSize = 'Please choose a team size.';
+  if (body.consent !== true) errors.consent = 'Please tick the box so we can reply.';
+  return { data, errors };
+}
+
+const enquiryLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: true, legacyHeaders: false,
+  message: { error: 'Too many requests. Please try again in a few minutes, or email hello@veylan.com.' } });
+
+app.post('/api/enquiries', enquiryLimiter, async (req, res) => {
+  // Honeypot: real people never fill the hidden "website" field.
+  if (req.body?.website) return res.status(201).json({ ok: true });
+  const { data, errors } = validateEnquiry(req.body);
+  if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the highlighted fields.', fields: errors });
+  try {
+    const enquiry = createEnquiry(data);
+    sendEnquiryEmails(enquiry).catch(() => {});
+    res.status(201).json({ ok: true, id: enquiry.id });
+  } catch (err) {
+    console.error('[enquiries] save failed', err);
+    res.status(500).json({ error: 'Something went wrong on our side. Please try again, or email us at hello@veylan.com.' });
+  }
+});
+
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
+// ---------- Admin API ----------
+
+const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false,
+  message: { error: 'Too many sign-in attempts. Please wait 15 minutes.' } });
+
+app.post('/api/admin/login', loginLimiter, (req, res) => {
+  const { email = '', password = '' } = req.body || {};
+  if (!checkCredentials(email, password)) return res.status(401).json({ error: 'That email and password combination is not right.' });
+  issueSession(res, String(email).trim().toLowerCase());
+  res.json({ ok: true, email: String(email).trim().toLowerCase() });
+});
+
+app.post('/api/admin/logout', (_req, res) => {
+  clearSession(res);
+  res.json({ ok: true });
+});
+
+app.get('/api/admin/me', (req, res) => {
+  const s = readSession(req);
+  if (!s) return res.status(401).json({ error: 'Not signed in.' });
+  res.json({ email: s.sub });
+});
+
+app.get('/api/admin/stats', requireAdmin, (_req, res) => res.json(stats()));
+
+app.get('/api/admin/enquiries', requireAdmin, (req, res) => {
+  res.json({ items: listEnquiries({ status: req.query.status, q: String(req.query.q || '').slice(0, 100) }), statuses: STATUSES });
+});
+
+const csvCell = (v) => {
+  let s = Array.isArray(v) ? v.join('; ') : String(v ?? '');
+  if (/^[=+\-@]/.test(s)) s = "'" + s; // avoid spreadsheet formula injection
+  return `"${s.replace(/"/g, '""')}"`;
+};
+
+app.get('/api/admin/enquiries.csv', requireAdmin, (_req, res) => {
+  const cols = ['id', 'created_at', 'status', 'name', 'email', 'phone', 'company', 'team_size', 'interests', 'message', 'notes', 'source'];
+  const rows = listEnquiries().map((e) => cols.map((c) => csvCell(e[c])).join(','));
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="veylan-enquiries-${new Date().toISOString().slice(0, 10)}.csv"`);
+  res.send([cols.join(','), ...rows].join('\n'));
+});
+
+app.get('/api/admin/enquiries/:id', requireAdmin, (req, res) => {
+  const e = getEnquiry(Number(req.params.id));
+  if (!e) return res.status(404).json({ error: 'Not found.' });
+  res.json(e);
+});
+
+app.patch('/api/admin/enquiries/:id', requireAdmin, (req, res) => {
+  const { status, notes } = req.body || {};
+  if (status && !STATUSES.includes(status)) return res.status(400).json({ error: 'Unknown status.' });
+  const e = updateEnquiry(Number(req.params.id), { status, notes });
+  if (!e) return res.status(404).json({ error: 'Not found.' });
+  res.json(e);
+});
+
+app.delete('/api/admin/enquiries/:id', requireAdmin, (req, res) => {
+  if (!deleteEnquiry(Number(req.params.id))) return res.status(404).json({ error: 'Not found.' });
+  res.json({ ok: true });
+});
+
+// ---------- Insights ----------
+
+app.get('/api/insights', (_req, res) => {
+  res.json({ items: listArticles({ publishedOnly: true }), categories: ARTICLE_CATEGORIES });
+});
+
+app.get('/api/insights/:slug', (req, res) => {
+  const a = getPublishedArticleBySlug(String(req.params.slug));
+  if (!a) return res.status(404).json({ error: 'Article not found.' });
+  res.json(a);
+});
+
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function validateArticle(body = {}, id = 0) {
+  const errors = {};
+  const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  const a = {
+    title: str(body.title, 160),
+    slug: str(body.slug, 120).toLowerCase(),
+    category: str(body.category, 40),
+    excerpt: str(body.excerpt, 320),
+    body: typeof body.body === 'string' ? body.body.replace(/\r\n/g, '\n').trim().slice(0, 60000) : '',
+    date: str(body.date, 10),
+    featured: body.featured === true,
+    status: str(body.status, 20) || 'draft',
+  };
+  if (!a.title) errors.title = 'Add a title.';
+  if (!SLUG_RE.test(a.slug)) errors.slug = 'Use lowercase letters, numbers and hyphens only.';
+  else if (slugTaken(a.slug, id)) errors.slug = 'Another article already uses this web address.';
+  if (!ARTICLE_CATEGORIES.includes(a.category)) errors.category = 'Choose a category.';
+  if (!a.excerpt) errors.excerpt = 'Add a short summary.';
+  if (!a.body) errors.body = 'The article needs some text.';
+  if (!DATE_RE.test(a.date) || Number.isNaN(Date.parse(a.date))) errors.date = 'Choose a valid date.';
+  if (!ARTICLE_STATUSES.includes(a.status)) errors.status = 'Choose draft or published.';
+  return { a, errors };
+}
+
+app.get('/api/admin/insights', requireAdmin, (_req, res) => {
+  res.json({ items: listArticles(), categories: ARTICLE_CATEGORIES, statuses: ARTICLE_STATUSES });
+});
+
+app.get('/api/admin/insights/:id', requireAdmin, (req, res) => {
+  const a = getArticle(Number(req.params.id));
+  if (!a) return res.status(404).json({ error: 'Not found.' });
+  res.json(a);
+});
+
+app.post('/api/admin/insights', requireAdmin, (req, res) => {
+  const { a, errors } = validateArticle(req.body);
+  if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the highlighted fields.', fields: errors });
+  res.status(201).json(createArticle(a));
+});
+
+app.put('/api/admin/insights/:id', requireAdmin, (req, res) => {
+  const id = Number(req.params.id);
+  if (!getArticle(id)) return res.status(404).json({ error: 'Not found.' });
+  const { a, errors } = validateArticle(req.body, id);
+  if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the highlighted fields.', fields: errors });
+  res.json(updateArticle(id, a));
+});
+
+app.delete('/api/admin/insights/:id', requireAdmin, (req, res) => {
+  if (!deleteArticle(Number(req.params.id))) return res.status(404).json({ error: 'Not found.' });
+  res.json({ ok: true });
+});
+
+app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found.' }));
+
+// ---------- Static client (production) ----------
+
+if (existsSync(clientDist)) {
+  app.use(express.static(clientDist, { maxAge: '1h', index: false }));
+  app.get(/.*/, (_req, res) => res.sendFile(resolve(clientDist, 'index.html')));
+}
+
+app.listen(PORT, () => {
+  console.log(`[api] Veylan server on http://localhost:${PORT}`);
+  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) console.warn('[api] ADMIN_EMAIL / ADMIN_PASSWORD not set: admin sign-in is disabled.');
+});

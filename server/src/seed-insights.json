@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "signs-you-have-outgrown-your-it",
+    "title": "Five signs your business has outgrown its IT setup",
+    "category": "Managed IT",
+    "excerpt": "The setup that worked for eight people starts to creak at thirty. Here is what that looks like, and what to do about it.",
+    "body": "Most small businesses never plan their IT. It grows one laptop, one password and one subscription at a time. That works for a while, until it suddenly doesn’t. These are the signs we see most often when a business has quietly outgrown what it has.\n\n## 1. One person holds all the passwords\n\nIf the admin logins live in one person’s head or notebook, the business is one resignation away from being locked out of its own systems. Passwords belong in a shared, secure vault that the business owns.\n\n## 2. New starters wait days for a working laptop\n\nWhen onboarding means someone digging out an old machine and setting it up between other jobs, it is a sign the process lives in nobody’s job description. A new hire should have email, accounts and a ready laptop on their first morning.\n\n## 3. The same problem keeps coming back\n\nRestarting the router every afternoon is a workaround, not a fix. Repeat problems usually have one cause that nobody has had time to find.\n\n## 4. Nobody can say whether the backups work\n\nHaving backups and being able to restore from them are two different things. If nobody has tested a restore recently, you don’t yet know which one you have.\n\n## 5. You pay several companies and none of them owns the problem\n\nInternet provider, software vendor, the freelancer who set up the server: when something breaks, each one points at the others. One accountable partner removes that back and forth.\n\nIf two or more of these sound familiar, it is probably time for a proper review. It doesn’t have to mean a big project. Usually it means fixing a handful of things in the right order.",
+    "date": "2026-12-01",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "slug": "fake-invoice-emails",
+    "title": "The fake invoice is still the attack that works",
+    "category": "Security",
+    "excerpt": "No hacking skills needed: just a convincing email and a changed bank account number. How it happens, and the simple checks that stop it.",
+    "body": "Some of the most expensive attacks on small businesses involve no malware at all. Someone sends an email that looks like it comes from a real supplier, saying their bank details have changed. The next invoice gets paid into the wrong account.\n\n## Why it works\n\nThe emails are often sent from an account that really belongs to the supplier, after the attacker has stolen their password. The tone is right, the invoice looks normal, and it arrives when a payment is expected anyway.\n\n## The checks that stop it\n\n- Never change payment details based on an email alone. Call the supplier on a number you already have, not one in the message.\n- Turn on two-step sign-in for every email account, so a stolen password isn’t enough to get in.\n- Set up email authentication (SPF, DKIM and DMARC) so nobody can easily send email pretending to be your business.\n- Use email filtering that flags lookalike senders and new external contacts.\n- Train the people who pay invoices to slow down when something feels urgent.\n\nNone of these steps is expensive. Together, they close the gap that most of these attacks rely on.",
+    "date": "2026-11-24",
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "slug": "microsoft-365-backup",
+    "title": "Is your Microsoft 365 data really backed up?",
+    "category": "Cloud",
+    "excerpt": "Moving to the cloud doesn’t automatically mean your files and email are backed up the way you think. Here is the difference that matters.",
+    "body": "A common assumption is that once email and files are in Microsoft 365 or Google Workspace, backups are taken care of. The service is very reliable, but reliability and backup are not the same thing.\n\n## What the provider looks after\n\nMicrosoft and Google keep their services running and protect against their own hardware failing. They also keep deleted items for a limited time, so recently deleted files can often be recovered.\n\n## What is still up to you\n\nIf a file is deleted and nobody notices until after the retention period, or ransomware encrypts files that then sync to the cloud, or a departing employee removes data on the way out, you need a copy that sits outside the service.\n\n## What a good setup looks like\n\n- A separate, daily backup of email, OneDrive, SharePoint or Google Drive.\n- Backups stored somewhere your everyday accounts can’t delete.\n- A restore tested regularly, so you know it works before you need it.\n\nIt is a small cost compared with losing months of work, and it is one of the first things we check in an IT review.",
+    "date": "2026-11-17",
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "slug": "switching-it-providers",
+    "title": "How to switch IT providers without losing a working day",
+    "category": "Managed IT",
+    "excerpt": "Unhappy with your current IT support but worried about the handover? A good switch is mostly planning and paperwork.",
+    "body": "Many businesses stay with an IT provider they are unhappy with because switching feels risky. Done properly, a change of provider should be almost invisible to your staff.\n\n## Before you give notice\n\n- Check your contract for the notice period and any exit terms.\n- Make a list of every system, account and vendor you know about.\n- Confirm who owns the admin accounts for email, domains and cloud services. It should be your business, not the provider.\n\n## During the handover\n\nYour new provider should contact the old one directly to collect passwords, documentation and licence details. The aim is a written record of everything, so nothing depends on memory.\n\n## After the switch\n\nExpect a short period of tidying up: old accounts removed, security settings checked and monitoring put in place. Your team should get clear instructions on how to ask for help from day one.\n\nMost switches take a few weeks from start to finish, with urgent fixes handled first.",
+    "date": "2026-11-10",
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "slug": "one-page-it-budget",
+    "title": "Planning next year’s IT budget on one page",
+    "category": "Strategy",
+    "excerpt": "IT spending doesn’t need a spreadsheet nobody reads. A simple one-page plan answers the questions leadership actually asks.",
+    "body": "IT costs often arrive as surprises: a server that dies, a licence renewal nobody tracked, a security requirement from a new client. A short annual plan turns most of those into decisions made in advance.\n\n## What goes on the page\n\n- Running costs: support, licences and subscriptions you pay every month.\n- Replacements due: laptops, servers and network equipment reaching the end of their life.\n- Planned projects: anything you want to change, each with a rough cost and a quarter.\n- Risks: the things that would hurt most if they went wrong, and what it costs to reduce them.\n\n## How to use it\n\nReview it every quarter. Move things forward or back as the business changes. The point is not precision; it is having one place where IT spending is visible and agreed.",
+    "date": "2026-11-03",
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "slug": "cyber-insurance-questionnaire",
+    "title": "What your cyber insurance questionnaire is really asking",
+    "category": "Security",
+    "excerpt": "Insurers now ask detailed questions about your security. Answering them accurately matters as much as the answers themselves.",
+    "body": "Cyber insurance applications have become much more detailed. Questions about two-step sign-in, backups and staff training are now standard, and the answers can affect both your premium and whether a claim is paid.\n\n## The questions that come up most\n\n- Is two-step sign-in turned on for email and remote access?\n- Are backups kept separately from your main systems, and are they tested?\n- Do staff receive regular phishing training?\n- Is there protection on every laptop and server, and is someone watching the alerts?\n- Do you have a written plan for responding to an incident?\n\n## Why accuracy matters\n\nIf an answer turns out to be wrong after an incident, it can complicate a claim. It is worth checking each answer with whoever manages your IT, rather than filling the form in from memory.\n\nMany of these controls are inexpensive to put in place, and they reduce your actual risk as well as your premium.",
+    "date": "2026-10-27",
+    "featured": false,
+    "status": "published"
+  }
+]
