@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
-import { services, serviceGroups, serviceBySlug, serviceHighlights, serviceHome, industries, industryImages, company } from '../content/site.js';
-import CommandPalette from './CommandPalette.jsx';
+import { services, serviceGroups, serviceBySlug, serviceHighlights, serviceHome, industries, industryImages, company, stock } from '../content/site.js';
 import Icon from './Icon.jsx';
 import '../styles/header.css';
 
@@ -11,7 +10,7 @@ const ease = [0.22, 1, 0.36, 1];
 const menus = [
   { key: 'services', label: 'Services', to: '/services' },
   { key: 'industries', label: 'Industries', to: '/industries' },
-  { key: 'company', label: 'Company', to: '/about' },
+  { key: 'company', label: 'About', to: '/about' },
   { key: 'pricing', label: 'Pricing', to: '/pricing' },
   { key: 'insights', label: 'Insights', to: '/insights' },
 ];
@@ -32,7 +31,6 @@ export default function Header() {
   const [open, setOpen] = useState(null); // which mega menu is open
   const [hover, setHover] = useState(null); // which nav item the pill sits under
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const closeTimer = useRef(null);
   const { pathname } = useLocation();
 
@@ -48,7 +46,6 @@ export default function Header() {
 
   useEffect(() => {
     const onKey = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearchOpen((s) => !s); }
       if (e.key === 'Escape') { setOpen(null); setMobileOpen(false); }
     };
     window.addEventListener('keydown', onKey);
@@ -105,11 +102,6 @@ export default function Header() {
             </nav>
 
             <div className="nx-actions">
-              <button type="button" className="nx-search" onClick={() => setSearchOpen(true)} aria-label="Search the site (Ctrl+K)">
-                <Icon name="search" size={17} />
-                <span className="nx-search-label">Search</span>
-                <kbd>Ctrl K</kbd>
-              </button>
               <Link to="/contact?topic=quote" className="nx-btn ghost">Get a quote</Link>
               <Link to="/contact" className="nx-btn primary">Talk to an expert <Icon name="arrowUpRight" size={15} /></Link>
               <button type="button" className="nx-burger" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen((o) => !o)}>
@@ -142,9 +134,8 @@ export default function Header() {
           </div>
         </div>
 
-        <AnimatePresence>{mobileOpen && <MobileMenu onClose={() => setMobileOpen(false)} onSearch={() => { setMobileOpen(false); setSearchOpen(true); }} />}</AnimatePresence>
+        <AnimatePresence>{mobileOpen && <MobileMenu onClose={() => setMobileOpen(false)} />}</AnimatePresence>
       </motion.header>
-      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }
@@ -223,7 +214,7 @@ function CompanyMega() {
         ))}
       </div>
       <Link to="/about" className="nx-company-card">
-        <img src="/media/about-team.jpg" alt="" loading="lazy" />
+        <img src={stock.aboutTeam} alt="" loading="lazy" />
         <span className="nx-company-card-text">
           <strong>An extension of your team</strong>
           <small>Meet the people behind Veylan Systems</small>
@@ -233,7 +224,7 @@ function CompanyMega() {
   );
 }
 
-function MobileMenu({ onClose, onSearch }) {
+function MobileMenu({ onClose }) {
   const [section, setSection] = useState(null);
   const item = { hidden: { opacity: 0, y: 14 }, show: (i) => ({ opacity: 1, y: 0, transition: { delay: 0.05 * i + 0.1, duration: 0.35, ease } }) };
   const groups = {
@@ -243,7 +234,6 @@ function MobileMenu({ onClose, onSearch }) {
   };
   return (
     <motion.div className="nx-mobile" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }} transition={{ duration: 0.35, ease }}>
-      <button type="button" className="nx-mobile-search" onClick={onSearch}><Icon name="search" size={18} /> Search the site</button>
       <ul>
         {menus.map((m, i) => (
           <motion.li key={m.key} custom={i} variants={item} initial="hidden" animate="show">

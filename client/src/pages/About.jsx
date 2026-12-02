@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
-import { seo, company, founder, team } from '../content/site.js';
+import { seo, company, founder, team, stock } from '../content/site.js';
 import PageHero from '../components/PageHero.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import SampleTag from '../components/SampleTag.jsx';
@@ -111,7 +111,7 @@ export default function About() {
       </section>
 
       <section className="office-band">
-        <img src="/media/office.jpg" alt="Veylan Systems office" loading="lazy" />
+        <img src={stock.office} alt="Veylan Systems office" loading="lazy" />
         <div className="container office-card-wrap">
           <Reveal className="office-card">
             <p className="eyebrow">Visit us</p>

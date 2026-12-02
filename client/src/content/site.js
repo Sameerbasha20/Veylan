@@ -745,6 +745,38 @@ export const seo = {
 // =====================================================================
 export const SHOW_SAMPLE_BADGE = true;
 
+// =====================================================================
+// STOCK MEDIA (placeholders until the client supplies their own)
+// Photos: Unsplash License (free commercial use, attribution not required).
+// Video: Mixkit Stock Video Free License (free commercial use).
+// Source pages are listed next to each item for credits and replacement.
+// =====================================================================
+const unsplash = (id, w = 1400) => `https://images.unsplash.com/${id}?w=${w}&q=75&auto=format&fit=crop`;
+
+export const stock = {
+  // mixkit.co/free-stock-video/professional-woman-working-in-an-office-42664/
+  heroVideo: 'https://assets.mixkit.co/videos/42664/42664-720.mp4',
+  heroPoster: 'https://assets.mixkit.co/videos/42664/42664-thumb-720-0.jpg',
+  office: unsplash('photo-1497366754035-f200968a6e72', 1800), // unsplash.com/photos/yWwob8kwOCk
+  aboutTeam: unsplash('photo-1573164574572-cb89e39749b4', 1400), // unsplash.com/photos/faEfWCdOKIg
+  whoWeAre: unsplash('photo-1758518731706-be5d5230e5a5', 1400), // unsplash.com/photos/_4tpElFQemQ
+  caseStudy: unsplash('photo-1695668548342-c0c1ad479aee', 1400), // unsplash.com/photos/2JJ3wBHu4_0
+  serviceArt: {
+    'managed-it': unsplash('photo-1680992046626-418f7e910589', 1200), // OnI_TNcIv9U
+    'help-desk': unsplash('photo-1758873268745-dd2cf0d677b5', 1200), // UikYLDQj9_I
+    cybersecurity: unsplash('photo-1757466762489-52fea38071ad', 1200), // qY-XlCf9Zs4
+    'cloud-microsoft-365': unsplash('photo-1784652852605-6945598f2af3', 1200), // fImCPTZ026U
+    'it-strategy': unsplash('photo-1758691736407-02406d18df6c', 1200), // 6CfjB_bQ_FY
+    'software-automation': unsplash('photo-1557804506-669a67965ba0', 1200), // wD1LRb9OeEo
+  },
+  portraits: {
+    founder: unsplash('photo-1568602471122-7832951cc4c5', 900), // DItYlc26zVI
+    a: unsplash('photo-1760543998147-117ae5649c5c', 700), // SLd8M9knkGc
+    b: unsplash('photo-1765005204058-10418f5123c5', 700), // 1l6UeCc9P9o
+  },
+};
+
+
 export const testimonials = [
   {
     quote: 'Within the first month they had documented everything, fixed our backups and taken the IT calls off our office manager. Our staff now just get help when they need it.',
@@ -773,7 +805,7 @@ export const caseStudy = {
   label: 'Case study',
   client: 'Regional healthcare practice, 85 staff across 4 sites',
   title: 'From recurring outages to a stable, secure and documented environment in 30 days',
-  image: '/media/case-study.jpg',
+  image: stock.caseStudy,
   challenge: 'Unreliable Wi-Fi in clinics, untested backups and one external contractor holding every admin password.',
   approach: 'A two-week assessment, then a fixed-price stabilization: network replaced at two sites, daily tested backups, two-step sign-in for every account and full documentation.',
   outcomes: ['Admin access recovered and stored in a vault the practice owns', 'Daily backups with monthly restore tests', 'Two-step sign-in enforced for all staff', 'One accountable partner for all IT and vendors'],
@@ -782,7 +814,7 @@ export const caseStudy = {
 export const founder = {
   name: 'Daniel Hart',
   title: 'Founder and CEO',
-  photo: '/media/founder.jpg',
+  photo: stock.portraits.founder,
   story: [
     'Veylan Systems started with a simple observation: growing organizations were paying for IT support but still did not feel supported. Replies were slow, invoices were confusing, and nobody could explain what was actually going on.',
     'We built Veylan to be the opposite: one accountable team that documents everything, explains decisions in plain language and measures success by how little our clients have to think about their technology.',
@@ -790,22 +822,21 @@ export const founder = {
 };
 
 export const team = [
-  { name: 'Daniel Hart', title: 'Founder and CEO', photo: '/media/team-1.jpg', bio: 'Leads strategy and client relationships.' },
-  { name: 'Aisha Morgan', title: 'Head of Service Delivery', photo: '/media/team-2.jpg', bio: 'Runs the help desk and managed services team.' },
-  { name: 'Ethan Brooks', title: 'Security Lead', photo: '/media/team-3.jpg', bio: 'Owns security, backup and compliance programs.' },
-  { name: 'Sofia Navarro', title: 'Client Success Manager', photo: '/media/team-4.jpg', bio: 'Every client’s day-to-day point of contact.' },
+  { name: 'Daniel Hart', title: 'Founder and CEO', photo: stock.portraits.founder, bio: 'Leads strategy and client relationships.' },
+  { name: 'Aisha Morgan', title: 'Head of Service Delivery', photo: stock.portraits.a, bio: 'Runs the help desk and managed services team.' },
+  { name: 'Sofia Navarro', title: 'Client Success Manager', photo: stock.portraits.b, bio: 'Every client’s day-to-day point of contact.' },
 ];
 
 export const industryImages = {
-  'Clinics and practices': '/media/industry-clinics.jpg',
-  'Law, accounting and agencies': '/media/industry-law.jpg',
-  'Retail and e-commerce': '/media/industry-retail.jpg',
-  Startups: '/media/industry-startups.jpg',
+  'Clinics and practices': unsplash('photo-1758691462863-9e1b8a863140', 1200), // MJmsLpeHPfg
+  'Law, accounting and agencies': unsplash('photo-1758518731462-d091b0b4ed0d', 1200), // iPheGw7_UaI
+  'Retail and e-commerce': unsplash('photo-1771033834141-023d630b3965', 1200), // lkDZJL5psKU
+  Startups: unsplash('photo-1758873269811-4e62e346b4b7', 1200), // PSksbOVDhWk
 };
 
 export const categoryCovers = {
-  Security: '/media/cover-security.jpg',
-  Cloud: '/media/cover-cloud.jpg',
-  'Managed IT': '/media/cover-managed-it.jpg',
-  Strategy: '/media/cover-strategy.jpg',
+  Security: unsplash('photo-1614064641938-3bbee52942c7', 1200), // mT7lXZPjk7U
+  Cloud: unsplash('photo-1784652852605-6945598f2af3', 1200), // fImCPTZ026U
+  'Managed IT': unsplash('photo-1758873268745-dd2cf0d677b5', 1200), // UikYLDQj9_I
+  Strategy: unsplash('photo-1758691736407-02406d18df6c', 1200), // 6CfjB_bQ_FY
 };

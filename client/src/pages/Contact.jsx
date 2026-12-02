@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
-import { seo, company } from '../content/site.js';
+import { seo, company, stock } from '../content/site.js';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import Icon from '../components/Icon.jsx';
 import HeroBackdrop from '../components/HeroBackdrop.jsx';
@@ -36,7 +36,7 @@ export default function Contact() {
             <span><Icon name="phone" size={18} /> {company.phone}</span>
             <span><Icon name="pin" size={18} /> {company.address}</span>
             <span><Icon name="clock" size={18} /> {company.hours}</span>
-            <img className="contact-office" src="/media/office.jpg" alt="Veylan Systems office" loading="lazy" />
+            <img className="contact-office" src={stock.office} alt="Veylan Systems office" loading="lazy" />
             <Link to="/support" className="contact-client">Already a client? Go to Client support for faster help <Icon name="arrow" size={15} /></Link>
           </motion.div>
         </div>

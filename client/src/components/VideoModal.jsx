@@ -6,7 +6,7 @@ import Icon from './Icon.jsx';
 const ease = [0.22, 1, 0.36, 1];
 
 /** Full-screen video player. The source is a placeholder clip until the client supplies a real overview video. */
-export default function VideoModal({ open, onClose, src = '/media/hero-loop.mp4', poster = '/media/hero-poster.jpg', title = 'Veylan Systems overview' }) {
+export default function VideoModal({ open, onClose, src, poster, title = 'Veylan Systems overview' }) {
   const videoRef = useRef(null);
   const closeRef = useRef(null);
 
@@ -36,7 +36,7 @@ export default function VideoModal({ open, onClose, src = '/media/hero-loop.mp4'
           >
             <button ref={closeRef} type="button" className="vmodal-close" onClick={onClose} aria-label="Close video"><Icon name="close" size={20} /></button>
             <video ref={videoRef} src={src} poster={poster} controls autoPlay playsInline />
-            <p className="vmodal-note">Placeholder video. The client's overview video goes here.</p>
+            <p className="vmodal-note">Stock video placeholder. The client's overview video goes here.</p>
           </motion.div>
         </motion.div>
       )}

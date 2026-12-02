@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
-import { seo, tools } from '../content/site.js';
+import { seo, tools, stock } from '../content/site.js';
 import { Reveal, SplitHeading, Marquee, Stagger, StaggerItem } from '../components/motion.jsx';
 import HeroDeck from '../components/home/HeroDeck.jsx';
 import FlipCards from '../components/home/FlipCards.jsx';
@@ -68,9 +68,9 @@ function Hero() {
 
   return (
     <section className="hx" ref={ref}>
-      {/* Placeholder background video: replace /media/hero-loop.mp4 with the client's footage. */}
+      {/* Stock background video (Mixkit, free commercial licence). Replace with the client's footage. */}
       <motion.div className="hx-video-wrap" style={{ scale: videoScale }} aria-hidden="true">
-        <video className="hx-video" src="/media/hero-loop.mp4" poster="/media/hero-poster.jpg" autoPlay={!reduced} muted loop playsInline preload="metadata" />
+        <video className="hx-video" src={stock.heroVideo} poster={stock.heroPoster} autoPlay={!reduced} muted loop playsInline preload="auto" />
       </motion.div>
       <div className="hx-video-shade" aria-hidden="true" />
       <HeroBackdrop />
@@ -98,7 +98,7 @@ function Hero() {
         <Reveal as="p" className="hx-commits-label">Our service commitments</Reveal>
         <Commitments />
       </div>
-      <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
+      <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} src={stock.heroVideo} poster={stock.heroPoster} />
     </section>
   );
 }
@@ -118,6 +118,10 @@ function WhoWeAre() {
           </Reveal>
           <Reveal delay={0.15}>
             <Link to="/about" className="text-link">More about Veylan Systems <Icon name="arrow" size={16} /></Link>
+          </Reveal>
+          <Reveal className="who-photo" delay={0.1} y={40}>
+            <img src={stock.whoWeAre} alt="Veylan consultants working with a client team" loading="lazy" />
+            <span className="who-photo-card"><span className="pulse-dot" /> One team for your entire environment</span>
           </Reveal>
         </div>
         <Stagger className="practice-grid" gap={0.1}>

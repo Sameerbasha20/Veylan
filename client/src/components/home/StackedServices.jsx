@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { featuredServices as services, serviceHighlights, serviceHome } from '../../content/site.js';
+import { featuredServices as services, serviceHighlights, serviceHome, stock } from '../../content/site.js';
 import { serviceVisual } from '../Visuals.jsx';
 import Icon from '../Icon.jsx';
 
@@ -41,7 +41,8 @@ function StackCard({ s, i, n, progress }) {
         </div>
         <div className="stack-art">
           <motion.div className="stack-art-bg" style={{ scale: artScale }} aria-hidden="true">
-            <span className="art" />
+            {stock.serviceArt[s.slug] && <img className="stack-photo" src={stock.serviceArt[s.slug]} alt="" loading="lazy" />}
+            <span className="art art-tint" />
           </motion.div>
           <div className="stack-visual">{Visual && <Visual />}</div>
         </div>
