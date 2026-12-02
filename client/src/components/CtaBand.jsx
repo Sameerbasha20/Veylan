@@ -7,7 +7,7 @@ import { Reveal } from './motion.jsx';
 export default function CtaBand({
   title = 'Not sure where to start?',
   text = "Tell us what's slowing your team down. In 30 minutes we'll tell you what we'd fix first, and you can decide from there.",
-  label = 'Talk to an expert',
+  label = 'Contact us',
   to = '/contact',
 }) {
   const ref = useRef(null);

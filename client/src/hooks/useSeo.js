@@ -23,4 +23,17 @@ export function useSeo({ title, description }) {
       setMeta('meta[property="og:description"]', 'content', description);
     }
   }, [title, description]);
+
+  // Canonical address and share URL for the current page.
+  useEffect(() => {
+    const url = window.location.origin + window.location.pathname;
+    let link = document.head.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', url);
+    setMeta('meta[property="og:url"]', 'content', url);
+  }, [title]);
 }

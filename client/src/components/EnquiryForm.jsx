@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { company, enquiryOptions } from '../content/site.js';
 import Icon from './Icon.jsx';
+import { trackEvent } from '../lib/analytics.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+()\d\s.-]{7,20}$/;
@@ -59,6 +60,7 @@ export default function EnquiryForm({ initialMessage = '' }) {
         if (data.fields) setErrors(data.fields);
         throw new Error(data.error || 'Request failed');
       }
+      trackEvent('generate_lead', { form: 'enquiry', source: location.pathname, interests: values.interests.join(', ') });
       navigate('/thank-you', { state: { firstName: values.name.trim().split(/\s+/)[0] } });
     } catch (err) {
       setStatus('error');

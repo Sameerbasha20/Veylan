@@ -751,12 +751,14 @@ export const SHOW_SAMPLE_BADGE = true;
 // Video: Mixkit Stock Video Free License (free commercial use).
 // Source pages are listed next to each item for credits and replacement.
 // =====================================================================
-const unsplash = (id, w = 1400) => `https://images.unsplash.com/${id}?w=${w}&q=75&auto=format&fit=crop`;
+// Self-hosted, compressed copies live in /public/media/stock (originals: images.unsplash.com/<id>).
+// The width argument records the size each copy was exported at.
+const unsplash = (id, w = 1400) => `/media/stock/${id}.webp`; // eslint-disable-line no-unused-vars
 
 export const stock = {
   // mixkit.co/free-stock-video/professional-woman-working-in-an-office-42664/
-  heroVideo: 'https://assets.mixkit.co/videos/42664/42664-720.mp4',
-  heroPoster: 'https://assets.mixkit.co/videos/42664/42664-thumb-720-0.jpg',
+  heroVideo: '/media/stock/hero.mp4',
+  heroPoster: '/media/stock/hero-poster.webp',
   office: unsplash('photo-1497366754035-f200968a6e72', 1800), // unsplash.com/photos/yWwob8kwOCk
   aboutTeam: unsplash('photo-1573164574572-cb89e39749b4', 1400), // unsplash.com/photos/faEfWCdOKIg
   whoWeAre: unsplash('photo-1758518731706-be5d5230e5a5', 1400), // unsplash.com/photos/_4tpElFQemQ

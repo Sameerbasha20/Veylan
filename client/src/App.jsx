@@ -20,6 +20,7 @@ import ThankYou from './pages/ThankYou.jsx';
 import Legal from './pages/Legal.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion.js';
+import { trackPage } from './lib/analytics.js';
 
 const AdminApp = lazy(() => import('./pages/admin/AdminApp.jsx'));
 
@@ -31,6 +32,11 @@ function ScrollReset() {
     if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo(0, 0);
   }, [pathname, hash, lenis]);
+  // Wait for the page transition so the new page's title is in place.
+  useEffect(() => {
+    const t = setTimeout(() => trackPage(pathname + window.location.search), 700);
+    return () => clearTimeout(t);
+  }, [pathname]);
   return null;
 }
 

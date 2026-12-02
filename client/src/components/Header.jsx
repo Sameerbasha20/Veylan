@@ -102,7 +102,7 @@ export default function Header() {
 
             <div className="nx-actions">
               <Link to="/contact?topic=quote" className="nx-btn ghost">Get a quote</Link>
-              <Link to="/pricing" className="nx-btn primary">Pricing <Icon name="arrowUpRight" size={15} /></Link>
+              <Link to="/pricing" className="nx-btn primary">Pricing</Link>
               <button type="button" className="nx-burger" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen((o) => !o)}>
                 <span /><span />
               </button>

@@ -50,7 +50,7 @@ export default function Home() {
       <CtaBand
         title="Let's talk about your IT."
         text="Speak with our team. We'll review your current environment and outline practical next steps, in writing and with no obligation."
-        label="Talk to an expert"
+        label="Contact us"
       />
     </div>
   );
