@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '../hooks/useSeo.js';
-import { seo, industries } from '../content/site.js';
+import { seo, industries, industryImages } from '../content/site.js';
 import PageHero from '../components/PageHero.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
@@ -21,7 +21,8 @@ export default function Industries() {
           {industries.map((ind, i) => (
             <Reveal key={ind.title} className={`industry-detail tone-p${i}`} y={50}>
               <div className="industry-detail-art">
-                <span className="art" aria-hidden="true" />
+                <img className="industry-detail-img" src={industryImages[ind.title]} alt="" loading="lazy" />
+                <span className="art art-tint" aria-hidden="true" />
                 <span className="art-card-icon"><Icon name={ind.icon} size={26} stroke={1.7} /></span>
                 <span className="industry-detail-num">0{i + 1}</span>
                 <h2>{ind.title}</h2>

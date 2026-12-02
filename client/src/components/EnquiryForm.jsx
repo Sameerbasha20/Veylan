@@ -20,8 +20,8 @@ function validate(v) {
   return e;
 }
 
-export default function EnquiryForm() {
-  const [values, setValues] = useState(empty);
+export default function EnquiryForm({ initialMessage = '' }) {
+  const [values, setValues] = useState({ ...empty, message: initialMessage });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | error
   const [serverError, setServerError] = useState('');

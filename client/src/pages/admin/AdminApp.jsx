@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import Icon from '../../components/Icon.jsx';
 import AdminInsights from './AdminInsights.jsx';
+import AdminPartners from './AdminPartners.jsx';
 import { api } from './adminApi.js';
 import '../../styles/admin.css';
 
@@ -141,6 +142,7 @@ function Dashboard({ email, onSignOut }) {
         <nav className="admin-tabs" aria-label="Admin sections">
           <button className={tab === 'enquiries' ? 'on' : ''} onClick={() => setTab('enquiries')}><Icon name="mail" size={16} /> Enquiries</button>
           <button className={tab === 'insights' ? 'on' : ''} onClick={() => setTab('insights')}><Icon name="spark" size={16} /> Insights</button>
+          <button className={tab === 'partners' ? 'on' : ''} onClick={() => setTab('partners')}><Icon name="briefcase" size={16} /> Partners</button>
         </nav>
         <div className="admin-user">
           <span className="hide-sm">{email}</span>
@@ -149,7 +151,7 @@ function Dashboard({ email, onSignOut }) {
         </div>
       </header>
 
-      {tab === 'insights' ? <AdminInsights onAuth={handleAuth} /> : (
+      {tab === 'insights' ? <AdminInsights onAuth={handleAuth} /> : tab === 'partners' ? <AdminPartners onAuth={handleAuth} /> : (
       <>
       <main className="admin-main">
         <div className="admin-head">
@@ -310,7 +312,7 @@ function Drawer({ enquiry, onClose, onUpdated, onDeleted, onAuth }) {
           <button className="a-btn primary" onClick={() => patch({ notes })} disabled={saving || notes === (enquiry.notes || '')}>
             {saving ? 'Saving...' : saved ? 'Saved' : 'Save notes'}
           </button>
-          <a className="a-btn" href={`mailto:${enquiry.email}?subject=${encodeURIComponent('Your free IT review with Veylan Systems')}`}>
+          <a className="a-btn" href={`mailto:${enquiry.email}?subject=${encodeURIComponent('Your enquiry with Veylan Systems')}`}>
             <Icon name="mail" size={16} /> Reply
           </a>
           {confirmDelete ? (

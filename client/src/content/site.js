@@ -4,12 +4,17 @@
 export const company = {
   name: 'Veylan Systems',
   email: 'hello@veylan.com',
-  phone: '[+1 (000) 000-0000]',
-  supportEmail: '[support@veylan.com]',
-  supportPhone: '[+1 (000) 000-0000]',
-  location: '[City, State]',
-  hours: '[Mon to Fri, 8 AM to 6 PM ET]',
-  serviceArea: '[service area]',
+  // DUMMY DATA: replace with the client's real details before launch.
+  phone: '+1 (555) 014-2290',
+  supportEmail: 'support@veylan.com',
+  supportPhone: '+1 (555) 014-2291',
+  location: 'Dallas, Texas',
+  address: '4500 Innovation Drive, Suite 210, Dallas, TX 75201',
+  portalUrl: 'https://portal.veylan.com',
+  remoteToolUrl: 'https://get.veylan.com/remote',
+  linkedin: 'https://www.linkedin.com/company/veylan-systems',
+  hours: 'Mon to Fri, 8 AM to 6 PM CT',
+  serviceArea: 'the Dallas–Fort Worth area',
   tagline: 'Managed IT, cybersecurity and cloud for growing businesses.',
 };
 
@@ -38,7 +43,7 @@ export const services = [
     hero: {
       headline: 'We look after your technology so your team can get on with their work.',
       sub: 'For one predictable monthly fee, we monitor, update and manage every laptop, server, phone and network device you have. Most problems get fixed before anyone in the office notices.',
-      primary: { label: 'Book a free IT review', to: '/contact' },
+      primary: { label: 'Talk to an expert', to: '/contact' },
       secondary: { label: 'See plans and pricing', to: '/pricing' },
     },
     blocks: [
@@ -83,7 +88,7 @@ export const services = [
     hero: {
       headline: 'When someone gets stuck, a real person answers.',
       sub: "Your team can call, email or chat with our technicians directly. You get a person, not a phone menu, and most everyday problems are fixed the same day, often before you've hung up.",
-      primary: { label: 'Book a free IT review', to: '/contact' },
+      primary: { label: 'Talk to an expert', to: '/contact' },
       secondary: { label: 'See plans and pricing', to: '/pricing' },
     },
     blocks: [
@@ -129,7 +134,7 @@ export const services = [
     hero: {
       headline: 'Security built around how small businesses actually get attacked.',
       sub: 'Most breaches start with something ordinary, like a reused password, a convincing fake invoice email, or a backup nobody has tested. We close those gaps first, then keep an eye on things.',
-      primary: { label: 'Get a free security review', to: '/contact' },
+      primary: { label: 'Request a security assessment', to: '/contact' },
       secondary: { label: 'See plans and pricing', to: '/pricing' },
     },
     blocks: [
@@ -143,7 +148,7 @@ export const services = [
           ['Backups', 'Devices, servers and your Microsoft 365 or Google data, every day. We test restores regularly, because an untested backup is just a hope.'],
           ['Phishing training', 'Short lessons, plus safe practice emails now and then, so staff learn what a real attack looks like.'],
           ['A security review', "Lists where you're exposed, worst first, with what we'd fix and what it costs."],
-          ['Compliance help', 'For HIPAA, SOC 2 and cyber insurance questionnaires, including the reports to back up your answers. [Confirm frameworks]'],
+          ['Compliance help', 'For HIPAA, SOC 2 and cyber insurance questionnaires, including the reports to back up your answers.'],
         ],
       },
       {
@@ -175,7 +180,7 @@ export const services = [
       headline: 'Move to the cloud without losing a working day.',
       sub: 'We move your email, files and systems to Microsoft 365, Google Workspace, Azure or AWS over a weekend. On Monday morning your team logs in and everything is where it should be.',
       primary: { label: 'Plan my migration', to: '/contact' },
-      secondary: { label: 'Book a free IT review', to: '/contact' },
+      secondary: { label: 'Talk to an expert', to: '/contact' },
     },
     blocks: [
       {
@@ -276,7 +281,7 @@ export const services = [
       headline: 'Get your apps working together and give your team their hours back.',
       sub: 'We connect the software you already pay for and automate the repetitive work. When nothing off the shelf fits, we build something small that does.',
       primary: { label: 'Discuss a project', to: '/contact' },
-      secondary: { label: 'Book a free IT review', to: '/contact' },
+      secondary: { label: 'Talk to an expert', to: '/contact' },
     },
     blocks: [
       {
@@ -316,7 +321,6 @@ export const services = [
     related: ['cloud-microsoft-365', 'it-strategy', 'managed-it'],
   },
   // ---- Added to mirror ConnectWise's "Cybersecurity & Data Protection" and expert services.
-  // ---- [Client to confirm Veylan offers each of these before launch.]
   {
     slug: 'managed-detection-response',
     title: 'Managed detection and response',
@@ -330,7 +334,7 @@ export const services = [
     hero: {
       headline: 'Someone watching for attacks, even at 3 AM.',
       sub: 'Antivirus on its own misses a lot. We put modern threat detection on every laptop and server and have security analysts watching the alerts around the clock. When something looks wrong, we isolate the device and deal with it.',
-      primary: { label: 'Get a free security review', to: '/contact' },
+      primary: { label: 'Request a security assessment', to: '/contact' },
       secondary: { label: 'See plans and pricing', to: '/pricing' },
     },
     blocks: [
@@ -378,7 +382,7 @@ export const services = [
     hero: {
       headline: 'Most attacks arrive by email. Let’s close that door.',
       sub: 'Fake invoices, lookalike senders and stolen passwords cause more damage to small businesses than anything else. We filter email before it reaches inboxes and tighten the Microsoft 365 or Google settings attackers rely on.',
-      primary: { label: 'Get a free security review', to: '/contact' },
+      primary: { label: 'Request a security assessment', to: '/contact' },
       secondary: { label: 'See plans and pricing', to: '/pricing' },
     },
     blocks: [
@@ -440,7 +444,7 @@ export const services = [
     ],
     faq: [
       ['Doesn’t Microsoft 365 already back up our email?', 'Microsoft keeps the service running, but its recovery options for deleted or overwritten data are limited. A separate backup lets you get back files from months ago, or after an attack.'],
-      ['Where are the backups stored?', 'In secure storage that’s separate from your own systems. [Client to confirm the storage provider and locations.]'],
+      ['Where are the backups stored?', 'In encrypted cloud storage in US data centers, kept separate from your own systems, with a copy retained off-site.'],
     ],
     related: ['cybersecurity', 'managed-it', 'managed-detection-response'],
   },
@@ -476,7 +480,7 @@ export const services = [
       {
         type: 'list',
         title: 'Frameworks we help with',
-        items: ['HIPAA, for healthcare practices and their suppliers', 'SOC 2 readiness, for software and service companies', 'PCI DSS basics, for businesses that take card payments', 'Cyber insurance requirements', '[Client to confirm any others, such as CMMC]'],
+        items: ['HIPAA, for healthcare practices and their suppliers', 'SOC 2 readiness, for software and service companies', 'PCI DSS basics, for businesses that take card payments', 'Cyber insurance requirements', 'CMMC readiness, for defense supply-chain businesses'],
       },
     ],
     faq: [
@@ -650,8 +654,8 @@ export const industries = [
 export const plans = [
   {
     name: 'Essentials',
-    price: '$[XX]',
-    unit: 'per person / month',
+    price: '$95',
+    unit: 'per user / month',
     blurb: 'Small teams that want dependable support.',
     features: ['Help desk, business hours', 'Monitoring and updates', 'Device management', 'Client dashboard'],
     cta: 'Choose Essentials',
@@ -660,8 +664,8 @@ export const plans = [
     name: 'Business',
     badge: 'Most chosen',
     featured: true,
-    price: '$[XX]',
-    unit: 'per person / month',
+    price: '$145',
+    unit: 'per user / month',
     blurb: 'Teams that want full support and complete security.',
     features: ['Everything in Essentials', '24/7 response to critical issues', 'Backup and disaster recovery', 'Endpoint security and two-step sign-in', 'Staff phishing training'],
     cta: 'Choose Business',
@@ -678,7 +682,7 @@ export const plans = [
 
 export const pricingFaq = [
   ['What counts as a "person"?', 'Anyone on your team who uses a computer or company email. Shared devices such as reception PCs are included.'],
-  ['Is there a setup fee?', "[Client to confirm] A one-time onboarding fee covers the review and initial fixes. We'll quote it upfront."],
+  ['Is there a setup fee?', 'Onboarding is a one-time fee, starting at $1,500, quoted in writing after the initial assessment. It covers documentation, security fixes and the handover from your previous provider.'],
   ['Can we change plans later?', 'Yes. Move up or down at the start of any month.'],
 ];
 
@@ -687,7 +691,7 @@ export const faqGroups = [
     title: 'Getting started',
     items: [
       ['We already have an IT person. Can you still help?', 'Yes. Many clients keep their in-house person and use us for help desk overflow, security tools and bigger projects. That frees them up for the work only they can do.'],
-      ['What happens in the free IT review?', "We spend 30 minutes understanding your setup, then send a short written summary of your biggest risks and quick wins. You're under no obligation to work with us."],
+      ['What happens in the initial consultation?', "We spend 30 minutes understanding your environment and priorities, then send a short written summary of the main risks and recommended next steps. There's no obligation to continue."],
       ['How long does it take to get set up?', 'Most clients are fully set up within a month. Urgent fixes start in the first couple of weeks.'],
       ["We're unhappy with our current provider. How does switching work?", 'We handle the handover: collecting passwords, documents and vendor details, and planning the switch so nothing gets missed.'],
     ],
@@ -730,6 +734,78 @@ export const seo = {
   pricing: { title: 'Managed IT Pricing: Simple Monthly Plans, Veylan Systems', description: 'Per-person monthly plans with no long-term contract. Fixed prices for projects.' },
   about: { title: 'About Veylan Systems', description: 'Who we are, how we work, and why clients stay.' },
   faq: { title: 'IT Support FAQ, Veylan Systems', description: 'Answers to the questions we hear most about contracts, response times and switching providers.' },
-  contact: { title: 'Book a Free IT Review, Veylan Systems', description: 'A 30-minute call and a written summary of your biggest IT risks and quick wins. No obligation.' },
+  contact: { title: 'Contact Us: Talk to an IT Expert, Veylan Systems', description: 'Tell us about your organization and an IT consultant will reply within one business day.' },
   support: { title: 'Client Support, Veylan Systems', description: "Existing clients: here's the fastest way to reach our help desk." },
+};
+
+// =====================================================================
+// SAMPLE CONTENT: dummy testimonials, case study, founder and team.
+// Replace with the client's real content, then set SHOW_SAMPLE_BADGE to false.
+// While true, these items carry a visible "Sample" tag so visitors are not misled.
+// =====================================================================
+export const SHOW_SAMPLE_BADGE = true;
+
+export const testimonials = [
+  {
+    quote: 'Within the first month they had documented everything, fixed our backups and taken the IT calls off our office manager. Our staff now just get help when they need it.',
+    name: 'Jordan Ellis',
+    title: 'Practice Manager',
+    company: 'Multi-location dental group',
+    avatar: '/media/avatar-1.jpg',
+  },
+  {
+    quote: 'We moved from an old office server to Microsoft 365 over a single weekend. On Monday everyone logged in and carried on working. That was exactly the outcome we were promised.',
+    name: 'Priya Raman',
+    title: 'Operations Director',
+    company: 'Regional accounting firm',
+    avatar: '/media/avatar-2.jpg',
+  },
+  {
+    quote: 'Our cyber insurance renewal used to be guesswork. Veylan put the controls in place and gave us the evidence, and the questionnaire took an afternoon instead of a month.',
+    name: 'Marcus Webb',
+    title: 'Chief Financial Officer',
+    company: 'Specialty retail chain',
+    avatar: '/media/avatar-3.jpg',
+  },
+];
+
+export const caseStudy = {
+  label: 'Case study',
+  client: 'Regional healthcare practice, 85 staff across 4 sites',
+  title: 'From recurring outages to a stable, secure and documented environment in 30 days',
+  image: '/media/case-study.jpg',
+  challenge: 'Unreliable Wi-Fi in clinics, untested backups and one external contractor holding every admin password.',
+  approach: 'A two-week assessment, then a fixed-price stabilization: network replaced at two sites, daily tested backups, two-step sign-in for every account and full documentation.',
+  outcomes: ['Admin access recovered and stored in a vault the practice owns', 'Daily backups with monthly restore tests', 'Two-step sign-in enforced for all staff', 'One accountable partner for all IT and vendors'],
+};
+
+export const founder = {
+  name: 'Daniel Hart',
+  title: 'Founder and CEO',
+  photo: '/media/founder.jpg',
+  story: [
+    'Veylan Systems started with a simple observation: growing organizations were paying for IT support but still did not feel supported. Replies were slow, invoices were confusing, and nobody could explain what was actually going on.',
+    'We built Veylan to be the opposite: one accountable team that documents everything, explains decisions in plain language and measures success by how little our clients have to think about their technology.',
+  ],
+};
+
+export const team = [
+  { name: 'Daniel Hart', title: 'Founder and CEO', photo: '/media/team-1.jpg', bio: 'Leads strategy and client relationships.' },
+  { name: 'Aisha Morgan', title: 'Head of Service Delivery', photo: '/media/team-2.jpg', bio: 'Runs the help desk and managed services team.' },
+  { name: 'Ethan Brooks', title: 'Security Lead', photo: '/media/team-3.jpg', bio: 'Owns security, backup and compliance programs.' },
+  { name: 'Sofia Navarro', title: 'Client Success Manager', photo: '/media/team-4.jpg', bio: 'Every client’s day-to-day point of contact.' },
+];
+
+export const industryImages = {
+  'Clinics and practices': '/media/industry-clinics.jpg',
+  'Law, accounting and agencies': '/media/industry-law.jpg',
+  'Retail and e-commerce': '/media/industry-retail.jpg',
+  Startups: '/media/industry-startups.jpg',
+};
+
+export const categoryCovers = {
+  Security: '/media/cover-security.jpg',
+  Cloud: '/media/cover-cloud.jpg',
+  'Managed IT': '/media/cover-managed-it.jpg',
+  Strategy: '/media/cover-strategy.jpg',
 };

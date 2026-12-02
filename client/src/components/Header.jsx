@@ -1,236 +1,276 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
-import { nav, services, serviceGroups, serviceBySlug, challenges } from '../content/site.js';
+import { services, serviceGroups, serviceBySlug, serviceHighlights, serviceHome, industries, industryImages, company } from '../content/site.js';
+import CommandPalette from './CommandPalette.jsx';
 import Icon from './Icon.jsx';
+import '../styles/header.css';
 
 const ease = [0.22, 1, 0.36, 1];
+
+const menus = [
+  { key: 'services', label: 'Services', to: '/services' },
+  { key: 'industries', label: 'Industries', to: '/industries' },
+  { key: 'company', label: 'Company', to: '/about' },
+  { key: 'pricing', label: 'Pricing', to: '/pricing' },
+  { key: 'insights', label: 'Insights', to: '/insights' },
+];
+
+const companyLinks = [
+  { to: '/about', icon: 'monitor', title: 'About Veylan', text: 'Who we are and how we work' },
+  { to: '/about#partners', icon: 'briefcase', title: 'Partners', text: 'Technology partners and certifications' },
+  { to: '/insights', icon: 'spark', title: 'Insights', text: 'Practical IT advice and articles' },
+  { to: '/faq', icon: 'search', title: 'FAQ', text: 'Answers to common questions' },
+  { to: '/support', icon: 'headset', title: 'Client support', text: 'Help for existing clients' },
+  { to: '/contact', icon: 'mail', title: 'Contact', text: 'Talk to our team' },
+];
 
 export default function Header() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [open, setOpen] = useState(null); // which mega menu is open
+  const [hover, setHover] = useState(null); // which nav item the pill sits under
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const closeTimer = useRef(null);
   const { pathname } = useLocation();
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 24);
-    // Hide on fast scroll down, show again on scroll up.
-    setHidden(y > 480 && y > prev + 4 && !megaOpen);
-    if (y < prev - 4) setHidden(false);
+    setScrolled(y > 30);
+    if (y > 520 && y > prev + 4 && !open) setHidden(true);
+    else if (y < prev - 4) setHidden(false);
   });
 
-  useEffect(() => {
-    setMegaOpen(false);
-    setMobileOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('no-scroll', mobileOpen);
-  }, [mobileOpen]);
+  useEffect(() => { setOpen(null); setMobileOpen(false); setHover(null); }, [pathname]);
+  useEffect(() => { document.documentElement.classList.toggle('no-scroll', mobileOpen); }, [mobileOpen]);
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setMegaOpen(false);
-        setMobileOpen(false);
-      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearchOpen((s) => !s); }
+      if (e.key === 'Escape') { setOpen(null); setMobileOpen(false); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const openMega = () => {
-    clearTimeout(closeTimer.current);
-    setMegaOpen(true);
-  };
-  const closeMegaSoon = () => {
-    clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setMegaOpen(false), 160);
-  };
-
-  const solid = scrolled || megaOpen;
+  const openMenu = (key) => { clearTimeout(closeTimer.current); setOpen(key); };
+  const closeSoon = () => { clearTimeout(closeTimer.current); closeTimer.current = setTimeout(() => { setOpen(null); setHover(null); }, 160); };
+  const hasMega = (key) => ['services', 'industries', 'company'].includes(key);
+  const isActive = (m) => (m.key === 'company' ? ['/about', '/faq', '/support', '/contact'].some((p) => pathname.startsWith(p)) : pathname.startsWith(m.to));
 
   return (
-    <motion.header
-      className={`site-header ${solid ? 'is-solid' : ''}`}
-      animate={{ y: hidden ? -110 : 0 }}
-      transition={{ duration: 0.35, ease }}
-    >
-      <div className="header-inner">
-        <Link to="/" className="brand" aria-label="Veylan Systems home">
-          <img src="/brand/mark-white.png" alt="" className="brand-mark light" width="44" height="21" />
-          <img src="/brand/mark-navy.png" alt="" className="brand-mark dark" width="44" height="21" />
-          <span className="brand-name">Veylan Systems</span>
-        </Link>
-
-        <nav className="main-nav" aria-label="Main">
-          <ul>
-            {nav.map((item) =>
-              item.mega ? (
-                <li key={item.to} onMouseEnter={openMega} onMouseLeave={closeMegaSoon} className="has-mega">
-                  <NavLink
-                    to={item.to}
-                    className={({ isActive }) => `nav-link ${isActive || pathname.startsWith('/services') ? 'active' : ''}`}
-                    aria-expanded={megaOpen}
-                    aria-haspopup="true"
-                    onFocus={openMega}
-                  >
-                    {item.label}
-                    <Icon name="chevron" size={15} className={`chev ${megaOpen ? 'up' : ''}`} />
-                  </NavLink>
-                </li>
-              ) : (
-                <li key={item.to}>
-                  <NavLink to={item.to} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                    {item.label}
-                  </NavLink>
-                </li>
-              ),
-            )}
-          </ul>
-        </nav>
-
-        <div className="header-cta">
-          <Link to="/support" className="btn btn-ghost btn-sm hide-sm">Client support</Link>
-          <Link to="/contact" className="btn btn-primary btn-sm">
-            <span className="hide-xs">Book a free IT review</span>
-            <span className="show-xs">Free review</span>
-            <Icon name="arrowUpRight" size={16} />
-          </Link>
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((o) => !o)}
-          >
-            <Icon name={mobileOpen ? 'close' : 'menu'} size={22} />
-          </button>
+    <>
+      <motion.header className={`nx ${scrolled || open ? 'is-solid' : ''}`} animate={{ y: hidden ? -130 : 0 }} transition={{ duration: 0.35, ease }}>
+        <div className={`nx-utility ${scrolled ? 'collapsed' : ''}`}>
+          <div className="nx-wrap nx-utility-inner">
+            <a className="nx-support-line" href={`tel:${company.supportPhone.replace(/[^+\d]/g, '')}`}>
+              <span className="pulse-dot" /> 24/7 critical support <strong>{company.supportPhone}</strong>
+            </a>
+            <nav aria-label="Utility">
+              <Link to="/insights">Insights</Link>
+              <a href={company.portalUrl}>Client portal</a>
+              <Link to="/support">Support</Link>
+              <Link to="/contact">Contact</Link>
+            </nav>
+          </div>
         </div>
-      </div>
 
-      <AnimatePresence>
-        {megaOpen && (
-          <motion.div
-            className="mega"
-            onMouseEnter={openMega}
-            onMouseLeave={closeMegaSoon}
-            initial={{ opacity: 0, y: -10, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.99, transition: { duration: 0.16 } }}
-            transition={{ duration: 0.28, ease }}
-          >
-            <div className="mega-inner">
-              {serviceGroups.map((g, gi) => (
+        <div className="nx-wrap">
+          <div className="nx-bar" onMouseLeave={closeSoon}>
+            <Link to="/" className="nx-brand" aria-label="Veylan Systems home">
+              <img src="/brand/mark-white.png" alt="" width="42" height="20" />
+              <span>Veylan<em>Systems</em></span>
+            </Link>
+
+            <nav className="nx-nav" aria-label="Main">
+              <ul onMouseLeave={() => !open && setHover(null)}>
+                {menus.map((m) => (
+                  <li key={m.key} onMouseEnter={() => { setHover(m.key); if (hasMega(m.key)) openMenu(m.key); else closeSoon(); }}>
+                    <NavLink
+                      to={m.to}
+                      className={`nx-link ${isActive(m) ? 'active' : ''}`}
+                      aria-expanded={hasMega(m.key) ? open === m.key : undefined}
+                      aria-haspopup={hasMega(m.key) ? 'true' : undefined}
+                      onFocus={() => { setHover(m.key); if (hasMega(m.key)) openMenu(m.key); }}
+                    >
+                      {hover === m.key && <motion.span layoutId="nx-pill" className="nx-pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                      <span className="nx-link-label">{m.label}</span>
+                      {hasMega(m.key) && <Icon name="chevron" size={14} className={`nx-chev ${open === m.key ? 'up' : ''}`} />}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="nx-actions">
+              <button type="button" className="nx-search" onClick={() => setSearchOpen(true)} aria-label="Search the site (Ctrl+K)">
+                <Icon name="search" size={17} />
+                <span className="nx-search-label">Search</span>
+                <kbd>Ctrl K</kbd>
+              </button>
+              <Link to="/contact?topic=quote" className="nx-btn ghost">Get a quote</Link>
+              <Link to="/contact" className="nx-btn primary">Talk to an expert <Icon name="arrowUpRight" size={15} /></Link>
+              <button type="button" className="nx-burger" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen((o) => !o)}>
+                <span /><span />
+              </button>
+            </div>
+
+            <AnimatePresence>
+              {open && (
                 <motion.div
-                  key={g.title}
-                  className="mega-col"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 * gi + 0.05, duration: 0.3, ease }}
+                  key="mega"
+                  className="nx-mega"
+                  onMouseEnter={() => openMenu(open)}
+                  onMouseLeave={closeSoon}
+                  initial={{ opacity: 0, y: -8, clipPath: 'inset(0 0 100% 0 round 22px)' }}
+                  animate={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0 round 22px)' }}
+                  exit={{ opacity: 0, y: -6, transition: { duration: 0.15 } }}
+                  transition={{ duration: 0.35, ease }}
                 >
-                  <p className="mega-head">{g.title}</p>
-                  {g.slugs.map((slug) => {
-                    const s = serviceBySlug[slug];
-                    return (
-                      <Link key={slug} to={`/services/${slug}`} className="mega-link" onBlur={closeMegaSoon} onFocus={openMega}>
-                        <span className="mega-icon"><Icon name={s.icon} size={20} /></span>
-                        <span>
-                          <strong>{s.title}</strong>
-                          <small>{s.menu}</small>
-                        </span>
-                      </Link>
-                    );
-                  })}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div key={open} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.2, ease }}>
+                      {open === 'services' && <ServicesMega />}
+                      {open === 'industries' && <IndustriesMega />}
+                      {open === 'company' && <CompanyMega />}
+                    </motion.div>
+                  </AnimatePresence>
                 </motion.div>
-              ))}
-              <motion.div
-                className="mega-col mega-needs"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.3, ease }}
-              >
-                <p className="mega-head">By challenge</p>
-                <ul>
-                  {challenges.map((c) => (
-                    <li key={c.label}>
-                      <Link to={`/services/${c.slug}`} onBlur={closeMegaSoon} onFocus={openMega}>{c.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </div>
-            <div className="mega-foot">
-              <Link to="/contact" className="mega-promo-strip" onBlur={closeMegaSoon} onFocus={openMega}>
-                <strong>Not sure where to start?</strong>
-                <span>Thirty minutes with us and you'll know what to fix first.</span>
-                <span className="mega-promo-cta">Book a free IT review <Icon name="arrow" size={15} /></span>
-              </Link>
-              <span className="mega-foot-links">
-                <Link to="/services">All services <Icon name="arrow" size={15} /></Link>
-                <Link to="/pricing">Plans and pricing <Icon name="arrow" size={15} /></Link>
-              </span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
 
-      <AnimatePresence>
-        {mobileOpen && <MobileMenu onClose={() => setMobileOpen(false)} />}
-      </AnimatePresence>
-    </motion.header>
+        <AnimatePresence>{mobileOpen && <MobileMenu onClose={() => setMobileOpen(false)} onSearch={() => { setMobileOpen(false); setSearchOpen(true); }} />}</AnimatePresence>
+      </motion.header>
+      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
   );
 }
 
-function MobileMenu({ onClose }) {
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const item = {
-    hidden: { opacity: 0, x: 24 },
-    show: (i) => ({ opacity: 1, x: 0, transition: { delay: 0.06 * i + 0.1, duration: 0.4, ease } }),
+/** Services menu with a live preview panel that follows the hovered service. */
+function ServicesMega() {
+  const [preview, setPreview] = useState('managed-it');
+  const s = serviceBySlug[preview];
+  const tone = services.findIndex((x) => x.slug === preview) % 6;
+  return (
+    <div className="nx-mega-services">
+      <div className="nx-mega-cols">
+        {serviceGroups.map((g) => (
+          <div key={g.title} className="nx-mega-col">
+            <p className="nx-mega-head">{g.title}</p>
+            {g.slugs.map((slug) => {
+              const x = serviceBySlug[slug];
+              return (
+                <Link key={slug} to={`/services/${slug}`} className={`nx-mega-link ${preview === slug ? 'on' : ''}`} onMouseEnter={() => setPreview(slug)} onFocus={() => setPreview(slug)}>
+                  <span className="nx-mega-icon"><Icon name={x.icon} size={18} /></span>
+                  <span>{x.title}</span>
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <Link to={`/services/${preview}`} className={`nx-preview tone-${tone}`}>
+        <span className="art" aria-hidden="true" />
+        <AnimatePresence mode="wait">
+          <motion.div key={preview} className="nx-preview-body" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22, ease }}>
+            <span className="nx-preview-icon"><Icon name={s.icon} size={22} /></span>
+            <p className="nx-preview-kicker">{s.title}</p>
+            <strong>{serviceHome[preview]?.headline || s.menu}</strong>
+            <ul>{(serviceHighlights[preview] || []).map((h) => <li key={h}><Icon name="check" size={14} stroke={2.4} /> {h}</li>)}</ul>
+            <span className="nx-preview-cta">Explore {s.title.toLowerCase()} <Icon name="arrow" size={15} /></span>
+          </motion.div>
+        </AnimatePresence>
+      </Link>
+      <div className="nx-mega-foot">
+        <Link to="/services">All ten services <Icon name="arrow" size={14} /></Link>
+        <Link to="/contact">Not sure where to start? Talk to an expert <Icon name="arrow" size={14} /></Link>
+      </div>
+    </div>
+  );
+}
+
+function IndustriesMega() {
+  return (
+    <div className="nx-mega-industries">
+      {industries.map((ind) => (
+        <Link key={ind.title} to="/industries" className="nx-ind-card">
+          <span className="nx-ind-img"><img src={industryImages[ind.title]} alt="" loading="lazy" /></span>
+          <span className="nx-ind-text">
+            <strong><Icon name={ind.icon} size={16} /> {ind.title}</strong>
+            <small>{ind.short}</small>
+          </span>
+        </Link>
+      ))}
+      <div className="nx-mega-foot">
+        <Link to="/industries">All industries <Icon name="arrow" size={14} /></Link>
+      </div>
+    </div>
+  );
+}
+
+function CompanyMega() {
+  return (
+    <div className="nx-mega-company">
+      <div className="nx-company-links">
+        {companyLinks.map((c) => (
+          <Link key={c.title} to={c.to} className="nx-mega-link tall">
+            <span className="nx-mega-icon"><Icon name={c.icon} size={18} /></span>
+            <span><strong>{c.title}</strong><small>{c.text}</small></span>
+          </Link>
+        ))}
+      </div>
+      <Link to="/about" className="nx-company-card">
+        <img src="/media/about-team.jpg" alt="" loading="lazy" />
+        <span className="nx-company-card-text">
+          <strong>An extension of your team</strong>
+          <small>Meet the people behind Veylan Systems</small>
+        </span>
+      </Link>
+    </div>
+  );
+}
+
+function MobileMenu({ onClose, onSearch }) {
+  const [section, setSection] = useState(null);
+  const item = { hidden: { opacity: 0, y: 14 }, show: (i) => ({ opacity: 1, y: 0, transition: { delay: 0.05 * i + 0.1, duration: 0.35, ease } }) };
+  const groups = {
+    services: [{ to: '/services', label: 'All services' }, ...services.map((s) => ({ to: `/services/${s.slug}`, label: s.title }))],
+    industries: [{ to: '/industries', label: 'All industries' }, ...industries.map((i) => ({ to: '/industries', label: i.title }))],
+    company: companyLinks.map((c) => ({ to: c.to, label: c.title })),
   };
   return (
-    <motion.div
-      className="mobile-menu"
-      initial={{ clipPath: 'inset(0 0 100% 0)' }}
-      animate={{ clipPath: 'inset(0 0 0% 0)' }}
-      exit={{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.3, ease } }}
-      transition={{ duration: 0.45, ease }}
-    >
+    <motion.div className="nx-mobile" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }} transition={{ duration: 0.35, ease }}>
+      <button type="button" className="nx-mobile-search" onClick={onSearch}><Icon name="search" size={18} /> Search the site</button>
       <ul>
-        <motion.li custom={0} variants={item} initial="hidden" animate="show">
-          <button type="button" className="mobile-link" onClick={() => setServicesOpen((o) => !o)} aria-expanded={servicesOpen}>
-            Services <Icon name="chevron" size={20} className={`chev ${servicesOpen ? 'up' : ''}`} />
-          </button>
-          <AnimatePresence initial={false}>
-            {servicesOpen && (
-              <motion.ul
-                className="mobile-sub"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3, ease }}
-              >
-                <li><Link to="/services" onClick={onClose}>All services</Link></li>
-                {services.map((s) => (
-                  <li key={s.slug}><Link to={`/services/${s.slug}`} onClick={onClose}>{s.title}</Link></li>
-                ))}
-              </motion.ul>
+        {menus.map((m, i) => (
+          <motion.li key={m.key} custom={i} variants={item} initial="hidden" animate="show">
+            {groups[m.key] ? (
+              <>
+                <button type="button" className="nx-mobile-link" aria-expanded={section === m.key} onClick={() => setSection(section === m.key ? null : m.key)}>
+                  {m.label} <Icon name="chevron" size={20} className={`nx-chev ${section === m.key ? 'up' : ''}`} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {section === m.key && (
+                    <motion.ul className="nx-mobile-sub" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease }}>
+                      {groups[m.key].map((g) => <li key={g.label}><Link to={g.to} onClick={onClose}>{g.label}</Link></li>)}
+                    </motion.ul>
+                  )}
+                </AnimatePresence>
+              </>
+            ) : (
+              <Link to={m.to} className="nx-mobile-link" onClick={onClose}>{m.label}</Link>
             )}
-          </AnimatePresence>
-        </motion.li>
-        {nav.filter((n) => !n.mega).concat([{ label: 'FAQ', to: '/faq' }, { label: 'Client support', to: '/support' }]).map((n, i) => (
-          <motion.li key={n.to} custom={i + 1} variants={item} initial="hidden" animate="show">
-            <Link to={n.to} className="mobile-link" onClick={onClose}>{n.label}</Link>
           </motion.li>
         ))}
       </ul>
-      <motion.div className="mobile-cta" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.45 } }}>
-        <Link to="/contact" className="btn btn-primary btn-block" onClick={onClose}>Book a free IT review</Link>
-      </motion.div>
+      <div className="nx-mobile-cta">
+        <Link to="/contact" className="nx-btn primary" onClick={onClose}>Talk to an expert</Link>
+        <Link to="/contact?topic=quote" className="nx-btn ghost" onClick={onClose}>Get a quote</Link>
+        <a className="nx-mobile-phone" href={`tel:${company.supportPhone.replace(/[^+\d]/g, '')}`}><Icon name="phone" size={16} /> 24/7 support {company.supportPhone}</a>
+      </div>
     </motion.div>
   );
 }

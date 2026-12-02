@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { industries } from '../../content/site.js';
+import { industries, industryImages } from '../../content/site.js';
 import Icon from '../Icon.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -28,7 +28,8 @@ export default function IndustryPanels() {
             transition={{ duration: 0.8, delay: i * 0.1, ease }}
           >
             <div className="panel-bg" aria-hidden="true">
-              <span className="art" />
+              <img className="panel-img" src={industryImages[ind.title]} alt="" loading="lazy" />
+              <span className="art art-tint" />
             </div>
             <div className="panel-head">
               <span className="panel-icon"><Icon name={ind.icon} size={22} /></span>

@@ -58,8 +58,8 @@ export default function InsightArticle() {
           <ArticleBody text={a.body} />
           <Reveal className="article-aside">
             <strong>Want a second opinion on your setup?</strong>
-            <span>We'll look at your systems in a free 30-minute review and send you a short written summary.</span>
-            <Link to="/contact" className="btn btn-primary btn-sm">Book a free IT review <Icon name="arrow" size={16} /></Link>
+            <span>Talk to one of our consultants about your environment and get practical, written recommendations.</span>
+            <Link to="/contact" className="btn btn-primary btn-sm">Talk to an expert <Icon name="arrow" size={16} /></Link>
           </Reveal>
         </div>
       </article>

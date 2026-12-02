@@ -22,7 +22,7 @@ export default function ThankYou() {
           Thanks{name ? `, ${name}` : ''}. Your request is in.
         </motion.h1>
         <motion.p className="page-sub" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
-          We'll reply within one business day to find a time for your free IT review. Keep an eye on your inbox, and check your spam folder just in case.
+          One of our consultants will reply within one business day to arrange a time to talk. Keep an eye on your inbox, and check your spam folder just in case.
         </motion.p>
         <motion.div className="hero-actions center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
           <Link to="/insights" className="btn btn-primary">Read our insights <Icon name="arrow" size={18} /></Link>

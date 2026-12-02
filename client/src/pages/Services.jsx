@@ -15,7 +15,7 @@ export default function Services() {
         eyebrow="Services"
         title="Ten services. One team that *knows* your setup."
         sub="Most clients start with managed IT and help desk, then add security, cloud or project work as they grow. You can also bring us in for just one thing."
-        primary={{ label: 'Book a free IT review', to: '/contact' }}
+        primary={{ label: 'Talk to an expert', to: '/contact' }}
         secondary={{ label: 'See plans and pricing', to: '/pricing' }}
       />
 
@@ -71,7 +71,7 @@ export default function Services() {
 
       <CtaBand
         title="Not sure which one you need?"
-        text="That's normal. Book a free IT review and we'll look at what you have, then tell you what's worth doing now and what can wait."
+        text="That's normal. Talk to one of our consultants and we'll recommend where to start, based on your environment and priorities."
       />
     </>
   );

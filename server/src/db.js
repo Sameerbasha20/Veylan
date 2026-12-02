@@ -99,6 +99,7 @@ export async function initDb() {
     );
     console.log(`[db] Seeded ${seed.length} starter articles.`);
   }
+  await initPartners();
   console.log(`[db] Connected to ${usingTurso ? 'Turso' : 'local SQLite file'}.`);
 }
 
@@ -206,4 +207,90 @@ export async function updateArticle(id, a) {
 
 export async function deleteArticle(id) {
   return (await run('DELETE FROM articles WHERE id = ?', [id])).changes > 0;
+}
+
+// ---------- partners and sponsors ----------
+
+export const PARTNER_TYPES = ['Technology partner', 'Certification', 'Sponsor'];
+
+// Fictional sample partners (Microsoft's demo brand names) so the strip isn't empty before real logos arrive.
+const SAMPLE_PARTNERS = [
+  ['Northwind Cloud', '/media/partners/northwind-cloud.svg', 'Technology partner'],
+  ['Contoso Security', '/media/partners/contoso-security.svg', 'Technology partner'],
+  ['Fabrikam Networks', '/media/partners/fabrikam-networks.svg', 'Technology partner'],
+  ['Tailspin Backup', '/media/partners/tailspin-backup.svg', 'Technology partner'],
+  ['Adatum Identity', '/media/partners/adatum-identity.svg', 'Certification'],
+  ['Litware Labs', '/media/partners/litware-labs.svg', 'Sponsor'],
+];
+
+/** Creates the partners table and seeds sample partners on first run. Called from initDb(). */
+export async function initPartners() {
+  await db.executeMultiple(`
+    CREATE TABLE IF NOT EXISTS partners (
+      id          INTEGER PRIMARY KEY AUTOINCREMENT,
+      name        TEXT    NOT NULL,
+      logo        TEXT    NOT NULL,
+      website     TEXT    NOT NULL DEFAULT '',
+      type        TEXT    NOT NULL DEFAULT 'Technology partner',
+      description TEXT    NOT NULL DEFAULT '',
+      sort_order  INTEGER NOT NULL DEFAULT 0,
+      active      INTEGER NOT NULL DEFAULT 1,
+      sample      INTEGER NOT NULL DEFAULT 0,
+      created_at  TEXT    NOT NULL DEFAULT (${NOW}),
+      updated_at  TEXT    NOT NULL DEFAULT (${NOW})
+    );
+    CREATE INDEX IF NOT EXISTS idx_partners_order ON partners(active, sort_order);
+  `);
+  const { n } = await one('SELECT COUNT(*) AS n FROM partners');
+  if (Number(n) === 0) {
+    await db.batch(
+      SAMPLE_PARTNERS.map(([name, logo, type], i) => ({
+        sql: 'INSERT INTO partners (name, logo, type, sort_order, active, sample) VALUES (?, ?, ?, ?, 1, 1)',
+        args: [name, logo, type, i + 1],
+      })),
+      'write',
+    );
+    console.log(`[db] Seeded ${SAMPLE_PARTNERS.length} sample partners.`);
+  }
+}
+
+const partnerRow = (r) => (r ? { ...r, active: Boolean(r.active), sample: Boolean(r.sample) } : r);
+
+export async function listPartners({ activeOnly = false } = {}) {
+  const sql = activeOnly
+    ? 'SELECT id, name, logo, website, type, description, sample FROM partners WHERE active = 1 ORDER BY sort_order, id'
+    : 'SELECT * FROM partners ORDER BY sort_order, id';
+  return (await all(sql)).map(partnerRow);
+}
+
+export async function getPartner(id) {
+  return partnerRow(await one('SELECT * FROM partners WHERE id = ?', [id]));
+}
+
+export async function createPartner(p) {
+  const { m } = await one('SELECT COALESCE(MAX(sort_order), 0) AS m FROM partners');
+  const { lastId } = await run(
+    'INSERT INTO partners (name, logo, website, type, description, sort_order, active, sample) VALUES (?, ?, ?, ?, ?, ?, ?, 0)',
+    [p.name, p.logo, p.website, p.type, p.description, Number(m) + 1, p.active ? 1 : 0],
+  );
+  return getPartner(lastId);
+}
+
+export async function updatePartner(id, p) {
+  if (!(await getPartner(id))) return null;
+  await run(
+    `UPDATE partners SET name = ?, logo = ?, website = ?, type = ?, description = ?, active = ?, sample = 0, updated_at = ${NOW} WHERE id = ?`,
+    [p.name, p.logo, p.website, p.type, p.description, p.active ? 1 : 0, id],
+  );
+  return getPartner(id);
+}
+
+/** Saves a new display order: ids in the order they should appear. */
+export async function reorderPartners(ids) {
+  await db.batch(ids.map((id, i) => ({ sql: 'UPDATE partners SET sort_order = ? WHERE id = ?', args: [i + 1, id] })), 'write');
+  return listPartners();
+}
+
+export async function deletePartner(id) {
+  return (await run('DELETE FROM partners WHERE id = ?', [id])).changes > 0;
 }

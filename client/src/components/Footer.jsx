@@ -15,7 +15,7 @@ export default function Footer() {
             </Link>
             <p>{company.tagline}</p>
             <Link to="/contact" className="btn btn-primary btn-sm">
-              Book a free IT review <Icon name="arrow" size={16} />
+              Talk to an expert <Icon name="arrow" size={16} />
             </Link>
           </div>
           <nav className="footer-cols" aria-label="Footer">
@@ -42,7 +42,7 @@ export default function Footer() {
               <ul className="footer-contact">
                 <li><Icon name="mail" size={16} /><a href={`mailto:${company.email}`}>{company.email}</a></li>
                 <li><Icon name="phone" size={16} /><span>{company.phone}</span></li>
-                <li><Icon name="pin" size={16} /><span>{company.location}</span></li>
+                <li><Icon name="pin" size={16} /><span>{company.address}</span></li>
                 <li><Icon name="headset" size={16} /><Link to="/support">Client support</Link></li>
               </ul>
             </div>

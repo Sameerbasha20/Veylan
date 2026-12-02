@@ -45,7 +45,7 @@ export default function Pricing() {
           <Reveal as="p" className="fineprint">
             Not sure which plan fits? <Link to="/contact" className="inline-link">Book a call</Link> and we'll recommend one after looking at your setup.
             <br />
-            Hardware, software licences and on-site work outside [service area] are billed separately.
+            Hardware, software licences and on-site work outside the Dallas–Fort Worth area are billed separately. Prices shown are indicative.
           </Reveal>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
@@ -14,6 +14,10 @@ import ScrubText from '../components/ScrubText.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import HeroBackdrop from '../components/HeroBackdrop.jsx';
 import Icon from '../components/Icon.jsx';
+import VideoModal from '../components/VideoModal.jsx';
+import PartnerStrip from '../components/PartnerStrip.jsx';
+import ClientStories from '../components/home/ClientStories.jsx';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -29,6 +33,7 @@ export default function Home() {
   return (
     <div className="home">
       <Hero />
+      <PartnerStrip />
       <WhoWeAre />
       <WhatWeDo />
       <ProcessTrack
@@ -40,6 +45,7 @@ export default function Home() {
         }
       />
       <Challenges />
+      <ClientStories />
       <Industries />
       <CtaBand
         title="Let's talk about your IT."
@@ -56,9 +62,17 @@ function Hero() {
   const copyY = useTransform(scrollYProgress, [0, 0.6], [0, -120]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
   const spread = useTransform(scrollYProgress, [0, 0.6], [1, 1.06]);
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
+  const reduced = usePrefersReducedMotion();
+  const [videoOpen, setVideoOpen] = useState(false);
 
   return (
     <section className="hx" ref={ref}>
+      {/* Placeholder background video: replace /media/hero-loop.mp4 with the client's footage. */}
+      <motion.div className="hx-video-wrap" style={{ scale: videoScale }} aria-hidden="true">
+        <video className="hx-video" src="/media/hero-loop.mp4" poster="/media/hero-poster.jpg" autoPlay={!reduced} muted loop playsInline preload="metadata" />
+      </motion.div>
+      <div className="hx-video-shade" aria-hidden="true" />
       <HeroBackdrop />
       <motion.div className="container hx-copy" style={{ y: copyY, opacity: copyOpacity }}>
         <motion.p className="hero-badge" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
@@ -70,7 +84,9 @@ function Hero() {
         </motion.p>
         <motion.div className="hero-actions center" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.75, ease }}>
           <Link to="/contact" className="btn btn-primary btn-lg">Book a consultation <Icon name="arrow" size={18} /></Link>
-          <Link to="/services" className="btn btn-outline-light btn-lg">Explore our services</Link>
+          <button type="button" className="btn btn-outline-light btn-lg watch-btn" onClick={() => setVideoOpen(true)}>
+            <span className="play-dot"><Icon name="play" size={14} /></span> Watch the overview
+          </button>
         </motion.div>
       </motion.div>
 
@@ -82,6 +98,7 @@ function Hero() {
         <Reveal as="p" className="hx-commits-label">Our service commitments</Reveal>
         <Commitments />
       </div>
+      <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
     </section>
   );
 }

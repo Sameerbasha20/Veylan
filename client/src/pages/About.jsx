@@ -1,14 +1,15 @@
+import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
-import { seo, company } from '../content/site.js';
+import { seo, company, founder, team } from '../content/site.js';
 import PageHero from '../components/PageHero.jsx';
 import CtaBand from '../components/CtaBand.jsx';
-import ScrubText from '../components/ScrubText.jsx';
+import SampleTag from '../components/SampleTag.jsx';
+import { usePartners } from '../components/PartnerStrip.jsx';
 import { Reveal, Stagger, StaggerItem, SplitHeading } from '../components/motion.jsx';
 import TiltCard from '../components/TiltCard.jsx';
 import Icon from '../components/Icon.jsx';
-
-// Hide the team block until real names and photos arrive.
-const SHOW_TEAM = false;
 
 const values = [
   ['monitor', 'Show the work', 'Clients should see what we do, not just receive an invoice for it.'],
@@ -19,21 +20,44 @@ const values = [
 
 export default function About() {
   useSeo(seo.about);
+  const { hash } = useLocation();
+  const partners = usePartners();
+  const photoRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: photoRef, offset: ['start end', 'end start'] });
+  const photoY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+
+  // Deep link from the menu: /about#partners
+  useEffect(() => {
+    if (hash !== '#partners' || !partners.length) return;
+    const t = setTimeout(() => document.getElementById('partners')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+    return () => clearTimeout(t);
+  }, [hash, partners.length]);
+
+  const types = [...new Set(partners.map((p) => p.type))];
+
   return (
     <>
       <PageHero
         eyebrow="About Veylan Systems"
         title="IT people who'd rather *fix things* than sell things."
-        sub={`Veylan Systems is an IT consulting and software services company based in ${company.location}. We look after the technology of growing businesses, from the laptop on the front desk to the cloud systems behind your website.`}
+        sub={`Veylan Systems is an IT consulting and managed services company based in ${company.location}. We look after the technology of growing organizations, from the laptop on the front desk to the cloud systems behind your website.`}
       />
-      <section className="section">
-        <div className="container narrow-wide">
-          <Reveal as="p" className="eyebrow">Why we started</Reveal>
-          <ScrubText
-            className="why-statement"
-            text="We kept meeting business owners who were paying for IT support but still didn't feel supported. Slow replies, confusing invoices, and nobody who could explain what was going on. We built Veylan to be the opposite."
-          />
-          <p className="placeholder-note">[Replace with the founder's own story.]</p>
+
+      <section className="section founder">
+        <div className="container founder-grid">
+          <div className="founder-photo" ref={photoRef}>
+            <motion.img src={founder.photo} alt={`${founder.name}, ${founder.title}`} style={{ y: photoY }} loading="lazy" />
+            <SampleTag className="on-img" />
+          </div>
+          <div>
+            <Reveal as="p" className="eyebrow">Why we started</Reveal>
+            <SplitHeading as="h2" inView className="h2" text="Built to be the IT partner we *wished existed*" />
+            {founder.story.map((p, i) => <Reveal key={i} as="p" className="lead founder-p" delay={0.08 * (i + 1)}>{p}</Reveal>)}
+            <Reveal className="founder-sign" delay={0.25}>
+              <strong>{founder.name}</strong>
+              <span>{founder.title}</span>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -61,19 +85,70 @@ export default function About() {
         </div>
       </section>
 
-      {SHOW_TEAM && (
-        <section className="section section-mist">
+      <section className="section team-section">
+        <div className="container">
+          <div className="section-head split">
+            <div>
+              <Reveal as="p" className="eyebrow">Our team</Reveal>
+              <SplitHeading as="h2" inView className="h2" text="The people behind *your IT*" />
+            </div>
+            <Reveal as="p" className="lead" delay={0.1}>A small senior team, so you deal with the same people who know your environment.</Reveal>
+          </div>
+          <Stagger className="team-grid" gap={0.08}>
+            {team.map((m) => (
+              <StaggerItem key={m.name} className="team-card">
+                <div className="team-photo">
+                  <img src={m.photo} alt={`${m.name}, ${m.title}`} loading="lazy" />
+                  <SampleTag className="on-img" />
+                  <p className="team-bio">{m.bio}</p>
+                </div>
+                <strong>{m.name}</strong>
+                <span>{m.title}</span>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="office-band">
+        <img src="/media/office.jpg" alt="Veylan Systems office" loading="lazy" />
+        <div className="container office-card-wrap">
+          <Reveal className="office-card">
+            <p className="eyebrow">Visit us</p>
+            <h3>{company.location}</h3>
+            <p><Icon name="pin" size={16} /> {company.address}</p>
+            <p><Icon name="clock" size={16} /> {company.hours}</p>
+            <p><Icon name="phone" size={16} /> {company.phone}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {partners.length > 0 && (
+        <section className="section section-mist" id="partners">
           <div className="container">
-            <Reveal as="h2" className="h2">The team</Reveal>
-            <Stagger className="team" gap={0.08}>
-              {[1, 2, 3].map((n) => (
-                <StaggerItem key={n} className="team-card">
-                  <div className="team-photo" />
-                  <strong>[Name]</strong>
-                  <span>[Title]</span>
-                </StaggerItem>
-              ))}
-            </Stagger>
+            <div className="section-head split">
+              <div>
+                <Reveal as="p" className="eyebrow">Partners</Reveal>
+                <SplitHeading as="h2" inView className="h2" text="Technology partners and *certifications*" />
+              </div>
+              <Reveal as="p" className="lead" delay={0.1}>
+                We work with established vendors so our clients get supported, well-integrated tools.
+                {partners.some((p) => p.sample) && <> <SampleTag>Sample logos</SampleTag></>}
+              </Reveal>
+            </div>
+            {types.map((t) => (
+              <div key={t} className="partner-type">
+                <p className="mini-label">{t}</p>
+                <Stagger className="partner-wall" gap={0.05}>
+                  {partners.filter((p) => p.type === t).map((p) => (
+                    <StaggerItem key={p.id} className="partner-tile">
+                      {p.website ? <a href={p.website} target="_blank" rel="noreferrer"><img src={p.logo} alt={p.name} loading="lazy" /></a> : <img src={p.logo} alt={p.name} loading="lazy" />}
+                      {p.description && <small>{p.description}</small>}
+                    </StaggerItem>
+                  ))}
+                </Stagger>
+              </div>
+            ))}
           </div>
         </section>
       )}

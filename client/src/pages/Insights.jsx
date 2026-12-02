@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
 import { categories, fetchArticles } from '../content/insights.js';
+import { categoryCovers } from '../content/site.js';
 import PageHero from '../components/PageHero.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
@@ -19,7 +20,7 @@ export function ArticleCard({ a, i }) {
   return (
     <Link to={`/insights/${a.slug}`} className={`article-card tone-${i % 6}`}>
       <div className="article-card-top">
-        <span className="art" aria-hidden="true" />
+        <img className="article-cover" src={categoryCovers[a.category]} alt="" loading="lazy" />
         <span className="article-chip"><Icon name={categoryIcon[a.category]} size={14} /> {a.category}</span>
       </div>
       <div className="article-card-body">
@@ -75,7 +76,7 @@ export default function Insights() {
           <Reveal y={50}>
             <Link to={`/insights/${featured.slug}`} className="featured-article tone-0">
               <div className="featured-art">
-                <span className="art" aria-hidden="true" />
+                <img className="article-cover" src={categoryCovers[featured.category]} alt="" />
                 <span className="article-chip"><Icon name={categoryIcon[featured.category]} size={14} /> {featured.category}</span>
                 <span className="featured-label">Featured</span>
               </div>
@@ -128,7 +129,7 @@ export default function Insights() {
 
       <CtaBand
         title="Want advice for your own setup?"
-        text="Articles only go so far. In a free 30-minute review we'll look at your actual systems and tell you what we'd fix first."
+        text="Articles only go so far. Our consultants can review your actual environment and recommend what to prioritize."
       />
     </>
   );

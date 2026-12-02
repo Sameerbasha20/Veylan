@@ -10,6 +10,7 @@ import {
   initDb, createEnquiry, listEnquiries, getEnquiry, updateEnquiry, deleteEnquiry, stats, STATUSES,
   ARTICLE_CATEGORIES, ARTICLE_STATUSES, listArticles, getArticle, getPublishedArticleBySlug,
   slugTaken, createArticle, updateArticle, deleteArticle,
+  PARTNER_TYPES, listPartners, getPartner, createPartner, updatePartner, reorderPartners, deletePartner,
 } from './db.js';
 import { checkCredentials, issueSession, clearSession, readSession, requireAdmin } from './auth.js';
 import { sendEnquiryEmails } from './mail.js';
@@ -28,13 +29,15 @@ app.use(
         defaultSrc: ["'self'"],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-        imgSrc: ["'self'", 'data:'],
+        imgSrc: ["'self'", 'data:', 'https:'],
         scriptSrc: ["'self'"],
         connectSrc: ["'self'"],
       },
     },
   }),
 );
+// Partner logos can be uploaded as images, so that route accepts larger bodies.
+app.use('/api/admin/partners', express.json({ limit: '600kb' }));
 app.use(express.json({ limit: '50kb' }));
 app.use(cookieParser());
 
@@ -214,6 +217,64 @@ app.put('/api/admin/insights/:id', requireAdmin, async (req, res) => {
 
 app.delete('/api/admin/insights/:id', requireAdmin, async (req, res) => {
   if (!(await deleteArticle(Number(req.params.id)))) return res.status(404).json({ error: 'Not found.' });
+  res.json({ ok: true });
+});
+
+// ---------- Partners and sponsors ----------
+
+app.get('/api/partners', async (_req, res) => {
+  res.json({ items: await listPartners({ activeOnly: true }) });
+});
+
+const LOGO_RE = /^(\/media\/[\w./-]+\.(svg|png|jpe?g|webp)|https:\/\/\S+|data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+/=]+)$/;
+const URL_RE = /^https?:\/\/\S+$/;
+
+function validatePartner(body = {}) {
+  const errors = {};
+  const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  const p = {
+    name: str(body.name, 80),
+    logo: typeof body.logo === 'string' ? body.logo.trim() : '',
+    website: str(body.website, 300),
+    type: str(body.type, 40),
+    description: str(body.description, 200),
+    active: body.active !== false,
+  };
+  if (!p.name) errors.name = 'Add the partner name.';
+  if (!p.logo) errors.logo = 'Upload a logo or paste an image link.';
+  else if (p.logo.length > 550000) errors.logo = 'That image is too large. Use a logo under 400 KB.';
+  else if (!LOGO_RE.test(p.logo)) errors.logo = 'Use a PNG, JPG, WebP or SVG image, or an https:// image link.';
+  if (p.website && !URL_RE.test(p.website)) errors.website = 'Use a full link starting with https://';
+  if (!PARTNER_TYPES.includes(p.type)) errors.type = 'Choose a type.';
+  return { p, errors };
+}
+
+app.get('/api/admin/partners', requireAdmin, async (_req, res) => {
+  res.json({ items: await listPartners(), types: PARTNER_TYPES });
+});
+
+app.post('/api/admin/partners', requireAdmin, async (req, res) => {
+  const { p, errors } = validatePartner(req.body);
+  if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the highlighted fields.', fields: errors });
+  res.status(201).json(await createPartner(p));
+});
+
+app.put('/api/admin/partners/order', requireAdmin, async (req, res) => {
+  const ids = Array.isArray(req.body?.ids) ? req.body.ids.map(Number).filter(Number.isInteger) : [];
+  if (!ids.length) return res.status(400).json({ error: 'No order given.' });
+  res.json({ items: await reorderPartners(ids) });
+});
+
+app.put('/api/admin/partners/:id', requireAdmin, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!(await getPartner(id))) return res.status(404).json({ error: 'Not found.' });
+  const { p, errors } = validatePartner(req.body);
+  if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the highlighted fields.', fields: errors });
+  res.json(await updatePartner(id, p));
+});
+
+app.delete('/api/admin/partners/:id', requireAdmin, async (req, res) => {
+  if (!(await deletePartner(Number(req.params.id)))) return res.status(404).json({ error: 'Not found.' });
   res.json({ ok: true });
 });
 

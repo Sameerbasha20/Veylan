@@ -12,8 +12,8 @@ const transporter = configured
   : null;
 
 const FROM = process.env.MAIL_FROM || 'Veylan Systems <hello@veylan.com>';
-const NOTIFY = process.env.NOTIFY_EMAIL || 'hello@veylan.com';
-const PHONE = process.env.COMPANY_PHONE || '[phone]';
+const NOTIFY = process.env.NOTIFY_EMAIL || 'enquiries@veylan.com';
+const PHONE = process.env.COMPANY_PHONE || '+1 (555) 014-2290';
 
 async function send(msg) {
   if (!transporter) {
