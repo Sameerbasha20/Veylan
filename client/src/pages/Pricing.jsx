@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '../hooks/useSeo.js';
 import { seo, plans, pricingFaq } from '../content/site.js';
-import PageHero from '../components/PageHero.jsx';
+import { motion } from 'motion/react';
 import CtaBand from '../components/CtaBand.jsx';
 import Accordion from '../components/Accordion.jsx';
 import Icon from '../components/Icon.jsx';
@@ -12,13 +12,21 @@ export default function Pricing() {
   useSeo(seo.pricing);
   return (
     <>
-      <PageHero
-        eyebrow="Pricing"
-        title="Simple monthly plans. *No long contracts.*"
-        sub="Plans are priced per person, per month. Cancel with 30 days' notice. Projects such as migrations or custom builds are quoted separately, at a fixed price agreed before we start."
-        compact
-      />
-      <section className="section pricing-section">
+      <section className="px-hero">
+        <div className="container px-head">
+          <motion.p className="px-kicker" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>Pricing</motion.p>
+          <SplitHeading as="h1" className="px-title" text="Simple monthly plans. *No long contracts.*" delay={0.1} />
+          <motion.p className="px-sub" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.35 }}>
+            Priced per person, per month. Projects such as migrations or custom builds are quoted separately, at a fixed price agreed before we start.
+          </motion.p>
+          <motion.ul className="px-facts" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.5 } } }}>
+            {['Per user, per month', '30 days notice to cancel', 'Fixed-price projects'].map((t) => (
+              <motion.li key={t} variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}><Icon name="check" size={14} stroke={2.6} /> {t}</motion.li>
+            ))}
+          </motion.ul>
+        </div>
+      </section>
+      <section className="section pricing-section px-plans">
         <div className="container">
           <Stagger className="plans" gap={0.1}>
             {plans.map((p) => (

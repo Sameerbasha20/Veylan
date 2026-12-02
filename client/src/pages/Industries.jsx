@@ -1,25 +1,56 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '../hooks/useSeo.js';
 import { seo, industries, industryImages } from '../content/site.js';
-import PageHero from '../components/PageHero.jsx';
+import { motion } from 'motion/react';
+import { SplitHeading } from '../components/motion.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
 import { Reveal, Stagger, StaggerItem } from '../components/motion.jsx';
+
+const ease = [0.22, 1, 0.36, 1];
 
 export default function Industries() {
   useSeo(seo.industries);
   return (
     <>
-      <PageHero
-        eyebrow="Industries"
-        title="Built for businesses where *downtime* costs money."
-        sub="Every industry breaks in its own way. Here's what we focus on for the teams we support most."
-      />
+      <section className="ix-hero">
+        <div className="ix-mosaic" aria-hidden="true">
+          {industries.map((ind, i) => (
+            <motion.div
+              key={ind.title}
+              className="ix-tile"
+              initial={{ opacity: 0, scale: 1.12 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.1, delay: i * 0.12, ease }}
+            >
+              <img src={industryImages[ind.title]} alt="" />
+            </motion.div>
+          ))}
+        </div>
+        <div className="ix-shade" aria-hidden="true" />
+        <div className="container ix-content">
+          <motion.p className="ix-kicker" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3, ease }}>
+            Industries we serve
+          </motion.p>
+          <SplitHeading as="h1" className="ix-title" text="Built for businesses where *downtime* costs money." delay={0.4} />
+          <motion.p className="ix-sub" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.7, ease }}>
+            Every industry breaks in its own way. Here is what we focus on for the teams we support most.
+          </motion.p>
+          <motion.div className="ix-chips" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.85 } } }}>
+            {industries.map((ind, i) => (
+              <motion.a key={ind.title} href={`#industry-${i + 1}`} className="ix-chip" variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
+                onClick={(e) => { e.preventDefault(); document.getElementById(`industry-${i + 1}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
+                <Icon name={ind.icon} size={16} /> {ind.title}
+              </motion.a>
+            ))}
+          </motion.div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container industry-detail-list">
           {industries.map((ind, i) => (
-            <Reveal key={ind.title} className={`industry-detail tone-p${i}`} y={50}>
+            <Reveal key={ind.title} id={`industry-${i + 1}`} className={`industry-detail tone-p${i}`} y={50}>
               <div className="industry-detail-art">
                 <img className="industry-detail-img" src={industryImages[ind.title]} alt="" loading="lazy" />
                 <span className="art art-tint" aria-hidden="true" />

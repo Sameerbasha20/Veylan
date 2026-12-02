@@ -3,13 +3,19 @@ import { useLocation } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
 import { seo, company, founder, team, stock } from '../content/site.js';
-import PageHero from '../components/PageHero.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import SampleTag from '../components/SampleTag.jsx';
 import { usePartners } from '../components/PartnerStrip.jsx';
 import { Reveal, Stagger, StaggerItem, SplitHeading } from '../components/motion.jsx';
 import TiltCard from '../components/TiltCard.jsx';
 import Icon from '../components/Icon.jsx';
+
+const aboutStats = [
+  ['1 hour', 'Response when the whole office is down'],
+  ['24/7', 'Critical support on the Business plan'],
+  ['30 days', 'Notice to leave. No long contracts'],
+  ['One team', 'For devices, cloud, security and strategy'],
+];
 
 const values = [
   ['monitor', 'Show the work', 'Clients should see what we do, not just receive an invoice for it.'],
@@ -37,11 +43,39 @@ export default function About() {
 
   return (
     <>
-      <PageHero
-        eyebrow="About Veylan Systems"
-        title="IT people who'd rather *fix things* than sell things."
-        sub={`Veylan Systems is an IT consulting and managed services company based in ${company.location}. We look after the technology of growing organizations, from the laptop on the front desk to the cloud systems behind your website.`}
-      />
+      <section className="ax-hero">
+        <div className="container ax-grid">
+          <div className="ax-copy">
+            <motion.p className="ax-kicker" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+              About Veylan Systems
+            </motion.p>
+            <SplitHeading as="h1" className="ax-title" text="IT people who'd rather *fix things* than sell things." delay={0.1} />
+            <motion.p className="ax-sub" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4 }}>
+              {`An IT consulting and managed services company based in ${company.location}, looking after everything from the laptop on the front desk to the cloud systems behind your website.`}
+            </motion.p>
+          </div>
+          <div className="ax-photos">
+            <motion.div className="ax-photo ax-photo-main" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }}>
+              <img src={stock.aboutTeam} alt="The Veylan Systems team at work" />
+            </motion.div>
+            <motion.div className="ax-photo ax-photo-small" initial={{ opacity: 0, y: 40, rotate: 4 }} animate={{ opacity: 1, y: 0, rotate: -3 }} transition={{ duration: 0.9, delay: 0.45 }}>
+              <img src={stock.whoWeAre} alt="" />
+            </motion.div>
+            <motion.div className="ax-badge" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.8 }}>
+              <span className="pulse-dot" /> Based in {company.location}
+            </motion.div>
+          </div>
+        </div>
+        <div className="container">
+          <motion.dl className="ax-stats" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.7 } } }}>
+            {aboutStats.map(([n, l]) => (
+              <motion.div key={l} variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}>
+                <dt>{n}</dt><dd>{l}</dd>
+              </motion.div>
+            ))}
+          </motion.dl>
+        </div>
+      </section>
 
       <section className="section founder">
         <div className="container founder-grid">

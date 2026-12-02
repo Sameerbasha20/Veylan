@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
 import { categories, fetchArticles } from '../content/insights.js';
 import { categoryCovers } from '../content/site.js';
-import PageHero from '../components/PageHero.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
 import { Reveal } from '../components/motion.jsx';
@@ -53,12 +52,30 @@ export default function Insights() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Insights"
-        title="Practical IT advice, *without the jargon.*"
-        sub="Short, plain-language articles on security, cloud and running IT well, written for owners and office managers rather than IT specialists."
-        compact
-      />
+      <section className="mx-hero">
+        <div className="container">
+          <div className="mx-rule">
+            <span>Veylan Systems</span>
+            <span>{articles ? `${articles.length} articles` : 'Practical IT advice'}</span>
+            <span>Updated {list[0] ? formatDate(list.reduce((m, a) => (a.date > m ? a.date : m), list[0].date)) : 'regularly'}</span>
+          </div>
+          <div className="mx-head">
+            <motion.h1 className="mx-title" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
+              Insights<span>.</span>
+            </motion.h1>
+            <motion.p className="mx-sub" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.25, ease }}>
+              Practical IT advice, without the jargon. Short articles on security, cloud and running IT well, written for owners and office managers.
+            </motion.p>
+          </div>
+          <div className="mx-cats">
+            {categories.filter((c) => c !== 'All').map((c) => (
+              <button type="button" key={c} onClick={() => { setCat(c); document.querySelector('.insights-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
+                <Icon name={categoryIcon[c]} size={15} /> {c}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {error && (
         <section className="section"><div className="container"><p className="form-alert">{error} Please refresh the page.</p></div></section>

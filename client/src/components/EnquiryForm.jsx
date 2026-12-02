@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { company, enquiryOptions } from '../content/site.js';
 import Icon from './Icon.jsx';
-import { trackEvent } from '../lib/analytics.js';
+import { trackEvent } from '../lib/pageEvents.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+()\d\s.-]{7,20}$/;

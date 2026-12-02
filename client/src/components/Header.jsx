@@ -32,6 +32,8 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeTimer = useRef(null);
   const { pathname } = useLocation();
+  // Pages that open on a light background need the solid bar from the start.
+  const lightTop = /^\/(services|about|pricing|insights|faq|contact)\/?$/.test(pathname);
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -58,7 +60,7 @@ export default function Header() {
 
   return (
     <>
-      <motion.header className={`nx ${scrolled || open ? 'is-solid' : ''}`} animate={{ y: hidden ? -130 : 0 }} transition={{ duration: 0.35, ease }}>
+      <motion.header className={`nx ${scrolled || open || lightTop ? 'is-solid' : ''}`} animate={{ y: hidden ? -130 : 0 }} transition={{ duration: 0.35, ease }}>
         <div className={`nx-utility ${scrolled ? 'collapsed' : ''}`}>
           <div className="nx-wrap nx-utility-inner">
             <a className="nx-support-line" href={`tel:${company.supportPhone.replace(/[^+\d]/g, '')}`}>

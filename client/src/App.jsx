@@ -20,7 +20,7 @@ import ThankYou from './pages/ThankYou.jsx';
 import Legal from './pages/Legal.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion.js';
-import { trackPage } from './lib/analytics.js';
+import { trackPage } from './lib/pageEvents.js';
 
 const AdminApp = lazy(() => import('./pages/admin/AdminApp.jsx'));
 

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useSeo } from '../hooks/useSeo.js';
 import { seo, services, serviceGroups, serviceBySlug, challenges, serviceHighlights } from '../content/site.js';
 import ArtCard from '../components/ArtCard.jsx';
-import PageHero from '../components/PageHero.jsx';
+import ServicesIndexHero from '../components/heroes/ServicesIndexHero.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
 import { Reveal, Stagger, StaggerItem } from '../components/motion.jsx';
@@ -11,13 +11,7 @@ export default function Services() {
   useSeo(seo.services);
   return (
     <>
-      <PageHero
-        eyebrow="Services"
-        title="Ten services. One team that *knows* your setup."
-        sub="Most clients start with managed IT and help desk, then add security, cloud or project work as they grow. You can also bring us in for just one thing."
-        primary={{ label: 'Talk to an expert', to: '/contact' }}
-        secondary={{ label: 'See plans and pricing', to: '/pricing' }}
-      />
+      <ServicesIndexHero />
 
       {serviceGroups.map((g, gi) => (
         <section key={g.title} className={`section svc-group ${gi % 2 ? 'section-mist' : ''}`}>
