@@ -4,7 +4,7 @@ import { motion, useScroll, useSpring } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
 import { fetchArticle, fetchArticles } from '../content/insights.js';
 import ArticleBody from '../components/ArticleBody.jsx';
-import HeroBackdrop from '../components/HeroBackdrop.jsx';
+import { categoryCovers } from '../content/site.js';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
 import NotFound from './NotFound.jsx';
@@ -29,28 +29,29 @@ export default function InsightArticle() {
 
   if (error) return <section className="section"><div className="container"><p className="form-alert">{error} Please refresh the page.</p></div></section>;
   if (a === null) return <NotFound />;
-  if (a === undefined) return <section className="status-page"><HeroBackdrop /><div className="container center insights-loading light"><span className="spinner" /> Loading article...</div></section>;
+  if (a === undefined) return <section className="rx-hero rx-loading"><div className="container center insights-loading"><span className="spinner dark" /> Loading article...</div></section>;
 
   const more = [...all.filter((x) => x.slug !== a.slug && x.category === a.category), ...all.filter((x) => x.slug !== a.slug && x.category !== a.category)].slice(0, 3);
 
   return (
     <>
       <motion.div className="read-progress" style={{ scaleX: progress }} aria-hidden="true" />
-      <section className="page-hero compact article-hero">
-        <HeroBackdrop />
-        <div className="container article-hero-inner">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
-            <Link to="/insights" className="back-link-light"><Icon name="arrow" size={15} className="flip-x" /> All insights</Link>
+      <header className="rx-hero">
+        <div className="container rx-head">
+          <motion.div className="rx-top" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+            <Link to="/insights" className="rx-back"><Icon name="arrow" size={15} className="flip-x" /> All insights</Link>
+            <span className="rx-cat">{a.category}</span>
           </motion.div>
-          <motion.p className="hero-badge" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.05, ease }}>
-            <span className="pulse-dot" /> {a.category}
-          </motion.p>
-          <SplitHeading as="h1" className="page-title article-title" text={a.title} delay={0.15} />
-          <motion.p className="article-hero-meta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-            Veylan Systems team · {formatDate(a.date)} · {a.minutes} min read
+          <SplitHeading as="h1" className="rx-title" text={a.title} delay={0.1} />
+          <motion.p className="rx-meta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
+            <span className="rx-avatar"><img src="/brand/mark-white.png" alt="" /></span>
+            <span><strong>Veylan Systems team</strong><small>{formatDate(a.date)} · {a.minutes} min read</small></span>
           </motion.p>
         </div>
-      </section>
+        <motion.div className="container rx-cover" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.25, ease }}>
+          <img src={categoryCovers[a.category] || categoryCovers['Managed IT']} alt="" />
+        </motion.div>
+      </header>
 
       <article className="section article-body">
         <div className="container article-container">
@@ -59,7 +60,7 @@ export default function InsightArticle() {
           <Reveal className="article-aside">
             <strong>Want a second opinion on your setup?</strong>
             <span>Talk to one of our consultants about your environment and get practical, written recommendations.</span>
-            <Link to="/contact" className="btn btn-primary btn-sm">Talk to an expert <Icon name="arrow" size={16} /></Link>
+            <Link to="/contact" className="btn btn-primary btn-sm">Contact us <Icon name="arrow" size={16} /></Link>
           </Reveal>
         </div>
       </article>

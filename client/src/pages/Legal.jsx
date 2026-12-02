@@ -1,6 +1,7 @@
 import { useSeo } from '../hooks/useSeo.js';
 import { company } from '../content/site.js';
-import PageHero from '../components/PageHero.jsx';
+import { Link } from 'react-router-dom';
+import Icon from '../components/Icon.jsx';
 
 // TEMPLATE TEXT: a starting point only. The client's legal counsel must review and approve before launch.
 const UPDATED = 'December 2, 2026';
@@ -49,24 +50,46 @@ const content = {
   },
 };
 
+const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export default function Legal({ kind }) {
   const c = content[kind];
   useSeo({ title: `${c.title}, Veylan Systems` });
+  const other = kind === 'privacy' ? ['/terms', 'Terms of use'] : ['/privacy', 'Privacy policy'];
+  const go = (e, id) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   return (
-    <>
-      <PageHero eyebrow="Legal" title={c.title} sub={`Last updated ${UPDATED}`} compact />
-      <section className="section">
-        <div className="container narrow prose legal">
-          <p className="legal-note">Template text for review. This page must be reviewed and approved by legal counsel before launch.</p>
-          <p className="legal-intro">{c.intro}</p>
-          {c.sections.map(([h, paras]) => (
-            <div key={h} className="legal-section">
-              <h2>{h}</h2>
-              {paras.length > 1 ? <ul>{paras.map((p) => <li key={p}>{p}</li>)}</ul> : <p>{paras[0]}</p>}
-            </div>
-          ))}
+    <section className="lx-page">
+      <div className="container">
+        <header className="lx-head">
+          <p className="lx-kicker">Legal</p>
+          <h1 className="lx-title">{c.title}</h1>
+          <p className="lx-meta">Last updated {UPDATED} · Veylan Systems</p>
+        </header>
+        <div className="lx-grid">
+          <aside className="lx-toc">
+            <p>On this page</p>
+            <ol>
+              {c.sections.map(([h]) => (
+                <li key={h}><a href={`#${slugify(h)}`} onClick={(e) => go(e, slugify(h))}>{h}</a></li>
+              ))}
+            </ol>
+            <Link to={other[0]} className="lx-other">{other[1]} <Icon name="arrow" size={14} /></Link>
+          </aside>
+          <div className="lx-doc prose legal">
+            <p className="legal-note">Template text for review. This page must be reviewed and approved by legal counsel before launch.</p>
+            <p className="legal-intro">{c.intro}</p>
+            {c.sections.map(([h, paras], i) => (
+              <div key={h} id={slugify(h)} className="legal-section lx-section">
+                <h2><span>{String(i + 1).padStart(2, '0')}</span>{h}</h2>
+                {paras.length > 1 ? <ul>{paras.map((p) => <li key={p}>{p}</li>)}</ul> : <p>{paras[0]}</p>}
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

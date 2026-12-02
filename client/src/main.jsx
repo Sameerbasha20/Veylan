@@ -8,6 +8,7 @@ import './styles/extras.css';
 import './styles/media.css';
 import './styles/footer.css';
 import './styles/pages.css';
+import './styles/pages2.css';
 
 // The app manages scroll position itself (see ScrollReset in App.jsx).
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

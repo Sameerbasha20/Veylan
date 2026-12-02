@@ -1,12 +1,35 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '../hooks/useSeo.js';
 import { seo, company } from '../content/site.js';
-import PageHero from '../components/PageHero.jsx';
+import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import Icon from '../components/Icon.jsx';
-import { Reveal, Stagger, StaggerItem, SpotlightCard } from '../components/motion.jsx';
+import { Reveal, Stagger, StaggerItem, SpotlightCard, SplitHeading } from '../components/motion.jsx';
+
+// Help desk hours: Monday to Friday, 8 AM to 6 PM Central (company.hours).
+function deskStatus() {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).map((p) => [p.type, p.value]),
+  );
+  const h = Number(parts.hour) + Number(parts.minute) / 60;
+  const weekday = !['Sat', 'Sun'].includes(parts.weekday);
+  const time = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }).format(new Date());
+  return { open: weekday && h >= 8 && h < 18, time };
+}
+
+function useDeskStatus() {
+  const [now, setNow] = useState(deskStatus);
+  useEffect(() => {
+    const id = setInterval(() => setNow(deskStatus()), 30000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
+}
 
 export default function Support() {
   useSeo(seo.support);
+  const now = useDeskStatus();
   const cards = [
     {
       icon: 'alert', tone: 'urgent', title: 'Something critical is down.',
@@ -26,7 +49,41 @@ export default function Support() {
   ];
   return (
     <>
-      <PageHero eyebrow="Client support" title="Need help? *We're here.*" sub="For existing Veylan clients. Pick the fastest option for how urgent it is." compact />
+      <section className="spx-hero">
+        <div className="container spx-grid">
+          <div>
+            <motion.p className="spx-kicker" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>Client support</motion.p>
+            <SplitHeading as="h1" className="spx-title" text="Need help? *We're here.*" delay={0.1} />
+            <motion.p className="spx-sub" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.7 }}>
+              For existing Veylan clients. Pick the fastest option for how urgent it is.
+            </motion.p>
+          </div>
+          <motion.div className="spx-board" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.8 }} aria-label="Support status">
+            <div className="spx-board-head">
+              <span>Support status</span>
+              <span className="spx-clock">{now.time} CT</span>
+            </div>
+            <ul>
+              <li>
+                <span className={`spx-dot ${now.open ? 'on' : 'off'}`} />
+                <span className="spx-line"><strong>Help desk</strong><small>{company.hours}</small></span>
+                <span className={`spx-state ${now.open ? 'on' : 'off'}`}>{now.open ? 'Open now' : 'Closed now'}</span>
+              </li>
+              <li>
+                <span className="spx-dot on" />
+                <span className="spx-line"><strong>Critical support line</strong><small>{company.supportPhone}</small></span>
+                <span className="spx-state on">24/7</span>
+              </li>
+              <li>
+                <span className="spx-dot on" />
+                <span className="spx-line"><strong>Client portal</strong><small>Tickets and dashboard</small></span>
+                <a className="spx-state link" href={company.portalUrl}>Open <Icon name="arrowUpRight" size={13} /></a>
+              </li>
+            </ul>
+            {!now.open && <p className="spx-note">Outside help desk hours? Email or open a ticket and we'll pick it up first thing. Call the critical line if the office can't work.</p>}
+          </motion.div>
+        </div>
+      </section>
       <section className="section">
         <div className="container">
           <Stagger className="support-cards" gap={0.1}>
@@ -45,7 +102,7 @@ export default function Support() {
             <Reveal className="support-links">
               <p><Icon name="clock" size={18} /> Help desk hours: {company.hours}</p>
               <p><Icon name="monitor" size={18} /> Client dashboard: <a className="inline-link" href={company.portalUrl}>portal.veylan.com</a></p>
-              <p><Icon name="arrow" size={18} /> Not a client yet? <Link to="/contact" className="inline-link">Talk to an expert</Link></p>
+              <p><Icon name="arrow" size={18} /> Not a client yet? <Link to="/contact" className="inline-link">Contact us</Link></p>
             </Reveal>
             <Reveal className="security-note" delay={0.1}>
               <Icon name="shield" size={22} />

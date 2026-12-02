@@ -1,13 +1,15 @@
 import { Link, useParams } from 'react-router-dom';
 import { useSeo } from '../hooks/useSeo.js';
-import { services, serviceBySlug, serviceFacts, onboarding, company } from '../content/site.js';
+import { services, serviceBySlug, serviceFacts, onboarding, company, servicePhoto } from '../content/site.js';
 import ArtCard from '../components/ArtCard.jsx';
 import TiltCard from '../components/TiltCard.jsx';
-import PageHero from '../components/PageHero.jsx';
+import { motion } from 'motion/react';
 import Accordion from '../components/Accordion.jsx';
 import Icon from '../components/Icon.jsx';
 import NotFound from './NotFound.jsx';
-import { Reveal, Stagger, StaggerItem } from '../components/motion.jsx';
+import { Reveal, Stagger, StaggerItem, SplitHeading } from '../components/motion.jsx';
+
+const ease = [0.22, 1, 0.36, 1];
 import { ChatVisual, ChecksVisual, FlowVisual, RoadmapVisual } from '../components/Visuals.jsx';
 
 function BlockVisual({ block }) {
@@ -116,22 +118,37 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <PageHero eyebrow={s.title} icon={s.icon} title={s.hero.headline} sub={s.hero.sub} primary={s.hero.primary} secondary={s.hero.secondary} />
-
-      {facts.length > 0 && (
-        <section className="facts-strip" aria-label={`${s.title} at a glance`}>
-          <div className="container">
-            <Stagger className="facts" gap={0.08}>
+      <section className="dx-hero">
+        <div className="dx-copy">
+          <motion.nav className="dx-crumbs" aria-label="Breadcrumb" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
+            <Link to="/services">Services</Link>
+            <Icon name="chevron" size={14} className="dx-crumb-sep" />
+            <span aria-current="page">{s.title}</span>
+          </motion.nav>
+          <motion.p className="dx-tag" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.05, ease }}>
+            <span className="dx-tag-icon"><Icon name={s.icon} size={16} /></span> {s.title}
+          </motion.p>
+          <SplitHeading as="h1" className="dx-title" text={s.hero.headline} delay={0.12} />
+          <motion.p className="dx-sub" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.35, ease }}>{s.hero.sub}</motion.p>
+          <motion.div className="dx-actions" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.45, ease }}>
+            <Link to="/contact" className="btn btn-primary btn-lg">Contact us <Icon name="arrow" size={18} /></Link>
+            <Link to="/pricing" className="btn btn-ghost btn-lg">See pricing</Link>
+          </motion.div>
+        </div>
+        <div className="dx-visual">
+          <motion.img src={servicePhoto(s.slug)} alt="" initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease }} />
+          {facts.length > 0 && (
+            <motion.dl className="dx-facts" aria-label={`${s.title} at a glance`} initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.1, delayChildren: 0.6 } } }}>
               {facts.map(([big, label]) => (
-                <StaggerItem key={label} className="fact">
-                  <strong>{big}</strong>
-                  <span>{label}</span>
-                </StaggerItem>
+                <motion.div key={label} variants={{ hidden: { opacity: 0, x: 24 }, show: { opacity: 1, x: 0, transition: { duration: 0.6, ease } } }}>
+                  <dt>{big}</dt>
+                  <dd>{label}</dd>
+                </motion.div>
               ))}
-            </Stagger>
-          </div>
-        </section>
-      )}
+            </motion.dl>
+          )}
+        </div>
+      </section>
 
       <section className="section">
         <div className="container svc-blocks">

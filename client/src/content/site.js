@@ -842,3 +842,17 @@ export const categoryCovers = {
   'Managed IT': unsplash('photo-1758873268745-dd2cf0d677b5', 1200), // UikYLDQj9_I
   Strategy: unsplash('photo-1758691736407-02406d18df6c', 1200), // 6CfjB_bQ_FY
 };
+
+// Photo for any service; services without their own photo borrow the closest match.
+export function servicePhoto(slug) {
+  return (
+    stock.serviceArt[slug] ||
+    {
+      'managed-detection-response': stock.serviceArt.cybersecurity,
+      'email-security': categoryCovers.Security,
+      'backup-recovery': stock.serviceArt['managed-it'],
+      compliance: stock.serviceArt['it-strategy'],
+    }[slug] ||
+    stock.office
+  );
+}

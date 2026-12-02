@@ -1,22 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { services, stock, categoryCovers } from '../../content/site.js';
+import { services, servicePhoto as photoFor } from '../../content/site.js';
 import { SplitHeading } from '../motion.jsx';
 import Icon from '../Icon.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
 
-// Services without their own photo borrow the closest match.
-const photoFor = (slug) =>
-  stock.serviceArt[slug] ||
-  {
-    'managed-detection-response': stock.serviceArt.cybersecurity,
-    'email-security': categoryCovers.Security,
-    'backup-recovery': stock.serviceArt['managed-it'],
-    compliance: stock.serviceArt['it-strategy'],
-  }[slug] ||
-  stock.office;
 
 /** Light "service index": every service as a numbered row, with a photo preview that follows the hovered row. */
 export default function ServicesIndexHero() {
