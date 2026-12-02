@@ -1,0 +1,47 @@
+# Render Blueprint for the Veylan Systems API (Node/Express).
+# Render → New → Blueprint → select this repository. Values marked `sync: false`
+# are secrets you enter in the Render dashboard; they are never stored in git.
+services:
+  - type: web
+    name: veylan-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Requests arrive via Vercel's rewrite and then Render's load balancer: two proxy hops.
+      - key: TRUST_PROXY
+        value: "2"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Turso database (required in production: Render's free disk is wiped on every deploy)
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      # Email notifications for new enquiries (optional until SMTP is ready)
+      - key: NOTIFY_EMAIL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: COMPANY_PHONE
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false

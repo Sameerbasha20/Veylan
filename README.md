@@ -4,7 +4,7 @@ Marketing site for Veylan Systems (React + Vite), with a Node/Express API for en
 
 ## Quick start
 
-Requires Node 22.5 or newer (uses the built-in `node:sqlite`).
+Requires Node 22 or newer.
 
 ```bash
 npm install
@@ -18,20 +18,39 @@ npm run dev
 
 ## Production
 
-```bash
-npm run build      # builds client/dist
-npm start          # Express serves the API and the built site on PORT (default 4000)
-```
+The site is split across three services:
 
-Set `NODE_ENV=production` so the admin cookie is sent over HTTPS only. Run behind HTTPS (any Node host such as Render, Railway, a VPS with Nginx, or Azure App Service). Persist `server/data/` (the SQLite file) between deploys.
+| Part | Host | Config |
+| --- | --- | --- |
+| Website (React build) | Vercel, project root `client/` | `client/vercel.json` |
+| API and admin backend | Render (free web service) | `render.yaml` |
+| Database | Turso (hosted SQLite) | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` |
 
-### Moving to the client's account
+Vercel forwards every `/api/*` request to the Render service, so visitors and the admin only ever use the Vercel domain. That keeps the admin sign-in cookie same-site and avoids any cross-origin setup.
 
-1. Create the hosting app and point it at this repo (build: `npm install && npm run build`, start: `npm start`).
-2. Copy the environment variables from `server/.env.example` and set real values, including a new `SESSION_SECRET` and a strong `ADMIN_PASSWORD`.
-3. Configure SMTP so enquiry emails are delivered (until then they are printed to the server log).
-4. Copy `server/data/veylan.db` if existing enquiries should move with it.
-5. Point the domain's DNS at the new host.
+### 1. Database (Turso)
+
+1. Create a database in the Turso dashboard.
+2. Copy its URL (`libsql://...`) and create an auth token for it.
+
+The tables and the six starter articles are created automatically on first start. Locally, leave the `TURSO_*` values empty and a SQLite file in `server/data/` is used instead.
+
+### 2. Backend (Render)
+
+1. Render → **New → Blueprint** → choose this repository. Render reads `render.yaml`.
+2. Fill in the secret values when prompted: `ADMIN_EMAIL`, `ADMIN_PASSWORD` (choose a strong one), `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, and the email settings once SMTP is ready. `SESSION_SECRET` is generated for you.
+3. When it's live, check `https://<service>.onrender.com/api/health` returns `{"ok":true}`.
+
+Free Render services sleep after a period of inactivity, so the first request afterwards can take up to about a minute. A paid instance avoids this.
+
+### 3. Website (Vercel)
+
+1. If the Render service URL isn't `https://veylan-api.onrender.com`, update the `/api` rewrite in `client/vercel.json`.
+2. Create a Vercel project from this repository with **Root Directory** set to `client`, or run `vercel --prod` from `client/`.
+
+### Moving to the client's accounts
+
+Repeat the three steps above under the client's Turso, Render and Vercel accounts, point the domain's DNS at Vercel, and rotate `ADMIN_PASSWORD` and `SESSION_SECRET`.
 
 ## Where things live
 
@@ -46,7 +65,7 @@ Set `NODE_ENV=production` so the admin cookie is sent over HTTPS only. Run behin
 | Styles | `client/src/styles/global.css`, `client/src/styles/home.css` (shared card styles), `client/src/styles/admin.css` |
 | Logo files | `client/public/brand/` |
 | API, validation, admin routes | `server/src/index.js` |
-| Database | `server/src/db.js` (SQLite file at `server/data/veylan.db`) |
+| Database | `server/src/db.js` (libSQL: Turso in production, SQLite file at `server/data/veylan.db` locally) |
 
 ## Placeholders still to replace
 

@@ -6,8 +6,8 @@ import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { createEnquiry, listEnquiries, getEnquiry, updateEnquiry, deleteEnquiry, stats, STATUSES } from './db.js';
 import {
+  initDb, createEnquiry, listEnquiries, getEnquiry, updateEnquiry, deleteEnquiry, stats, STATUSES,
   ARTICLE_CATEGORIES, ARTICLE_STATUSES, listArticles, getArticle, getPublishedArticleBySlug,
   slugTaken, createArticle, updateArticle, deleteArticle,
 } from './db.js';
@@ -19,7 +19,8 @@ const PORT = Number(process.env.PORT || 4000);
 const here = dirname(fileURLToPath(import.meta.url));
 const clientDist = resolve(here, '../../client/dist');
 
-app.set('trust proxy', 1);
+// Number of proxies in front of the app: 1 locally or on Render alone, 2 behind Vercel + Render.
+app.set('trust proxy', Number(process.env.TRUST_PROXY || 1));
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -75,7 +76,7 @@ app.post('/api/enquiries', enquiryLimiter, async (req, res) => {
   const { data, errors } = validateEnquiry(req.body);
   if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the highlighted fields.', fields: errors });
   try {
-    const enquiry = createEnquiry(data);
+    const enquiry = await createEnquiry(data);
     sendEnquiryEmails(enquiry).catch(() => {});
     res.status(201).json({ ok: true, id: enquiry.id });
   } catch (err) {
@@ -109,10 +110,10 @@ app.get('/api/admin/me', (req, res) => {
   res.json({ email: s.sub });
 });
 
-app.get('/api/admin/stats', requireAdmin, (_req, res) => res.json(stats()));
+app.get('/api/admin/stats', requireAdmin, async (_req, res) => res.json(await stats()));
 
-app.get('/api/admin/enquiries', requireAdmin, (req, res) => {
-  res.json({ items: listEnquiries({ status: req.query.status, q: String(req.query.q || '').slice(0, 100) }), statuses: STATUSES });
+app.get('/api/admin/enquiries', requireAdmin, async (req, res) => {
+  res.json({ items: await listEnquiries({ status: req.query.status, q: String(req.query.q || '').slice(0, 100) }), statuses: STATUSES });
 });
 
 const csvCell = (v) => {
@@ -121,41 +122,41 @@ const csvCell = (v) => {
   return `"${s.replace(/"/g, '""')}"`;
 };
 
-app.get('/api/admin/enquiries.csv', requireAdmin, (_req, res) => {
+app.get('/api/admin/enquiries.csv', requireAdmin, async (_req, res) => {
   const cols = ['id', 'created_at', 'status', 'name', 'email', 'phone', 'company', 'team_size', 'interests', 'message', 'notes', 'source'];
-  const rows = listEnquiries().map((e) => cols.map((c) => csvCell(e[c])).join(','));
+  const rows = (await listEnquiries()).map((e) => cols.map((c) => csvCell(e[c])).join(','));
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader('Content-Disposition', `attachment; filename="veylan-enquiries-${new Date().toISOString().slice(0, 10)}.csv"`);
   res.send([cols.join(','), ...rows].join('\n'));
 });
 
-app.get('/api/admin/enquiries/:id', requireAdmin, (req, res) => {
-  const e = getEnquiry(Number(req.params.id));
+app.get('/api/admin/enquiries/:id', requireAdmin, async (req, res) => {
+  const e = await getEnquiry(Number(req.params.id));
   if (!e) return res.status(404).json({ error: 'Not found.' });
   res.json(e);
 });
 
-app.patch('/api/admin/enquiries/:id', requireAdmin, (req, res) => {
+app.patch('/api/admin/enquiries/:id', requireAdmin, async (req, res) => {
   const { status, notes } = req.body || {};
   if (status && !STATUSES.includes(status)) return res.status(400).json({ error: 'Unknown status.' });
-  const e = updateEnquiry(Number(req.params.id), { status, notes });
+  const e = await updateEnquiry(Number(req.params.id), { status, notes });
   if (!e) return res.status(404).json({ error: 'Not found.' });
   res.json(e);
 });
 
-app.delete('/api/admin/enquiries/:id', requireAdmin, (req, res) => {
-  if (!deleteEnquiry(Number(req.params.id))) return res.status(404).json({ error: 'Not found.' });
+app.delete('/api/admin/enquiries/:id', requireAdmin, async (req, res) => {
+  if (!(await deleteEnquiry(Number(req.params.id)))) return res.status(404).json({ error: 'Not found.' });
   res.json({ ok: true });
 });
 
 // ---------- Insights ----------
 
-app.get('/api/insights', (_req, res) => {
-  res.json({ items: listArticles({ publishedOnly: true }), categories: ARTICLE_CATEGORIES });
+app.get('/api/insights', async (_req, res) => {
+  res.json({ items: await listArticles({ publishedOnly: true }), categories: ARTICLE_CATEGORIES });
 });
 
-app.get('/api/insights/:slug', (req, res) => {
-  const a = getPublishedArticleBySlug(String(req.params.slug));
+app.get('/api/insights/:slug', async (req, res) => {
+  const a = await getPublishedArticleBySlug(String(req.params.slug));
   if (!a) return res.status(404).json({ error: 'Article not found.' });
   res.json(a);
 });
@@ -163,7 +164,7 @@ app.get('/api/insights/:slug', (req, res) => {
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-function validateArticle(body = {}, id = 0) {
+async function validateArticle(body = {}, id = 0) {
   const errors = {};
   const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
   const a = {
@@ -178,7 +179,7 @@ function validateArticle(body = {}, id = 0) {
   };
   if (!a.title) errors.title = 'Add a title.';
   if (!SLUG_RE.test(a.slug)) errors.slug = 'Use lowercase letters, numbers and hyphens only.';
-  else if (slugTaken(a.slug, id)) errors.slug = 'Another article already uses this web address.';
+  else if (await slugTaken(a.slug, id)) errors.slug = 'Another article already uses this web address.';
   if (!ARTICLE_CATEGORIES.includes(a.category)) errors.category = 'Choose a category.';
   if (!a.excerpt) errors.excerpt = 'Add a short summary.';
   if (!a.body) errors.body = 'The article needs some text.';
@@ -187,36 +188,42 @@ function validateArticle(body = {}, id = 0) {
   return { a, errors };
 }
 
-app.get('/api/admin/insights', requireAdmin, (_req, res) => {
-  res.json({ items: listArticles(), categories: ARTICLE_CATEGORIES, statuses: ARTICLE_STATUSES });
+app.get('/api/admin/insights', requireAdmin, async (_req, res) => {
+  res.json({ items: await listArticles(), categories: ARTICLE_CATEGORIES, statuses: ARTICLE_STATUSES });
 });
 
-app.get('/api/admin/insights/:id', requireAdmin, (req, res) => {
-  const a = getArticle(Number(req.params.id));
+app.get('/api/admin/insights/:id', requireAdmin, async (req, res) => {
+  const a = await getArticle(Number(req.params.id));
   if (!a) return res.status(404).json({ error: 'Not found.' });
   res.json(a);
 });
 
-app.post('/api/admin/insights', requireAdmin, (req, res) => {
-  const { a, errors } = validateArticle(req.body);
+app.post('/api/admin/insights', requireAdmin, async (req, res) => {
+  const { a, errors } = await validateArticle(req.body);
   if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the highlighted fields.', fields: errors });
-  res.status(201).json(createArticle(a));
+  res.status(201).json(await createArticle(a));
 });
 
-app.put('/api/admin/insights/:id', requireAdmin, (req, res) => {
+app.put('/api/admin/insights/:id', requireAdmin, async (req, res) => {
   const id = Number(req.params.id);
-  if (!getArticle(id)) return res.status(404).json({ error: 'Not found.' });
-  const { a, errors } = validateArticle(req.body, id);
+  if (!(await getArticle(id))) return res.status(404).json({ error: 'Not found.' });
+  const { a, errors } = await validateArticle(req.body, id);
   if (Object.keys(errors).length) return res.status(400).json({ error: 'Please check the highlighted fields.', fields: errors });
-  res.json(updateArticle(id, a));
+  res.json(await updateArticle(id, a));
 });
 
-app.delete('/api/admin/insights/:id', requireAdmin, (req, res) => {
-  if (!deleteArticle(Number(req.params.id))) return res.status(404).json({ error: 'Not found.' });
+app.delete('/api/admin/insights/:id', requireAdmin, async (req, res) => {
+  if (!(await deleteArticle(Number(req.params.id)))) return res.status(404).json({ error: 'Not found.' });
   res.json({ ok: true });
 });
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found.' }));
+
+// eslint-disable-next-line no-unused-vars
+app.use((err, _req, res, _next) => {
+  console.error('[api] error', err);
+  res.status(500).json({ error: 'Something went wrong on our side. Please try again.' });
+});
 
 // ---------- Static client (production) ----------
 
@@ -225,7 +232,14 @@ if (existsSync(clientDist)) {
   app.get(/.*/, (_req, res) => res.sendFile(resolve(clientDist, 'index.html')));
 }
 
-app.listen(PORT, () => {
-  console.log(`[api] Veylan server on http://localhost:${PORT}`);
-  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) console.warn('[api] ADMIN_EMAIL / ADMIN_PASSWORD not set: admin sign-in is disabled.');
-});
+initDb()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`[api] Veylan server on http://localhost:${PORT}`);
+      if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) console.warn('[api] ADMIN_EMAIL / ADMIN_PASSWORD not set: admin sign-in is disabled.');
+    });
+  })
+  .catch((err) => {
+    console.error('[db] Could not connect to the database:', err.message);
+    process.exit(1);
+  });
