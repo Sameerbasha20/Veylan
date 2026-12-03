@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
 import {
   seo, stock, testimonials, services, servicePhoto, industries, industryImages,
-  challenges, serviceBySlug, steps, problems, caseStudy, faqGroups,
+  steps, problems, caseStudy, faqGroups,
 } from '../content/site.js';
 import { SplitHeading } from '../components/motion.jsx';
 import HeroShowcase from '../components/home/HeroShowcase.jsx';
@@ -23,6 +23,9 @@ const rise = (i, step = 0.06) => ({
   viewport: view,
   transition: { duration: 0.5, delay: (i % 5) * step, ease },
 });
+
+// The six core services; the rest are one click away under All services.
+const coreServices = services.filter((s) => stock.serviceArt[s.slug]);
 
 const homeFaq = [faqGroups[0].items[1], faqGroups[1].items[0], faqGroups[2].items[0], faqGroups[0].items[0], faqGroups[3].items[0]];
 
@@ -49,9 +52,9 @@ export default function Home() {
       {/* Services */}
       <section className="hsec">
         <div className="container">
-          <Head eyebrow="Services" title="Everything your IT needs, from one team." to="/services" label="All services" />
+          <Head eyebrow="Services" title="Everything your IT needs, from one team." to="/services" label={`All ${services.length} services`} />
           <div className="svc-grid">
-            {services.map((s, i) => (
+            {coreServices.map((s, i) => (
               <motion.div key={s.slug} {...rise(i)}>
                 <Link to={`/services/${s.slug}`} className="svc-card">
                   <span className="svc-photo"><img src={servicePhoto(s.slug)} alt="" loading="lazy" /></span>
@@ -65,28 +68,6 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Find help by challenge */}
-      <section className="hsec hsec-mist hsec-tight">
-        <div className="container chal">
-          <div className="chal-intro">
-            <p className="eyebrow">Start with the problem</p>
-            <h2 className="h3">What&rsquo;s getting in your way?</h2>
-            <p>Pick the one that sounds familiar. We&rsquo;ll show you how we handle it.</p>
-          </div>
-          <ul className="chal-list">
-            {challenges.map((c, i) => (
-              <motion.li key={c.label} {...rise(i, 0.04)}>
-                <Link to={`/services/${c.slug}`} className="chal-chip">
-                  <span>{c.label}</span>
-                  <small>{serviceBySlug[c.slug]?.title}</small>
-                  <Icon name="arrow" size={15} />
-                </Link>
-              </motion.li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -144,7 +125,7 @@ export default function Home() {
           <Head light eyebrow="What we fix" title="The problems we hear about most." to="/contact" label="Talk it through" />
           <div className="fix-grid">
             {problems.map((p, i) => (
-              <motion.article key={p.title} className="fix-card" {...rise(i, 0.08)} tabIndex={0}>
+              <motion.article key={p.title} className="fix-card" {...rise(i, 0.08)}>
                 <span className="fix-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{p.title}</h3>
                 <p className="fix-problem">{p.problem}</p>
