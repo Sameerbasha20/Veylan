@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react';
+
+/**
+ * Colour preview for the client. Hidden for normal visitors.
+ * Open any page with ?palette=harbor (or evergreen, graphite, tidewater, original) to turn it on;
+ * the choice sticks while browsing. ?palette=off, or the x button, ends the preview.
+ */
+export const PALETTES = [
+  { id: 'original', name: 'Original', note: 'Navy + electric blue', swatch: ['#00123a', '#2f6bff', '#5cd3ff'] },
+  { id: 'harbor', name: 'Harbor', note: 'Ink navy + brass', swatch: ['#0c1624', '#9a6820', '#f0cf8a'] },
+  { id: 'evergreen', name: 'Evergreen', note: 'Forest + sage', swatch: ['#081c16', '#1f7a5c', '#9be8c6'] },
+  { id: 'graphite', name: 'Graphite', note: 'Charcoal + signal orange', swatch: ['#121417', '#c4461a', '#ffb37a'] },
+  { id: 'tidewater', name: 'Tidewater', note: 'Slate + teal', swatch: ['#0d1d24', '#0f7c80', '#7fe0d8'] },
+];
+const KEY = 'veylan-palette';
+const valid = (id) => PALETTES.some((p) => p.id === id);
+
+/** Runs before first render so the page never flashes the wrong colours. */
+export function applyStoredPalette() {
+  try {
+    const param = new URLSearchParams(window.location.search).get('palette');
+    if (param === 'off') localStorage.removeItem(KEY);
+    else if (valid(param)) localStorage.setItem(KEY, param);
+    const id = localStorage.getItem(KEY);
+    if (valid(id) && id !== 'original') document.documentElement.dataset.palette = id;
+    return valid(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+export default function PaletteSwitcher({ initial }) {
+  const [active, setActive] = useState(initial);
+  const [open, setOpen] = useState(() => new URLSearchParams(window.location.search).has('palette'));
+
+  useEffect(() => {
+    if (!active) return;
+    if (active === 'original') delete document.documentElement.dataset.palette;
+    else document.documentElement.dataset.palette = active;
+    try { localStorage.setItem(KEY, active); } catch { /* private mode */ }
+  }, [active]);
+
+  if (!active) return null;
+
+  const close = () => {
+    try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+    delete document.documentElement.dataset.palette;
+    setActive(null);
+  };
+
+  return (
+    <div className={`pal ${open ? 'is-open' : ''}`} role="region" aria-label="Colour palette preview">
+      <button type="button" className="pal-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        <span className="pal-dots">{PALETTES.find((p) => p.id === active).swatch.map((c) => <i key={c} style={{ background: c }} />)}</span>
+        Palette preview
+      </button>
+      {open && (
+        <ul className="pal-list">
+          {PALETTES.map((p, i) => (
+            <li key={p.id}>
+              <button type="button" className={p.id === active ? 'on' : ''} onClick={() => setActive(p.id)}>
+                <span className="pal-dots">{p.swatch.map((c) => <i key={c} style={{ background: c }} />)}</span>
+                <span><strong>{i + 1}. {p.name}</strong><small>{p.note}</small></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <button type="button" className="pal-close" onClick={close} aria-label="End palette preview">×</button>
+    </div>
+  );
+}

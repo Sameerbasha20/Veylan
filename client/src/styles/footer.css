@@ -2,9 +2,9 @@
    Footer (compact)
    ========================================================= */
 .ft {
-  position: relative; overflow: clip; color: rgba(225, 233, 255, 0.66);
+  position: relative; overflow: clip; color: rgba(var(--tint-rgb), 0.66);
   padding: 56px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: radial-gradient(60% 80% at 100% 0%, rgba(31, 85, 224, 0.18), transparent 60%), #000a22;
+  background: radial-gradient(60% 80% at 100% 0%, rgba(var(--blue-600-rgb), 0.18), transparent 60%), var(--navy-950);
   font-size: 14px;
 }
 
@@ -18,7 +18,7 @@
 .ft-contact svg { flex: none; color: var(--cyan); }
 .ft-contact a, .ft-contact span { color: rgba(255, 255, 255, 0.88); overflow-wrap: anywhere; transition: color 0.2s; }
 .ft-contact a:hover { color: var(--cyan); }
-.ft-contact small { padding: 1px 7px; border-radius: 999px; background: rgba(47, 107, 255, 0.25); color: #cfe0ff; font-size: 11px; font-weight: 700; }
+.ft-contact small { padding: 1px 7px; border-radius: 999px; background: rgba(var(--blue-rgb), 0.25); color: var(--tint); font-size: 11px; font-weight: 700; }
 
 /* Link columns */
 .ft-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
