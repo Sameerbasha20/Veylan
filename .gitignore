@@ -3,3 +3,6 @@ client/dist/
 server/data/
 .env
 *.log
+
+# Playwright test screenshots and logs
+.playwright-mcp/
