@@ -6,21 +6,22 @@ import { ReactLenis, useLenis } from 'lenis/react';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
-import Services from './pages/Services.jsx';
-import ServiceDetail from './pages/ServiceDetail.jsx';
-import Insights from './pages/Insights.jsx';
-import InsightArticle from './pages/InsightArticle.jsx';
-import Industries from './pages/Industries.jsx';
-import Pricing from './pages/Pricing.jsx';
-import About from './pages/About.jsx';
-import Faq from './pages/Faq.jsx';
-import Contact from './pages/Contact.jsx';
-import Support from './pages/Support.jsx';
-import ThankYou from './pages/ThankYou.jsx';
-import Legal from './pages/Legal.jsx';
-import NotFound from './pages/NotFound.jsx';
+const Services = lazy(() => import('./pages/Services.jsx'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'));
+const Insights = lazy(() => import('./pages/Insights.jsx'));
+const InsightArticle = lazy(() => import('./pages/InsightArticle.jsx'));
+const Industries = lazy(() => import('./pages/Industries.jsx'));
+const Pricing = lazy(() => import('./pages/Pricing.jsx'));
+const About = lazy(() => import('./pages/About.jsx'));
+const Faq = lazy(() => import('./pages/Faq.jsx'));
+const Contact = lazy(() => import('./pages/Contact.jsx'));
+const Support = lazy(() => import('./pages/Support.jsx'));
+const ThankYou = lazy(() => import('./pages/ThankYou.jsx'));
+const Legal = lazy(() => import('./pages/Legal.jsx'));
+const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion.js';
 import { trackPage } from './lib/pageEvents.js';
+import { PageSkeleton } from './components/Skeleton.jsx';
 
 const AdminApp = lazy(() => import('./pages/admin/AdminApp.jsx'));
 
@@ -55,6 +56,7 @@ function MarketingSite() {
       <ScrollReset />
       <AnimatePresence mode="wait" initial={false}>
         <motion.main id="main" key={location.pathname} variants={pageVariants} initial="initial" animate="enter" exit="exit">
+          <Suspense fallback={<PageSkeleton />}>
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
@@ -73,6 +75,7 @@ function MarketingSite() {
             <Route path="/terms" element={<Legal kind="terms" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </motion.main>
       </AnimatePresence>
       <Footer />

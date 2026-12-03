@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
 import { categories, fetchArticles } from '../content/insights.js';
+import { CardsSkeleton } from '../components/Skeleton.jsx';
 import { categoryCovers } from '../content/site.js';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
@@ -81,7 +82,7 @@ export default function Insights() {
         <section className="section"><div className="container"><p className="form-alert">{error} Please refresh the page.</p></div></section>
       )}
       {articles === null && !error && (
-        <section className="section"><div className="container insights-loading"><span className="spinner dark" /> Loading articles...</div></section>
+        <section className="section"><div className="container"><CardsSkeleton count={6} /></div></section>
       )}
       {articles && articles.length === 0 && (
         <section className="section"><div className="container center"><p className="lead">New articles are on their way. Check back soon.</p></div></section>

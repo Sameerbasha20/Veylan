@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SHOW_SAMPLE_BADGE } from '../content/site.js';
 import { Marquee } from './motion.jsx';
+import { LogosSkeleton } from './Skeleton.jsx';
 
 let cache = null;
 export async function fetchPartners() {
@@ -11,10 +12,15 @@ export async function fetchPartners() {
   return cache;
 }
 
-export function usePartners() {
-  const [items, setItems] = useState(cache || []);
-  useEffect(() => { fetchPartners().then(setItems).catch(() => {}); }, []);
+/** Partner list; null while the first request is still loading. */
+function usePartnerState() {
+  const [items, setItems] = useState(cache);
+  useEffect(() => { fetchPartners().then(setItems).catch(() => setItems([])); }, []);
   return items;
+}
+
+export function usePartners() {
+  return usePartnerState() || [];
 }
 
 function Logo({ p }) {
@@ -24,18 +30,18 @@ function Logo({ p }) {
 
 /** Scrolling strip of partner and sponsor logos, managed in Admin -> Partners. */
 export default function PartnerStrip({ label = 'Technology partners and sponsors' }) {
-  const items = usePartners();
-  if (!items.length) return null;
-  const hasSample = items.some((p) => p.sample);
-  // Repeat short lists so the marquee always fills the width.
-  const list = items.length < 6 ? [...items, ...items, ...items] : items;
+  const items = usePartnerState();
+  if (items && !items.length) return null;
+  const hasSample = items?.some((p) => p.sample);
   return (
     <section className="partner-strip" aria-label={label}>
       <div className="container partner-strip-head">
         <p>{label}</p>
         {hasSample && SHOW_SAMPLE_BADGE && <span className="sample-tag">Sample logos</span>}
       </div>
-      <Marquee items={list} speed={Math.max(30, list.length * 6)} renderItem={(p) => <Logo p={p} />} />
+      <div className="container">
+        {items ? <Marquee items={items} renderItem={(p) => <Logo p={p} />} /> : <LogosSkeleton />}
+      </div>
     </section>
   );
 }

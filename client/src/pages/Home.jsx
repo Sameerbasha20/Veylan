@@ -1,188 +1,101 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
-import { seo, tools, stock } from '../content/site.js';
-import { Reveal, SplitHeading, Marquee, Stagger, StaggerItem } from '../components/motion.jsx';
-import FlipCards from '../components/home/FlipCards.jsx';
-import StackedServices from '../components/home/StackedServices.jsx';
-import Commitments from '../components/home/Commitments.jsx';
-import ProcessTrack from '../components/home/ProcessTrack.jsx';
+import { seo, stock, testimonials } from '../content/site.js';
+import { Reveal, SplitHeading, Stagger, StaggerItem } from '../components/motion.jsx';
+import HeroShowcase from '../components/home/HeroShowcase.jsx';
+import ServiceTabs from '../components/home/ServiceTabs.jsx';
 import IndustryPanels from '../components/home/IndustryPanels.jsx';
-import ScrubText from '../components/ScrubText.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
 import VideoModal from '../components/VideoModal.jsx';
 import PartnerStrip from '../components/PartnerStrip.jsx';
-import ClientStories from '../components/home/ClientStories.jsx';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js';
+import SampleTag from '../components/SampleTag.jsx';
 
-const ease = [0.22, 1, 0.36, 1];
-
-const practices = [
-  { icon: 'compass', title: 'Advise', text: 'IT strategy, roadmaps and budgets aligned with where the business is heading.' },
-  { icon: 'server', title: 'Operate', text: 'Day-to-day management, monitoring and support of devices, users and infrastructure.' },
-  { icon: 'shield', title: 'Protect', text: 'Security, backup and compliance built into everything we run, not added later.' },
-  { icon: 'flow', title: 'Build', text: 'Cloud migrations, integrations and automation delivered against a fixed scope and price.' },
+const proof = [
+  { n: '1 hour', label: 'Critical response', text: 'Priority incidents picked up within the hour, day or night.' },
+  { n: '24/7', label: 'Monitoring', text: 'Devices, servers and network watched around the clock.' },
+  { n: '30 days', label: 'Notice to leave', text: 'Month-to-month. No long contracts to lock you in.' },
 ];
 
 export default function Home() {
   useSeo(seo.home);
+  const [videoOpen, setVideoOpen] = useState(false);
+  const t = testimonials[0];
   return (
     <div className="home">
-      <Hero />
+      <HeroShowcase onWatch={() => setVideoOpen(true)} />
       <PartnerStrip />
-      <WhoWeAre />
-      <WhatWeDo />
-      <ProcessTrack
-        heading={
-          <div className="track-title">
-            <Reveal as="p" className="eyebrow light">How we work</Reveal>
-            <SplitHeading as="h2" inView className="h2" text="A clear path from first meeting to *fully managed*" />
+
+      <section className="section proof">
+        <div className="container">
+          <div className="section-head center">
+            <SplitHeading as="h2" inView className="h2" text="Proof, not promises." />
+            <Reveal as="p" className="lead" delay={0.1}>Commitments written into every agreement.</Reveal>
           </div>
-        }
-      />
-      <Challenges />
-      <ClientStories />
-      <Industries />
+          <Stagger className="proof-grid" gap={0.1}>
+            {proof.map((p) => (
+              <StaggerItem key={p.label} className="proof-item">
+                <strong>{p.n}</strong>
+                <span>{p.label}</span>
+                <p>{p.text}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="section show">
+        <div className="container">
+          <div className="section-head center">
+            <SplitHeading as="h2" inView className="h2" text="Everything your IT needs, from one team." />
+            <Reveal as="p" className="lead" delay={0.1}>Start with one service or hand us the whole environment.</Reveal>
+          </div>
+          <ServiceTabs />
+        </div>
+      </section>
+
+      <section className="statement">
+        <div className="container statement-inner">
+          <Reveal as="h2" className="statement-title">Monitor. Protect. Support.</Reveal>
+          <Reveal as="p" className="statement-sub" delay={0.1}>Problems fixed before your team notices, and real people to call when they do.</Reveal>
+          <Reveal delay={0.15}>
+            <Link to="/about" className="btn btn-white">How we work <Icon name="arrow" size={16} /></Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section quote-sec">
+        <div className="container quote-grid">
+          <Reveal className="quote-photo" y={30}>
+            <img src={stock.whoWeAre} alt="" loading="lazy" />
+          </Reveal>
+          <Reveal className="quote-body" delay={0.1}>
+            <div className="quote-meta"><span>Client story</span><SampleTag /></div>
+            <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+            <p className="quote-by"><strong>{t.name}</strong> {t.title}, {t.company}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section industries-sec">
+        <div className="container">
+          <div className="section-head split">
+            <SplitHeading as="h2" inView text="Built for the way your sector works." className="h2" />
+            <Reveal delay={0.1}>
+              <Link to="/industries" className="btn btn-ghost">All industries <Icon name="arrow" size={16} /></Link>
+            </Reveal>
+          </div>
+          <IndustryPanels />
+        </div>
+      </section>
+
       <CtaBand
         title="Let's talk about your IT."
-        text="Speak with our team. We'll review your current environment and outline practical next steps, in writing and with no obligation."
+        text="A 30-minute call, then written next steps. No obligation."
         label="Contact us"
       />
-    </div>
-  );
-}
-
-function Hero() {
-  const reduced = usePrefersReducedMotion();
-  const [videoOpen, setVideoOpen] = useState(false);
-
-  return (
-    <section className="hx">
-      {/* Stock background video (Mixkit, free commercial licence). Replace with the client's footage. */}
-      <div className="hx-video-wrap" aria-hidden="true">
-        <video className="hx-video" src={stock.heroVideo} poster={stock.heroPoster} autoPlay={!reduced} muted loop playsInline preload="auto" />
-      </div>
-      <div className="hx-video-shade" aria-hidden="true" />
-      <div className="container hx-copy">
-        <motion.p className="hero-badge" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
-          IT consulting &amp; managed services · Dallas, Texas
-        </motion.p>
-        <SplitHeading as="h1" className="hx-title" text="Technology your business can *depend on.*" delay={0.1} />
-        <motion.p className="hx-sub" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6, ease }}>
-          Veylan Systems designs, secures and supports the technology growing organizations rely on, from everyday help desk support to cloud, cybersecurity and long-term IT strategy.
-        </motion.p>
-        <motion.div className="hero-actions center" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.75, ease }}>
-          <Link to="/contact" className="btn btn-primary btn-lg">Talk to an expert <Icon name="arrow" size={18} /></Link>
-          <button type="button" className="btn btn-outline-light btn-lg watch-btn" onClick={() => setVideoOpen(true)}>
-            <span className="play-dot"><Icon name="play" size={14} /></span> Watch the overview
-          </button>
-        </motion.div>
-      </div>
-
-      <div className="container hx-commits">
-        <Reveal as="p" className="hx-commits-label">Our service commitments</Reveal>
-        <Commitments />
-      </div>
       <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} src={stock.heroVideo} poster={stock.heroPoster} />
-    </section>
-  );
-}
-
-function WhoWeAre() {
-  return (
-    <section className="section hs who">
-      <div className="container who-grid">
-        <div className="who-copy">
-          <Reveal as="p" className="eyebrow">Who we are</Reveal>
-          <ScrubText
-            className="why-statement"
-            text="We are an IT consulting and managed services partner for organizations that cannot afford downtime, security gaps or technology that holds them back."
-          />
-          <Reveal delay={0.15}>
-            <Link to="/about" className="text-link">More about Veylan Systems <Icon name="arrow" size={16} /></Link>
-          </Reveal>
-          <Reveal className="who-photo" delay={0.1} y={40}>
-            <img src={stock.whoWeAre} alt="Veylan consultants working with a client team" loading="lazy" />
-          </Reveal>
-        </div>
-        <Stagger className="practice-grid" gap={0.1}>
-          {practices.map((p, i) => (
-            <StaggerItem key={p.title} className="practice">
-              <span className="practice-num">0{i + 1}</span>
-              <span className="why2-icon"><Icon name={p.icon} size={22} /></span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
-    </section>
-  );
-}
-
-function WhatWeDo() {
-  return (
-    <section className="section hs hs-alt services-stack" id="services">
-      <div className="container">
-        <div className="section-head split">
-          <div>
-            <Reveal as="p" className="eyebrow">What we do</Reveal>
-            <SplitHeading as="h2" inView text="End-to-end IT services under *one partner*" className="h2" />
-          </div>
-          <div>
-            <Reveal as="p" className="lead" delay={0.1}>
-              From the help desk to the boardroom, we manage, secure and improve the technology your organization runs on. Engage us for the full environment or for a single, clearly scoped project.
-            </Reveal>
-            <Reveal delay={0.15}>
-              <Link to="/services" className="text-link">View all ten services <Icon name="arrow" size={16} /></Link>
-            </Reveal>
-          </div>
-        </div>
-        <div className="hs-tools" aria-label="Platforms we support">
-          <Marquee items={tools} speed={40} renderItem={(t) => <span className="tool">{t}</span>} />
-        </div>
-        <StackedServices />
-      </div>
-    </section>
-  );
-}
-
-function Challenges() {
-  return (
-    <section className="section hs problems">
-      <div className="container">
-        <div className="section-head split">
-          <div>
-            <Reveal as="p" className="eyebrow">Challenges we solve</Reveal>
-            <SplitHeading as="h2" inView text="Where growing organizations *get stuck*" className="h2" />
-          </div>
-          <Reveal as="p" className="lead" delay={0.1}>
-            These are the issues we are most often asked to resolve. Each one, and how we deal with it.
-          </Reveal>
-        </div>
-        <FlipCards />
-      </div>
-    </section>
-  );
-}
-
-function Industries() {
-  return (
-    <section className="section hs hs-alt industries-sec">
-      <div className="container">
-        <div className="section-head split">
-          <div>
-            <Reveal as="p" className="eyebrow">Industries we serve</Reveal>
-            <SplitHeading as="h2" inView text="Sector experience where *downtime* costs the most" className="h2" />
-          </div>
-          <Reveal delay={0.1}>
-            <Link to="/industries" className="btn btn-ghost">All industries <Icon name="arrow" size={16} /></Link>
-          </Reveal>
-        </div>
-        <IndustryPanels />
-      </div>
-    </section>
+    </div>
   );
 }

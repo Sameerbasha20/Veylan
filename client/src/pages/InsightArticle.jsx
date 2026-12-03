@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
 import { fetchArticle, fetchArticles } from '../content/insights.js';
+import { ArticleSkeleton } from '../components/Skeleton.jsx';
 import ArticleBody from '../components/ArticleBody.jsx';
 import { categoryCovers } from '../content/site.js';
 import CtaBand from '../components/CtaBand.jsx';
@@ -29,7 +30,7 @@ export default function InsightArticle() {
 
   if (error) return <section className="section"><div className="container"><p className="form-alert">{error} Please refresh the page.</p></div></section>;
   if (a === null) return <NotFound />;
-  if (a === undefined) return <section className="rx-hero rx-loading"><div className="container center insights-loading"><span className="spinner dark" /> Loading article...</div></section>;
+  if (a === undefined) return <section className="rx-hero rx-loading"><ArticleSkeleton /></section>;
 
   const more = [...all.filter((x) => x.slug !== a.slug && x.category === a.category), ...all.filter((x) => x.slug !== a.slug && x.category !== a.category)].slice(0, 3);
 
