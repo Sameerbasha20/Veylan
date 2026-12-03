@@ -1,10 +1,9 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
 import { seo, tools, stock } from '../content/site.js';
 import { Reveal, SplitHeading, Marquee, Stagger, StaggerItem } from '../components/motion.jsx';
-import HeroDeck from '../components/home/HeroDeck.jsx';
 import FlipCards from '../components/home/FlipCards.jsx';
 import StackedServices from '../components/home/StackedServices.jsx';
 import Commitments from '../components/home/Commitments.jsx';
@@ -12,7 +11,6 @@ import ProcessTrack from '../components/home/ProcessTrack.jsx';
 import IndustryPanels from '../components/home/IndustryPanels.jsx';
 import ScrubText from '../components/ScrubText.jsx';
 import CtaBand from '../components/CtaBand.jsx';
-import HeroBackdrop from '../components/HeroBackdrop.jsx';
 import Icon from '../components/Icon.jsx';
 import VideoModal from '../components/VideoModal.jsx';
 import PartnerStrip from '../components/PartnerStrip.jsx';
@@ -57,28 +55,21 @@ export default function Home() {
 }
 
 function Hero() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const copyY = useTransform(scrollYProgress, [0, 0.6], [0, -120]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
-  const spread = useTransform(scrollYProgress, [0, 0.6], [1, 1.06]);
-  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   const reduced = usePrefersReducedMotion();
   const [videoOpen, setVideoOpen] = useState(false);
 
   return (
-    <section className="hx" ref={ref}>
+    <section className="hx">
       {/* Stock background video (Mixkit, free commercial licence). Replace with the client's footage. */}
-      <motion.div className="hx-video-wrap" style={{ scale: videoScale }} aria-hidden="true">
+      <div className="hx-video-wrap" aria-hidden="true">
         <video className="hx-video" src={stock.heroVideo} poster={stock.heroPoster} autoPlay={!reduced} muted loop playsInline preload="auto" />
-      </motion.div>
+      </div>
       <div className="hx-video-shade" aria-hidden="true" />
-      <HeroBackdrop />
-      <motion.div className="container hx-copy" style={{ y: copyY, opacity: copyOpacity }}>
+      <div className="container hx-copy">
         <motion.p className="hero-badge" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
-          <span className="pulse-dot" /> IT consulting and managed services
+          IT consulting &amp; managed services · Dallas, Texas
         </motion.p>
-        <SplitHeading as="h1" className="hx-title" text="Technology your business can *depend on.*" delay={0.15} stagger={0.06} />
+        <SplitHeading as="h1" className="hx-title" text="Technology your business can *depend on.*" delay={0.1} />
         <motion.p className="hx-sub" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6, ease }}>
           Veylan Systems designs, secures and supports the technology growing organizations rely on, from everyday help desk support to cloud, cybersecurity and long-term IT strategy.
         </motion.p>
@@ -88,10 +79,6 @@ function Hero() {
             <span className="play-dot"><Icon name="play" size={14} /></span> Watch the overview
           </button>
         </motion.div>
-      </motion.div>
-
-      <div className="hx-deck">
-        <HeroDeck scrollSpread={spread} />
       </div>
 
       <div className="container hx-commits">
@@ -118,7 +105,6 @@ function WhoWeAre() {
           </Reveal>
           <Reveal className="who-photo" delay={0.1} y={40}>
             <img src={stock.whoWeAre} alt="Veylan consultants working with a client team" loading="lazy" />
-            <span className="who-photo-card"><span className="pulse-dot" /> One team for your entire environment</span>
           </Reveal>
         </div>
         <Stagger className="practice-grid" gap={0.1}>
@@ -173,7 +159,7 @@ function Challenges() {
             <SplitHeading as="h2" inView text="Where growing organizations *get stuck*" className="h2" />
           </div>
           <Reveal as="p" className="lead" delay={0.1}>
-            These are the issues we are most often asked to resolve. Hover or tap a card to see how we approach each one.
+            These are the issues we are most often asked to resolve. Each one, and how we deal with it.
           </Reveal>
         </div>
         <FlipCards />

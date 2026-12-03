@@ -10,6 +10,7 @@ import './styles/media.css';
 import './styles/footer.css';
 import './styles/pages.css';
 import './styles/pages2.css';
+import './styles/plain.css';
 import './styles/palette-switcher.css';
 import PaletteSwitcher, { applyStoredPalette } from './components/PaletteSwitcher.jsx';
 

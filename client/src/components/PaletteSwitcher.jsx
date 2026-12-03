@@ -6,11 +6,11 @@ import { useEffect, useState } from 'react';
  * the choice sticks while browsing. ?palette=off, or the x button, ends the preview.
  */
 export const PALETTES = [
-  { id: 'original', name: 'Original', note: 'Navy + electric blue', swatch: ['#00123a', '#2f6bff', '#5cd3ff'] },
-  { id: 'harbor', name: 'Harbor', note: 'Ink navy + brass', swatch: ['#0c1624', '#9a6820', '#f0cf8a'] },
-  { id: 'evergreen', name: 'Evergreen', note: 'Forest + sage', swatch: ['#081c16', '#1f7a5c', '#9be8c6'] },
-  { id: 'graphite', name: 'Graphite', note: 'Charcoal + signal orange', swatch: ['#121417', '#c4461a', '#ffb37a'] },
-  { id: 'tidewater', name: 'Tidewater', note: 'Slate + teal', swatch: ['#0d1d24', '#0f7c80', '#7fe0d8'] },
+  { id: 'original', name: 'Veylan navy', note: 'Navy + muted blue', swatch: ['#101a2e', '#2b5797', '#c4d5ec'] },
+  { id: 'harbor', name: 'Harbor', note: 'Ink navy + brass', swatch: ['#0c1624', '#9a6820', '#dcc08f'] },
+  { id: 'evergreen', name: 'Evergreen', note: 'Forest + sage', swatch: ['#081c16', '#1f7a5c', '#b8dccb'] },
+  { id: 'graphite', name: 'Graphite', note: 'Charcoal + signal orange', swatch: ['#121417', '#c4461a', '#e8b590'] },
+  { id: 'tidewater', name: 'Tidewater', note: 'Slate + teal', swatch: ['#0d1d24', '#0f7c80', '#a9d6d2'] },
 ];
 const KEY = 'veylan-palette';
 const valid = (id) => PALETTES.some((p) => p.id === id);

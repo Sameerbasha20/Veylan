@@ -53,37 +53,17 @@ export default function ClientStories() {
           </Reveal>
 
           <Reveal className="quote-deck-wrap" y={50} delay={0.1}>
-            <div className="quote-deck" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-              {testimonials.map((t, i) => {
-                const pos = (i - index + n) % n; // 0 = front
-                return (
-                  <motion.figure
-                    key={t.name}
-                    className="quote-card-deck"
-                    aria-hidden={pos !== 0}
-                    animate={{ y: pos * 18, scale: 1 - pos * 0.05, rotate: pos === 0 ? 0 : pos % 2 ? 2.5 : -2.5, opacity: pos > 2 ? 0 : 1 - pos * 0.18, zIndex: n - pos }}
-                    transition={{ duration: 0.6, ease }}
-                    drag={pos === 0 ? 'x' : false}
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.6}
-                    onDragEnd={(_, info) => { if (info.offset.x < -70) next(); else if (info.offset.x > 70) prev(); }}
-                  >
-                    <div className="qd-top">
-                      <Icon name="quote" size={34} className="qd-mark" />
-                      <SampleTag />
-                    </div>
-                    <AnimatePresence mode="wait">
-                      <motion.blockquote key={t.name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-                        {t.quote}
-                      </motion.blockquote>
-                    </AnimatePresence>
-                    <figcaption>
-                      <img src={t.avatar} alt="" width="48" height="48" loading="lazy" />
-                      <span><strong>{t.name}</strong><small>{t.title}, {t.company}</small></span>
-                    </figcaption>
-                  </motion.figure>
-                );
-              })}
+            <div className="quote-plain" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+              <div className="qd-top"><SampleTag /></div>
+              <AnimatePresence mode="wait">
+                <motion.figure key={testimonials[index].name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+                  <blockquote>&ldquo;{testimonials[index].quote}&rdquo;</blockquote>
+                  <figcaption>
+                    <img src={testimonials[index].avatar} alt="" width="44" height="44" loading="lazy" />
+                    <span><strong>{testimonials[index].name}</strong><small>{testimonials[index].title}, {testimonials[index].company}</small></span>
+                  </figcaption>
+                </motion.figure>
+              </AnimatePresence>
             </div>
             <div className="deck-controls">
               <button type="button" className="deck-btn" onClick={prev} aria-label="Previous testimonial"><Icon name="arrow" size={18} className="flip-x" /></button>

@@ -2,34 +2,34 @@
 import { writeFileSync } from 'node:fs';
 
 const palettes = {
-  // Current look: navy + electric blue.
+  // Default: Veylan navy with a muted, print-like blue (no electric blue or neon cyan).
   original: {
-    'navy-950': '#000a22', 'navy-900': '#00123a', 'navy-800': '#001f55', 'navy-700': '#0a2d6e', 'navy-600': '#173d86',
-    blue: '#2f6bff', 'blue-600': '#1f55e0', 'blue-soft': '#8fb0ff', cyan: '#5cd3ff', 'blue-tint': '#eaf0ff', tint: '#e1e9ff',
-    ink: '#0b1630', slate: '#44506a', muted: '#6b7489', line: '#e2e7f0', mist: '#f4f6fa',
+    'navy-950': '#0b1220', 'navy-900': '#101a2e', 'navy-800': '#16233d', 'navy-700': '#1f3152', 'navy-600': '#2c4268',
+    blue: '#2b5797', 'blue-600': '#22487e', 'blue-soft': '#a9bfdf', cyan: '#c4d5ec', 'blue-tint': '#edf1f7', tint: '#e3e9f2',
+    ink: '#121826', slate: '#4a5263', muted: '#737b8a', line: '#e3e6eb', mist: '#f5f6f8',
   },
   // Deep ink navy with a brass accent: established, financial-firm feel.
   harbor: {
     'navy-950': '#070d16', 'navy-900': '#0c1624', 'navy-800': '#13233a', 'navy-700': '#1c3150', 'navy-600': '#2a4366',
-    blue: '#9a6820', 'blue-600': '#7f5418', 'blue-soft': '#e3c48f', cyan: '#f0cf8a', 'blue-tint': '#f7f0e4', tint: '#efe6d6',
+    blue: '#9a6820', 'blue-600': '#7f5418', 'blue-soft': '#e3c48f', cyan: '#dcc08f', 'blue-tint': '#f7f0e4', tint: '#efe6d6',
     ink: '#141a24', slate: '#4a5260', muted: '#727a86', line: '#e7e3dc', mist: '#f7f5f1',
   },
   // Forest green with a sage accent: calm, trustworthy, not "tech blue".
   evergreen: {
     'navy-950': '#04120e', 'navy-900': '#081c16', 'navy-800': '#0e2b22', 'navy-700': '#163a2f', 'navy-600': '#224d3f',
-    blue: '#1f7a5c', 'blue-600': '#17644b', 'blue-soft': '#9fd6bf', cyan: '#9be8c6', 'blue-tint': '#e8f4ee', tint: '#dcefe5',
+    blue: '#1f7a5c', 'blue-600': '#17644b', 'blue-soft': '#9fd6bf', cyan: '#b8dccb', 'blue-tint': '#e8f4ee', tint: '#dcefe5',
     ink: '#0f1d18', slate: '#435249', muted: '#6c7a72', line: '#e1e8e4', mist: '#f3f7f5',
   },
   // Charcoal with a signal-orange accent: bold, engineering-led.
   graphite: {
     'navy-950': '#0b0c0e', 'navy-900': '#121417', 'navy-800': '#1b1e22', 'navy-700': '#262a30', 'navy-600': '#363b43',
-    blue: '#c4461a', 'blue-600': '#a63a14', 'blue-soft': '#f5b08f', cyan: '#ffb37a', 'blue-tint': '#fbeee7', tint: '#f4e3d9',
+    blue: '#c4461a', 'blue-600': '#a63a14', 'blue-soft': '#f5b08f', cyan: '#e8b590', 'blue-tint': '#fbeee7', tint: '#f4e3d9',
     ink: '#16181b', slate: '#4b4f56', muted: '#73777e', line: '#e6e4e1', mist: '#f6f5f3',
   },
   // Slate blue-grey with a teal accent: modern but understated.
   tidewater: {
     'navy-950': '#081419', 'navy-900': '#0d1d24', 'navy-800': '#142b35', 'navy-700': '#1d3a46', 'navy-600': '#2a4d5b',
-    blue: '#0f7c80', 'blue-600': '#0b6669', 'blue-soft': '#93d3d1', cyan: '#7fe0d8', 'blue-tint': '#e6f4f4', tint: '#d8eeee',
+    blue: '#0f7c80', 'blue-600': '#0b6669', 'blue-soft': '#93d3d1', cyan: '#a9d6d2', 'blue-tint': '#e6f4f4', tint: '#d8eeee',
     ink: '#0f1c21', slate: '#44545a', muted: '#6d7b80', line: '#e0e7e9', mist: '#f3f7f8',
   },
 };

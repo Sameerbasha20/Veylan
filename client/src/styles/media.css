@@ -14,12 +14,12 @@
 .hx .hx-title, .hx .hx-sub { text-shadow: 0 2px 30px rgba(var(--navy-950-rgb), 0.55); }
 
 /* Who we are: photo with floating card */
-.who-photo { position: relative; margin-top: 34px; aspect-ratio: 16 / 10; border-radius: 24px; overflow: clip; box-shadow: var(--shadow-lg); }
+.who-photo { position: relative; margin-top: 34px; aspect-ratio: 16 / 10; border-radius: 6px; overflow: clip; box-shadow: var(--shadow-lg); }
 .who-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .who-photo:hover img { transform: scale(1.04); }
 .who-photo-card {
   position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 10px;
-  padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); color: var(--ink);
+  padding: 10px 16px; border-radius: 4px; background: rgba(255, 255, 255, 0.94); color: var(--ink);
   font-size: 14px; font-weight: 700; box-shadow: 0 14px 30px -14px rgba(var(--navy-950-rgb), 0.5);
 }
 
@@ -47,7 +47,7 @@
 .case-photo .case-label { position: static; }
 .case-main { display: flex; flex-direction: column; gap: 10px; }
 .case-photo .case-client { color: var(--cyan); }
-.case-photo h3 { color: #fff; font-size: clamp(21px, 2vw, 27px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; max-width: 22em; }
+.case-photo h3 { color: #fff; font-size: clamp(21px, 2vw, 27px); line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; max-width: 22em; }
 .case-photo .case-outcomes { margin-top: 8px; }
 .case-photo .case-outcomes li { color: rgba(var(--blue-tint-rgb), 0.92); font-size: 14px; }
 .case-photo .case-outcomes svg { color: var(--cyan); }

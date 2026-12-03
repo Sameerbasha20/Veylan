@@ -2,22 +2,22 @@
    Preview any palette with ?palette=<name>; ?palette=off clears the preview. */
 
 :root {
-  --navy-950: #000a22; --navy-950-rgb: 0, 10, 34;
-  --navy-900: #00123a; --navy-900-rgb: 0, 18, 58;
-  --navy-800: #001f55; --navy-800-rgb: 0, 31, 85;
-  --navy-700: #0a2d6e; --navy-700-rgb: 10, 45, 110;
-  --navy-600: #173d86; --navy-600-rgb: 23, 61, 134;
-  --blue: #2f6bff; --blue-rgb: 47, 107, 255;
-  --blue-600: #1f55e0; --blue-600-rgb: 31, 85, 224;
-  --blue-soft: #8fb0ff; --blue-soft-rgb: 143, 176, 255;
-  --cyan: #5cd3ff; --cyan-rgb: 92, 211, 255;
-  --blue-tint: #eaf0ff; --blue-tint-rgb: 234, 240, 255;
-  --tint: #e1e9ff; --tint-rgb: 225, 233, 255;
-  --ink: #0b1630;
-  --slate: #44506a;
-  --muted: #6b7489;
-  --line: #e2e7f0;
-  --mist: #f4f6fa;
+  --navy-950: #0b1220; --navy-950-rgb: 11, 18, 32;
+  --navy-900: #101a2e; --navy-900-rgb: 16, 26, 46;
+  --navy-800: #16233d; --navy-800-rgb: 22, 35, 61;
+  --navy-700: #1f3152; --navy-700-rgb: 31, 49, 82;
+  --navy-600: #2c4268; --navy-600-rgb: 44, 66, 104;
+  --blue: #2b5797; --blue-rgb: 43, 87, 151;
+  --blue-600: #22487e; --blue-600-rgb: 34, 72, 126;
+  --blue-soft: #a9bfdf; --blue-soft-rgb: 169, 191, 223;
+  --cyan: #c4d5ec; --cyan-rgb: 196, 213, 236;
+  --blue-tint: #edf1f7; --blue-tint-rgb: 237, 241, 247;
+  --tint: #e3e9f2; --tint-rgb: 227, 233, 242;
+  --ink: #121826;
+  --slate: #4a5263;
+  --muted: #737b8a;
+  --line: #e3e6eb;
+  --mist: #f5f6f8;
 }
 
 :root[data-palette='harbor'] {
@@ -29,7 +29,7 @@
   --blue: #9a6820; --blue-rgb: 154, 104, 32;
   --blue-600: #7f5418; --blue-600-rgb: 127, 84, 24;
   --blue-soft: #e3c48f; --blue-soft-rgb: 227, 196, 143;
-  --cyan: #f0cf8a; --cyan-rgb: 240, 207, 138;
+  --cyan: #dcc08f; --cyan-rgb: 220, 192, 143;
   --blue-tint: #f7f0e4; --blue-tint-rgb: 247, 240, 228;
   --tint: #efe6d6; --tint-rgb: 239, 230, 214;
   --ink: #141a24;
@@ -48,7 +48,7 @@
   --blue: #1f7a5c; --blue-rgb: 31, 122, 92;
   --blue-600: #17644b; --blue-600-rgb: 23, 100, 75;
   --blue-soft: #9fd6bf; --blue-soft-rgb: 159, 214, 191;
-  --cyan: #9be8c6; --cyan-rgb: 155, 232, 198;
+  --cyan: #b8dccb; --cyan-rgb: 184, 220, 203;
   --blue-tint: #e8f4ee; --blue-tint-rgb: 232, 244, 238;
   --tint: #dcefe5; --tint-rgb: 220, 239, 229;
   --ink: #0f1d18;
@@ -67,7 +67,7 @@
   --blue: #c4461a; --blue-rgb: 196, 70, 26;
   --blue-600: #a63a14; --blue-600-rgb: 166, 58, 20;
   --blue-soft: #f5b08f; --blue-soft-rgb: 245, 176, 143;
-  --cyan: #ffb37a; --cyan-rgb: 255, 179, 122;
+  --cyan: #e8b590; --cyan-rgb: 232, 181, 144;
   --blue-tint: #fbeee7; --blue-tint-rgb: 251, 238, 231;
   --tint: #f4e3d9; --tint-rgb: 244, 227, 217;
   --ink: #16181b;
@@ -86,7 +86,7 @@
   --blue: #0f7c80; --blue-rgb: 15, 124, 128;
   --blue-600: #0b6669; --blue-600-rgb: 11, 102, 105;
   --blue-soft: #93d3d1; --blue-soft-rgb: 147, 211, 209;
-  --cyan: #7fe0d8; --cyan-rgb: 127, 224, 216;
+  --cyan: #a9d6d2; --cyan-rgb: 169, 214, 210;
   --blue-tint: #e6f4f4; --blue-tint-rgb: 230, 244, 244;
   --tint: #d8eeee; --tint-rgb: 216, 238, 238;
   --ink: #0f1c21;

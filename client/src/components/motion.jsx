@@ -53,45 +53,18 @@ export function StaggerItem({ as = 'div', className, children, ...rest }) {
 }
 
 /**
- * Headline that reveals word by word from behind a mask.
- * Wrap words in *asterisks* to give them the accent colour.
+ * Headline that fades in as one piece (no word-by-word effects).
+ * Wrap words in *asterisks* to set them in the accent style.
  */
-export function SplitHeading({ as = 'h1', text, className, delay = 0.1, stagger = 0.06, inView = false }) {
-  const Tag = as;
-  const words = text.split(' ');
-  let accentOpen = false;
-  const animateProps = inView
-    ? { initial: 'hidden', whileInView: 'show', viewport: { once: true, margin: '0px 0px -10% 0px' } }
-    : { initial: 'hidden', animate: 'show' };
+export function SplitHeading({ as = 'h1', text, className, delay = 0, inView = false }) {
+  const Tag = motion[as] || motion.h2;
+  const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
+  const show = inView
+    ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '0px 0px -10% 0px' } }
+    : { animate: { opacity: 1, y: 0 } };
   return (
-    <Tag className={className} aria-label={text.replace(/\*/g, '')}>
-      <motion.span
-        aria-hidden="true"
-        style={{ display: 'inline' }}
-        variants={{ hidden: {}, show: { transition: { staggerChildren: stagger, delayChildren: delay } } }}
-        {...animateProps}
-      >
-        {words.map((w, i) => {
-          // *phrase in asterisks* (one or more words) gets the accent colour.
-          if (w.startsWith('*')) accentOpen = true;
-          const accent = accentOpen;
-          if (/\*[.,!?:]?$/.test(w)) accentOpen = false;
-          const clean = w.replace(/\*/g, '');
-          return (
-            <span key={i}>
-              <span className="word-mask">
-                <motion.span
-                  className={accent ? 'word accent' : 'word'}
-                  variants={{ hidden: { y: '110%' }, show: { y: '0%', transition: { duration: 0.8, ease } } }}
-                >
-                  {clean}
-                </motion.span>
-              </span>
-              {i < words.length - 1 ? ' ' : ''}
-            </span>
-          );
-        })}
-      </motion.span>
+    <Tag className={className} initial={{ opacity: 0, y: 12 }} transition={{ duration: 0.6, delay, ease }} {...show}>
+      {parts.map((p, i) => (p.startsWith('*') ? <em key={i} className="hl">{p.slice(1, -1)}</em> : p))}
     </Tag>
   );
 }
@@ -117,33 +90,17 @@ export function Counter({ to, from = 0, duration = 1.6, prefix = '', suffix = ''
   );
 }
 
-/** Infinite horizontal ticker. Content is duplicated for a seamless loop. */
-export function Marquee({ items, reverse = false, speed = 40, renderItem, className = '' }) {
-  const list = [...items, ...items];
+/** Static row of items (was a scrolling ticker; kept the name so callers don't change). */
+export function Marquee({ items, renderItem, className = '' }) {
   return (
-    <div className={`marquee ${className}`} style={{ '--marquee-duration': `${speed}s` }}>
-      <div className={`marquee-track ${reverse ? 'reverse' : ''}`}>
-        {list.map((item, i) => (
-          <div className="marquee-item" key={i} aria-hidden={i >= items.length ? 'true' : undefined}>
-            {renderItem ? renderItem(item) : item}
-          </div>
-        ))}
-      </div>
-    </div>
+    <ul className={`static-row ${className}`}>
+      {items.map((item, i) => <li key={i}>{renderItem ? renderItem(item) : item}</li>)}
+    </ul>
   );
 }
 
-/** Card with a soft light that follows the cursor. */
+/** Plain card wrapper (the cursor spotlight effect was removed). */
 export function SpotlightCard({ as = 'div', className = '', children, ...rest }) {
   const Comp = as;
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-  };
-  return (
-    <Comp className={`spotlight ${className}`} onMouseMove={onMove} {...rest}>
-      {children}
-    </Comp>
-  );
+  return <Comp className={className} {...rest}>{children}</Comp>;
 }
