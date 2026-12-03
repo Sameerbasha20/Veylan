@@ -33,7 +33,7 @@ export default function Header() {
   const closeTimer = useRef(null);
   const { pathname } = useLocation();
   // Pages that open on a light background need the solid bar from the start.
-  const lightTop = /^\/(services(\/[^/]+)?|about|pricing|insights(\/[^/]+)?|faq|contact|privacy|terms|thank-you)\/?$/.test(pathname);
+  const lightTop = pathname === '/' || /^\/(services(\/[^/]+)?|about|pricing|insights(\/[^/]+)?|faq|contact|privacy|terms|thank-you)\/?$/.test(pathname);
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0;

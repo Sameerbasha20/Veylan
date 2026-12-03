@@ -1,59 +1,72 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { stock } from '../../content/site.js';
+import { company, stock } from '../../content/site.js';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js';
 import Icon from '../Icon.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
+const fade = (d) => ({ initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: d, ease } });
 
-const stats = [
-  { n: '1 hr', label: 'Critical response', text: 'Day or night on Business plans' },
-  { n: '24/7', label: 'Monitoring', text: 'Devices, servers and network' },
-  { n: '~4 wks', label: 'Onboarding', text: 'From first call to fully managed' },
-  { n: '30 days', label: 'Notice to leave', text: 'Month-to-month, no lock-in' },
+const promises = [
+  ['1 hour', 'response to critical issues'],
+  ['30 days', 'notice, no long contracts'],
+  ['Same day', 'access removed when someone leaves'],
 ];
 
-/** Inset hero panel: one headline, one line of copy, and a row of commitment numbers. */
+/** Is the help desk open right now? Mon to Fri, 8 AM to 6 PM Central. */
+function deskStatus() {
+  try {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', hourCycle: 'h23' })
+        .formatToParts(new Date())
+        .map((p) => [p.type, p.value]),
+    );
+    const open = !['Sat', 'Sun'].includes(parts.weekday) && +parts.hour >= 8 && +parts.hour < 18;
+    return open ? { open, text: 'Help desk open now' } : { open, text: 'Help desk opens 8 AM CT · critical line is 24/7' };
+  } catch {
+    return { open: true, text: company.hours };
+  }
+}
+
+/** Light, left-aligned hero: plain promise on the left, the overview film framed on the right. */
 export default function HeroShowcase({ onWatch }) {
   const reduced = usePrefersReducedMotion();
+  const desk = deskStatus();
   return (
-    <section className="hv">
-      <div className="hv-panel">
-        <video className="hv-video" src={stock.heroVideo} poster={stock.heroPoster} autoPlay={!reduced} muted loop playsInline preload="metadata" aria-hidden="true" />
-        <div className="hv-shade" aria-hidden="true" />
-        <div className="container hv-copy">
-          <motion.p className="hv-kicker" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
-            Managed IT, security and cloud for growing businesses
+    <section className="hm">
+      <div className="container hm-grid">
+        <div className="hm-copy">
+          <motion.p className="hm-status" {...fade(0)}>
+            <span className={`hm-dot ${desk.open ? 'on' : ''}`} aria-hidden="true" /> {desk.text}
+            <span className="hm-sep" aria-hidden="true">/</span> {company.location}
           </motion.p>
-          <motion.h1 className="hv-title" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.08, ease }}>
-            IT that just works.
+          <motion.h1 className="hm-title" {...fade(0.06)}>
+            Your IT, looked after by people who <em className="hl">pick up the phone.</em>
           </motion.h1>
-          <motion.p className="hv-sub" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.16, ease }}>
-            One team runs your help desk, devices, security and cloud, so your people can get on with their work.
+          <motion.p className="hm-sub" {...fade(0.12)}>
+            We run the help desk, laptops, security and Microsoft 365 for companies of 10 to 200 people,
+            so your team can stop being its own IT department.
           </motion.p>
-          <motion.div className="hv-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.24, ease }}>
-            <Link to="/contact" className="btn btn-primary btn-lg">Talk to an expert <Icon name="arrow" size={18} /></Link>
-            <button type="button" className="btn btn-outline-light btn-lg" onClick={onWatch}>
-              <Icon name="play" size={14} /> Watch the overview
-            </button>
+          <motion.div className="hm-actions" {...fade(0.18)}>
+            <Link to="/contact" className="btn btn-primary btn-lg">Book a 30-minute call <Icon name="arrow" size={18} /></Link>
+            <a className="hm-call" href={`tel:${company.phone.replace(/[^+\d]/g, '')}`}>
+              or call <strong>{company.phone}</strong>
+            </a>
           </motion.div>
+          <motion.ul className="hm-promises" {...fade(0.26)}>
+            {promises.map(([n, t]) => (
+              <li key={n}><strong>{n}</strong> {t}</li>
+            ))}
+          </motion.ul>
         </div>
 
-        <div className="container hv-stats">
-          {stats.map((x, i) => (
-            <motion.div
-              key={x.label}
-              className="hv-stat"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 + i * 0.07, ease }}
-            >
-              <strong>{x.n}</strong>
-              <span>{x.label}</span>
-              <small>{x.text}</small>
-            </motion.div>
-          ))}
-        </div>
+        <motion.figure className="hm-media" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.1, ease }}>
+          <video src={stock.heroVideo} poster={stock.heroPoster} autoPlay={!reduced} muted loop playsInline preload="metadata" aria-hidden="true" />
+          <button type="button" className="hm-play" onClick={onWatch}>
+            <span className="hm-play-icon"><Icon name="play" size={14} /></span>
+            <strong>Watch the overview</strong>
+          </button>
+        </motion.figure>
       </div>
     </section>
   );
