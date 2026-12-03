@@ -756,7 +756,7 @@ export const SHOW_SAMPLE_BADGE = true;
 const unsplash = (id, w = 1400) => `/media/stock/${id}.webp`; // eslint-disable-line no-unused-vars
 
 export const stock = {
-  // mixkit.co/free-stock-video/professional-woman-working-in-an-office-42664/
+  // pexels.com/video/women-talking-while-looking-at-the-laptop-8631874/ (Kampus Production, Pexels licence)
   heroVideo: '/media/stock/hero.mp4',
   heroPoster: '/media/stock/hero-poster.webp',
   office: unsplash('photo-1497366754035-f200968a6e72', 1800), // unsplash.com/photos/yWwob8kwOCk
