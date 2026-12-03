@@ -848,10 +848,10 @@ export function servicePhoto(slug) {
   return (
     stock.serviceArt[slug] ||
     {
-      'managed-detection-response': stock.serviceArt.cybersecurity,
+      'managed-detection-response': stock.heroPoster,
       'email-security': categoryCovers.Security,
-      'backup-recovery': stock.serviceArt['managed-it'],
-      compliance: stock.serviceArt['it-strategy'],
+      'backup-recovery': stock.caseStudy,
+      compliance: stock.aboutTeam,
     }[slug] ||
     stock.office
   );

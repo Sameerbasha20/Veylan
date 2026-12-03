@@ -1,12 +1,19 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { featuredServices, stock } from '../../content/site.js';
+import { stock } from '../../content/site.js';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js';
 import Icon from '../Icon.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
 
-/** Inset hero panel: one headline, one line of copy, and a row of service cards showing what Veylan does. */
+const stats = [
+  { n: '1 hr', label: 'Critical response', text: 'Day or night on Business plans' },
+  { n: '24/7', label: 'Monitoring', text: 'Devices, servers and network' },
+  { n: '~4 wks', label: 'Onboarding', text: 'From first call to fully managed' },
+  { n: '30 days', label: 'Notice to leave', text: 'Month-to-month, no lock-in' },
+];
+
+/** Inset hero panel: one headline, one line of copy, and a row of commitment numbers. */
 export default function HeroShowcase({ onWatch }) {
   const reduced = usePrefersReducedMotion();
   return (
@@ -32,25 +39,18 @@ export default function HeroShowcase({ onWatch }) {
           </motion.div>
         </div>
 
-        <div className="container hv-cards">
-          {featuredServices.slice(0, 5).map((s, i) => (
+        <div className="container hv-stats">
+          {stats.map((x, i) => (
             <motion.div
-              key={s.slug}
-              initial={{ opacity: 0, y: 40 }}
+              key={x.label}
+              className="hv-stat"
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.35 + i * 0.07, ease }}
-              className={i === 2 ? 'hv-card-wrap is-center' : 'hv-card-wrap'}
+              transition={{ duration: 0.6, delay: 0.35 + i * 0.07, ease }}
             >
-              <Link to={`/services/${s.slug}`} className="hv-card">
-                <span className="hv-card-photo">
-                  {stock.serviceArt[s.slug] && <img src={stock.serviceArt[s.slug]} alt="" loading="eager" />}
-                </span>
-                <span className="hv-card-body">
-                  <span className="hv-card-icon"><Icon name={s.icon} size={18} /></span>
-                  <strong>{s.title}</strong>
-                  <small>{s.menu}</small>
-                </span>
-              </Link>
+              <strong>{x.n}</strong>
+              <span>{x.label}</span>
+              <small>{x.text}</small>
             </motion.div>
           ))}
         </div>
