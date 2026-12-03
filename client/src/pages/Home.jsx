@@ -2,41 +2,54 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
-import { seo, stock, testimonials, services, servicePhoto, industries, industryImages } from '../content/site.js';
-import { Reveal, SplitHeading } from '../components/motion.jsx';
+import {
+  seo, stock, testimonials, services, servicePhoto, industries, industryImages,
+  challenges, serviceBySlug, steps, problems, caseStudy, faqGroups,
+} from '../content/site.js';
+import { SplitHeading } from '../components/motion.jsx';
 import HeroShowcase from '../components/home/HeroShowcase.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
 import VideoModal from '../components/VideoModal.jsx';
 import PartnerStrip from '../components/PartnerStrip.jsx';
 import SampleTag from '../components/SampleTag.jsx';
+import Accordion from '../components/Accordion.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
-const rise = (i) => ({
-  initial: { opacity: 0, y: 20 },
+const view = { once: true, margin: '0px 0px -8% 0px' };
+const rise = (i, step = 0.06) => ({
+  initial: { opacity: 0, y: 18 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '0px 0px -8% 0px' },
-  transition: { duration: 0.5, delay: (i % 5) * 0.05, ease },
+  viewport: view,
+  transition: { duration: 0.5, delay: (i % 5) * step, ease },
 });
+
+const homeFaq = [faqGroups[0].items[1], faqGroups[1].items[0], faqGroups[2].items[0], faqGroups[0].items[0], faqGroups[3].items[0]];
+
+function Head({ eyebrow, title, to, label, light }) {
+  return (
+    <div className={`hsec-head ${light ? 'is-light' : ''}`}>
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <SplitHeading as="h2" inView className="h2" text={title} />
+      </div>
+      {to && <Link to={to} className={`btn ${light ? 'btn-outline-light' : 'btn-ghost'}`}>{label} <Icon name="arrow" size={16} /></Link>}
+    </div>
+  );
+}
 
 export default function Home() {
   useSeo(seo.home);
   const [videoOpen, setVideoOpen] = useState(false);
-  const t = testimonials[0];
   return (
     <div className="home">
       <HeroShowcase onWatch={() => setVideoOpen(true)} />
       <PartnerStrip />
 
+      {/* Services */}
       <section className="hsec">
         <div className="container">
-          <div className="hsec-head">
-            <div>
-              <p className="eyebrow">Services</p>
-              <SplitHeading as="h2" inView className="h2" text="Everything your IT needs, from one team." />
-            </div>
-            <Link to="/services" className="btn btn-ghost">All services <Icon name="arrow" size={16} /></Link>
-          </div>
+          <Head eyebrow="Services" title="Everything your IT needs, from one team." to="/services" label="All services" />
           <div className="svc-grid">
             {services.map((s, i) => (
               <motion.div key={s.slug} {...rise(i)}>
@@ -55,15 +68,57 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Find help by challenge */}
+      <section className="hsec hsec-mist hsec-tight">
+        <div className="container chal">
+          <div className="chal-intro">
+            <p className="eyebrow">Start with the problem</p>
+            <h2 className="h3">What&rsquo;s getting in your way?</h2>
+            <p>Pick the one that sounds familiar. We&rsquo;ll show you how we handle it.</p>
+          </div>
+          <ul className="chal-list">
+            {challenges.map((c, i) => (
+              <motion.li key={c.label} {...rise(i, 0.04)}>
+                <Link to={`/services/${c.slug}`} className="chal-chip">
+                  <span>{c.label}</span>
+                  <small>{serviceBySlug[c.slug]?.title}</small>
+                  <Icon name="arrow" size={15} />
+                </Link>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* How we work */}
+      <section className="hsec">
+        <div className="container">
+          <Head eyebrow="How we work" title="From first call to fully managed in about a month." to="/about" label="About us" />
+          <ol className="steps-row">
+            <motion.span
+              className="steps-line"
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={view}
+              transition={{ duration: 1.2, ease }}
+            />
+            {steps.map((s, i) => (
+              <motion.li key={s.title} className="step-card" {...rise(i, 0.15)}>
+                <span className="step-dot">{String(i + 1).padStart(2, '0')}</span>
+                <small>{s.when}</small>
+                <strong>{s.title}</strong>
+                <p>{s.text}</p>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Industries */}
       <section className="hsec hsec-mist">
         <div className="container">
-          <div className="hsec-head">
-            <div>
-              <p className="eyebrow">Industries</p>
-              <SplitHeading as="h2" inView className="h2" text="Built for the way your sector works." />
-            </div>
-            <Link to="/industries" className="btn btn-ghost">All industries <Icon name="arrow" size={16} /></Link>
-          </div>
+          <Head eyebrow="Industries" title="Built for the way your sector works." to="/industries" label="All industries" />
           <div className="ind-grid">
             {industries.map((ind, i) => (
               <motion.div key={ind.title} {...rise(i)}>
@@ -83,16 +138,80 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Problems we fix */}
+      <section className="hsec hsec-dark">
+        <div className="container">
+          <Head light eyebrow="What we fix" title="The problems we hear about most." to="/contact" label="Talk it through" />
+          <div className="fix-grid">
+            {problems.map((p, i) => (
+              <motion.article key={p.title} className="fix-card" {...rise(i, 0.08)} tabIndex={0}>
+                <span className="fix-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{p.title}</h3>
+                <p className="fix-problem">{p.problem}</p>
+                <div className="fix-answer">
+                  <span><Icon name="check" size={14} stroke={2.6} /> How we fix it</span>
+                  <p>{p.fix}</p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case study */}
       <section className="hsec">
-        <div className="container quote-grid">
-          <Reveal className="quote-photo" y={20}>
-            <img src={stock.whoWeAre} alt="" loading="lazy" />
-          </Reveal>
-          <Reveal className="quote-body" delay={0.1}>
-            <div className="quote-meta"><span>Client story</span><SampleTag /></div>
-            <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-            <p className="quote-by"><strong>{t.name}</strong> {t.title}, {t.company}</p>
-          </Reveal>
+        <div className="container hcase">
+          <motion.div className="hcase-photo" initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={view} transition={{ duration: 0.7, ease }}>
+            <img src={caseStudy.image} alt="" loading="lazy" />
+            <span className="hcase-client">{caseStudy.client}</span>
+          </motion.div>
+          <div className="hcase-body">
+            <div className="quote-meta"><span>{caseStudy.label}</span><SampleTag /></div>
+            <SplitHeading as="h2" inView className="h3" text={caseStudy.title} />
+            <dl className="hcase-facts">
+              <div><dt>Challenge</dt><dd>{caseStudy.challenge}</dd></div>
+              <div><dt>Approach</dt><dd>{caseStudy.approach}</dd></div>
+            </dl>
+            <ul className="hcase-outcomes">
+              {caseStudy.outcomes.map((o, i) => (
+                <motion.li key={o} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={view} transition={{ duration: 0.4, delay: 0.2 + i * 0.1, ease }}>
+                  <Icon name="check" size={15} stroke={2.6} /> {o}
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="hsec hsec-mist">
+        <div className="container">
+          <Head eyebrow="Client stories" title="What clients say after the first month." />
+          <div className="tst-grid">
+            {testimonials.map((t, i) => (
+              <motion.figure key={t.name} className="tst-card" {...rise(i, 0.1)}>
+                <div className="tst-top"><Icon name="quote" size={22} /><SampleTag /></div>
+                <blockquote>{t.quote}</blockquote>
+                <figcaption>
+                  <img src={t.avatar} alt="" loading="lazy" />
+                  <span><strong>{t.name}</strong>{t.title}, {t.company}</span>
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="hsec">
+        <div className="container hfaq">
+          <div>
+            <p className="eyebrow">Questions</p>
+            <SplitHeading as="h2" inView className="h2" text="Before you get in touch." />
+            <p className="faq-note">Short answers to what most people ask first.</p>
+            <Link to="/faq" className="btn btn-ghost">All questions <Icon name="arrow" size={16} /></Link>
+          </div>
+          <Accordion items={homeFaq} />
         </div>
       </section>
 
