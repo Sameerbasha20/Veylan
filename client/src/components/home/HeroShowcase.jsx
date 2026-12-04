@@ -23,7 +23,7 @@ export default function HeroShowcase({ onWatch }) {
         <div className="hv-shade" aria-hidden="true" />
         <div className="container hv-copy">
           <motion.p className="hv-kicker" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
-            Managed IT, security and cloud for growing businesses
+            IT support, security, cloud and software for growing businesses
           </motion.p>
           <motion.h1 className="hv-title" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.08, ease }}>
             IT that just works.

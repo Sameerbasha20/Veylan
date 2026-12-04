@@ -6,7 +6,7 @@ import Icon from './Icon.jsx';
 const tel = (n) => `tel:${n.replace(/[^+\d]/g, '')}`;
 
 // Short column headings so the footer stays on one compact row
-const groupLabels = ['Managed IT', 'Security', 'Consulting'];
+const groupLabels = ['IT support', 'Cloud and security', 'Software and consulting'];
 
 const companyLinks = [
   ['/about', 'About us'],
@@ -49,7 +49,7 @@ export default function Footer() {
             <Link to="/" aria-label="Veylan Systems home">
               <img className="ft-logo" src="/brand/logo-white.png" alt="Veylan Systems" width="150" height="74" />
             </Link>
-            <p>Managed IT, cybersecurity and cloud for growing businesses.</p>
+            <p>IT support, cybersecurity, cloud and software for growing businesses.</p>
             <ul className="ft-contact">
               <li><Icon name="phone" size={15} /><a href={tel(company.supportPhone)}>{company.supportPhone}</a><small>24/7</small></li>
               <li><Icon name="mail" size={15} /><a href={`mailto:${company.email}`}>{company.email}</a></li>

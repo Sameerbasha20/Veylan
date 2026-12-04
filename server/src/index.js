@@ -43,7 +43,7 @@ app.use(cookieParser());
 
 // ---------- Public API ----------
 
-const SERVICES = ['Managed IT', 'Help desk', 'Cybersecurity', 'Backup and recovery', 'Cloud and Microsoft 365', 'Compliance', 'IT strategy', 'Software and automation', 'Not sure yet'];
+const SERVICES = ['Network configuration and monitoring', 'Cybersecurity', 'Cloud migration', 'AWS, Azure or GCP', 'Software services', 'IT strategy and planning', 'Technology consulting', 'IT project management', 'IT compliance', 'Microsoft 365 support', 'Help desk support', 'Not sure yet'];
 const TEAM_SIZES = ['1 to 9', '10 to 50', '51 to 200', '201 to 500', '500+'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+()\d\s.-]{7,20}$/;

@@ -20,10 +20,10 @@ export default function ServicesIndexHero() {
             <motion.p className="sx-kicker" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
               Services <span>/ {String(services.length).padStart(2, '0')}</span>
             </motion.p>
-            <SplitHeading as="h1" className="sx-title" text="Ten services. One team that *knows* your setup." delay={0.1} />
+            <SplitHeading as="h1" className="sx-title" text="Eleven services. One team that *knows* your setup." delay={0.1} />
           </div>
           <motion.div className="sx-head-side" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.35, ease }}>
-            <p>Most clients start with managed IT and help desk, then add security, cloud or project work as they grow. You can also bring us in for just one thing.</p>
+            <p>Most clients start with help desk and network support, then add security, cloud or software work as they grow. You can also bring us in for just one thing.</p>
             <div className="sx-actions">
               <Link to="/contact" className="btn btn-primary">Contact us <Icon name="arrow" size={16} /></Link>
               <Link to="/pricing" className="btn btn-ghost">See pricing</Link>

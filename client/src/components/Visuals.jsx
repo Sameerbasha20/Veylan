@@ -86,10 +86,10 @@ export function BarsVisual() {
 }
 
 export const serviceVisual = {
-  'managed-it': BarsVisual,
+  'network-monitoring': BarsVisual,
   'help-desk': ChatVisual,
   cybersecurity: ChecksVisual,
-  'cloud-microsoft-365': MigrationVisual,
+  'cloud-migration': MigrationVisual,
   'it-strategy': RoadmapVisual,
-  'software-automation': FlowVisual,
+  'software-development': FlowVisual,
 };

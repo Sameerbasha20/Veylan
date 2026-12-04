@@ -143,7 +143,7 @@ export default function Header() {
 
 /** Services menu with a live preview panel that follows the hovered service. */
 function ServicesMega() {
-  const [preview, setPreview] = useState('managed-it');
+  const [preview, setPreview] = useState(serviceGroups[0].slugs[0]);
   const s = serviceBySlug[preview];
   const tone = services.findIndex((x) => x.slug === preview) % 6;
   return (
@@ -177,7 +177,7 @@ function ServicesMega() {
         </AnimatePresence>
       </Link>
       <div className="nx-mega-foot">
-        <Link to="/services">All ten services <Icon name="arrow" size={14} /></Link>
+        <Link to="/services">All {services.length} services <Icon name="arrow" size={14} /></Link>
         <Link to="/contact">Not sure where to start? Talk to an expert <Icon name="arrow" size={14} /></Link>
       </div>
     </div>

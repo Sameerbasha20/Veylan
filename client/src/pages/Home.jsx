@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
 import {
-  seo, stock, testimonials, services, servicePhoto, industries, industryImages,
+  seo, stock, testimonials, services, featuredServices, servicePhoto, industries, industryImages,
   steps, problems, caseStudy, faqGroups,
 } from '../content/site.js';
 import { SplitHeading } from '../components/motion.jsx';
@@ -24,8 +24,8 @@ const rise = (i, step = 0.06) => ({
   transition: { duration: 0.5, delay: (i % 5) * step, ease },
 });
 
-// The six core services; the rest are one click away under All services.
-const coreServices = services.filter((s) => stock.serviceArt[s.slug]);
+// The six featured services; the rest are one click away under All services.
+const coreServices = featuredServices;
 
 const homeFaq = [faqGroups[0].items[1], faqGroups[1].items[0], faqGroups[2].items[0], faqGroups[0].items[0], faqGroups[3].items[0]];
 

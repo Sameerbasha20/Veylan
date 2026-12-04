@@ -6,7 +6,7 @@ import Icon from '../components/Icon.jsx';
 const ease = [0.22, 1, 0.36, 1];
 
 const links = [
-  ['server', 'Services', 'Managed IT, security, cloud and more', '/services'],
+  ['server', 'Services', 'Networks, security, cloud, software and more', '/services'],
   ['briefcase', 'Industries', 'Who we work with', '/industries'],
   ['compass', 'Pricing', 'Simple monthly plans', '/pricing'],
   ['mail', 'Contact us', 'Talk to the team', '/contact'],
