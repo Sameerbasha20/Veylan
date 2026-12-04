@@ -7,7 +7,7 @@
 .nx-wrap { max-width: calc(var(--wrap) + 24px); margin: 0 auto; padding: 0 12px; }
 
 /* Utility bar */
-.nx-utility { height: 38px; overflow: hidden; background: rgba(var(--navy-950-rgb), 0.55); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; transition: height 0.35s var(--ease), border-color 0.35s; }
+.nx-utility { height: 38px; overflow: hidden; background: var(--navy-950); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; transition: height 0.35s var(--ease), border-color 0.35s; }
 .nx-utility.collapsed { height: 0; border-color: transparent; }
 .nx-utility-inner { height: 38px; display: flex; justify-content: space-between; align-items: center; padding: 0 18px; }
 .nx-support-line { display: inline-flex; align-items: center; gap: 9px; color: rgba(var(--tint-rgb), 0.78); }

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
 import { useSeo } from '../hooks/useSeo.js';
 import { seo, industries, industryImages, caseStudy } from '../content/site.js';
 import SampleTag from '../components/SampleTag.jsx';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
+import CaseStudyModal from '../components/CaseStudyModal.jsx';
 import { SplitHeading } from '../components/motion.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
@@ -16,19 +17,21 @@ export default function Industries() {
   useSeo(seo.industries);
   const { hash } = useLocation();
   const lenis = useLenis();
-  // The case study opens by itself when someone arrives from a "Read the full case study" link.
-  const [caseOpen, setCaseOpen] = useState(hash === '#case-clinics');
-  useEffect(() => { if (hash === '#case-clinics') setCaseOpen(true); }, [hash]);
+  // The case study pop-up opens by itself when someone arrives from a "Read the full case study" link.
+  const [caseOpen, setCaseOpen] = useState(false);
+  const closeCase = useCallback(() => setCaseOpen(false), []);
   // Arriving from a menu link such as /industries#industry-2: scroll to that industry once the page has rendered.
   useEffect(() => {
     if (!hash) return undefined;
     const t = setTimeout(() => {
-      const el = document.querySelector(hash);
+      const el = document.querySelector(hash === '#case-clinics' ? '#industry-1' : hash);
       if (!el) return;
       if (lenis) lenis.scrollTo(el, { offset: -120 });
       else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 450);
-    return () => clearTimeout(t);
+    // Scroll to the clinics section first, then open the case study over it.
+    const t2 = hash === '#case-clinics' ? setTimeout(() => setCaseOpen(true), 1300) : null;
+    return () => { clearTimeout(t); if (t2) clearTimeout(t2); };
   }, [hash, lenis]);
   return (
     <>
@@ -66,59 +69,46 @@ export default function Industries() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container industry-detail-list">
-          {industries.map((ind, i) => (
-            <Reveal key={ind.title} id={`industry-${i + 1}`} className={`industry-detail tone-p${i}`} y={50}>
-              <div className="industry-detail-art">
-                <img className="industry-detail-img" src={industryImages[ind.title]} alt="" loading="lazy" />
-              </div>
-              <div className="industry-detail-body">
-                <p className="industry-detail-kicker"><Icon name={ind.icon} size={16} /> Industry 0{i + 1}</p>
-                <h2 className="industry-detail-title">{ind.title}</h2>
-                <p className="industry-short">{ind.short}</p>
-                <p className="lead">{ind.body}</p>
-                <p className="mini-label">Typical work</p>
-                <Stagger as="ul" className="tag-list" gap={0.05}>
-                  {ind.work.map((w) => (
-                    <StaggerItem as="li" key={w}>{w}</StaggerItem>
-                  ))}
-                </Stagger>
+      {industries.map((ind, i) => (
+        <section key={ind.title} id={`industry-${i + 1}`} className={`ixb ${i % 2 ? 'ixb-mist ixb-flip' : ''}`}>
+          <div className="container ixb-grid">
+            <motion.div
+              className="ixb-photo"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+              transition={{ duration: 0.7, ease }}
+            >
+              <img src={industryImages[ind.title]} alt="" loading="lazy" />
+            </motion.div>
+            <div className="ixb-body">
+              <Reveal as="p" className="ixb-kicker"><span><Icon name={ind.icon} size={16} /></span> {String(i + 1).padStart(2, '0')} / {String(industries.length).padStart(2, '0')}</Reveal>
+              <Reveal as="h2" className="ixb-title" delay={0.04}>{ind.title}</Reveal>
+              <Reveal as="p" className="ixb-short" delay={0.08}>{ind.short}</Reveal>
+              <Reveal as="p" className="ixb-text" delay={0.1}>{ind.body}</Reveal>
+              <p className="ixb-label">Typical work</p>
+              <Stagger as="ul" className="ixb-work" gap={0.05}>
+                {ind.work.map((w) => (
+                  <StaggerItem as="li" key={w}><Icon name="check" size={14} stroke={2.6} /> {w}</StaggerItem>
+                ))}
+              </Stagger>
+              <div className="ixb-actions">
+                <Link to="/contact" className="btn btn-primary">Talk to us <Icon name="arrow" size={16} /></Link>
                 {ind.title === caseStudy.industry && (
-                  <article id="case-clinics" className={`ind-case ${caseOpen ? 'open' : ''}`}>
-                    <p className="ind-case-label">{caseStudy.label} <SampleTag /></p>
-                    <h3>{caseStudy.title}</h3>
-                    <p className="ind-case-client">{caseStudy.client}</p>
-                    <AnimatePresence initial={false}>
-                      {caseOpen && (
-                        <motion.div
-                          id="case-clinics-more"
-                          className="ind-case-more"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.35, ease }}
-                        >
-                          <dl>
-                            <div><dt>Challenge</dt><dd>{caseStudy.challenge}</dd></div>
-                            <div><dt>Approach</dt><dd>{caseStudy.approach}</dd></div>
-                          </dl>
-                          <ul>
-                            {caseStudy.outcomes.map((o) => <li key={o}><Icon name="check" size={15} stroke={2.6} /> {o}</li>)}
-                          </ul>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                    <button type="button" className="ind-case-toggle" aria-expanded={caseOpen} aria-controls="case-clinics-more" onClick={() => setCaseOpen((o) => !o)}>
-                      {caseOpen ? 'Show less' : 'Read more'} <Icon name="chevron" size={15} />
-                    </button>
-                  </article>
+                  <button type="button" id="case-clinics" className="ixb-case" onClick={() => setCaseOpen(true)}>
+                    <span className="ixb-case-img"><img src={caseStudy.image} alt="" loading="lazy" /></span>
+                    <span className="ixb-case-text">
+                      <small>{caseStudy.label} <SampleTag /></small>
+                      <strong>Read the case study</strong>
+                    </span>
+                    <Icon name="arrow" size={16} />
+                  </button>
                 )}
               </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+            </div>
+          </div>
+        </section>
+      ))}
 
       <section className="section section-dark">
         <div className="container narrow center">
@@ -132,6 +122,7 @@ export default function Industries() {
         </div>
       </section>
       <CtaBand />
+      <CaseStudyModal open={caseOpen} onClose={closeCase} />
     </>
   );
 }

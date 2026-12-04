@@ -1,16 +1,14 @@
 import { Link, useParams } from 'react-router-dom';
 import { useSeo } from '../hooks/useSeo.js';
-import { services, serviceBySlug, serviceFacts, onboarding, company, servicePhoto } from '../content/site.js';
-import ArtCard from '../components/ArtCard.jsx';
-import TiltCard from '../components/TiltCard.jsx';
+import { serviceBySlug, serviceFacts, onboarding, company, servicePhoto, stock } from '../content/site.js';
 import { motion } from 'motion/react';
 import Accordion from '../components/Accordion.jsx';
 import Icon from '../components/Icon.jsx';
 import NotFound from './NotFound.jsx';
 import { Reveal, Stagger, StaggerItem, SplitHeading } from '../components/motion.jsx';
+import { ChatVisual, ChecksVisual, FlowVisual, RoadmapVisual } from '../components/Visuals.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
-import { ChatVisual, ChecksVisual, FlowVisual, RoadmapVisual } from '../components/Visuals.jsx';
 
 function BlockVisual({ block }) {
   if (block.chat) return <ChatVisual />;
@@ -20,91 +18,121 @@ function BlockVisual({ block }) {
   return null;
 }
 
-function Block({ block, index }) {
+const view = { once: true, margin: '0px 0px -8% 0px' };
+const rise = (i) => ({
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: view,
+  transition: { duration: 0.5, delay: (i % 6) * 0.06, ease },
+});
+
+function Block({ block, index, photo }) {
   const hasVisual = block.chat || block.checks || block.flow || block.roadmap;
 
+  // What's included: a numbered, borderless three-column list.
   if (block.type === 'features') {
     return (
-      <div className="svc-block">
-        <Reveal as="h2" className="h2 svc-title">{block.title}</Reveal>
-        <Stagger className="feature-grid" gap={0.06}>
-          {block.items.map(([t, d], i) => (
-            <StaggerItem key={t}>
-              <TiltCard className="why2-card feature-tilt" max={7}>
-                <span className="why2-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span className="why2-icon"><Icon name="check" size={20} stroke={2.2} /></span>
+      <section className="sd-sec">
+        <div className="container">
+          <div className="sd-head">
+            <p className="eyebrow">In the service</p>
+            <Reveal as="h2" className="h2">{block.title}</Reveal>
+          </div>
+          <div className="sd-inc">
+            {block.items.map(([t, d], i) => (
+              <motion.div key={t} className="sd-inc-item" {...rise(i)}>
+                <span className="sd-inc-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{t}</h3>
                 <p>{d}</p>
-              </TiltCard>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
     );
   }
 
+  // Checklist: heading on the left, a two-column checklist card on the right.
   if (block.type === 'list') {
     return (
-      <div className="svc-block svc-split">
-        <Reveal as="h2" className="h2 svc-title">{block.title}</Reveal>
-        <Stagger as="ul" className="check-list" gap={0.07}>
-          {block.items.map((t) => (
-            <StaggerItem as="li" key={t}>
-              <span className="check"><Icon name="check" size={15} stroke={2.4} /></span>
-              <span>{t}</span>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
+      <section className="sd-sec">
+        <div className="container sd-split">
+          <div>
+            <p className="eyebrow">At a glance</p>
+            <Reveal as="h2" className="h2">{block.title}</Reveal>
+          </div>
+          <ul className="sd-checks">
+            {block.items.map((t, i) => (
+              <motion.li key={t} {...rise(i)}>
+                <span><Icon name="check" size={14} stroke={2.6} /></span>{t}
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+      </section>
     );
   }
 
+  // Steps: photo and heading on the left, a vertical timeline on the right.
   if (block.type === 'steps') {
     return (
-      <div className="svc-block">
-        <Reveal as="h2" className="h2 svc-title">{block.title}</Reveal>
-        <Stagger as="ol" className="step-row" gap={0.12}>
-          {block.items.map((t, i) => (
-            <StaggerItem as="li" key={t}>
-              <span className="step-circle">{i + 1}</span>
-              <p>{t}</p>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
+      <section className="sd-sec sd-mist">
+        <div className="container sd-steps">
+          <div className="sd-steps-side">
+            <p className="eyebrow">How it works</p>
+            <Reveal as="h2" className="h2">{block.title}</Reveal>
+            <div className="sd-steps-photo"><img src={photo} alt="" loading="lazy" /></div>
+          </div>
+          <ol className="sd-timeline">
+            {block.items.map((t, i) => (
+              <motion.li key={t} {...rise(i)}>
+                <span className="sd-step-num">{i + 1}</span>
+                <div>
+                  <small>Step {i + 1}</small>
+                  <p>{t}</p>
+                </div>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </section>
     );
   }
 
-  // text without a visual: heading left, paragraphs right
+  // Short text: a highlighted note card.
   if (!hasVisual) {
     return (
-      <div className="svc-block svc-split">
-        <Reveal as="h2" className="h2 svc-title">{block.title}</Reveal>
-        <div>
-          {block.text.map((p) => (
-            <Reveal as="p" className="lead lead-lg" key={p} delay={0.08}>{p}</Reveal>
-          ))}
+      <section className="sd-sec sd-sec-tight">
+        <div className="container">
+          <motion.div className="sd-note" {...rise(0)}>
+            <span className="sd-note-icon"><Icon name="compass" size={22} /></span>
+            <div>
+              <h2>{block.title}</h2>
+              {block.text.map((p) => <p key={p}>{p}</p>)}
+            </div>
+            <Link to="/contact" className="btn btn-primary">Sounds like us? Talk to us <Icon name="arrow" size={16} /></Link>
+          </motion.div>
         </div>
-      </div>
+      </section>
     );
   }
 
-  // text with an illustrative visual
+  // Text with an illustrative visual.
   return (
-    <div className={`svc-block ${hasVisual ? 'svc-text-visual' : 'svc-split'} ${index % 2 ? 'flip' : ''}`}>
-      <div>
-        <Reveal as="h2" className="h2 svc-title">{block.title}</Reveal>
-        {block.text.map((p) => (
-          <Reveal as="p" className="lead" key={p} delay={0.08}>{p}</Reveal>
-        ))}
-      </div>
-      {hasVisual && (
+    <section className="sd-sec">
+      <div className={`container svc-block svc-text-visual ${index % 2 ? 'sd-flip' : ''}`}>
+        <div>
+          <Reveal as="h2" className="h2 svc-title">{block.title}</Reveal>
+          {block.text.map((p) => (
+            <Reveal as="p" className="lead" key={p} delay={0.08}>{p}</Reveal>
+          ))}
+        </div>
         <Reveal className="visual-panel tone-0" delay={0.15}>
           <span className="art" aria-hidden="true" />
           <div className="visual-panel-inner"><BlockVisual block={block} /></div>
         </Reveal>
-      )}
-    </div>
+      </div>
+    </section>
   );
 }
 
@@ -150,13 +178,9 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container svc-blocks">
-          {s.blocks.map((b, i) => (
-            <Block key={b.title} block={b} index={i} />
-          ))}
-        </div>
-      </section>
+      {s.blocks.map((b, i) => (
+        <Block key={b.title} block={b} index={i} photo={stock.whoWeAre} />
+      ))}
 
       <section className="section section-dark together-section">
         <div className="container">
@@ -169,23 +193,24 @@ export default function ServiceDetail() {
               One team looks after all of it, so nothing falls between two providers.
             </Reveal>
           </div>
-          <Stagger className="together" gap={0.08}>
-            {s.related.map((r) => {
+          <div className="svc-grid sd-rel">
+            {s.related.map((r, i) => {
               const rs = serviceBySlug[r];
               return (
-                <StaggerItem key={r}>
-                  <ArtCard
-                    to={`/services/${r}`}
-                    tone={services.findIndex((x) => x.slug === r)}
-                    icon={rs.icon}
-                    title={rs.title}
-                    text={rs.card}
-                    cta={`Explore ${rs.title.toLowerCase()}`}
-                  />
-                </StaggerItem>
+                <motion.div key={r} {...rise(i)}>
+                  <Link to={`/services/${r}`} className="svc-card">
+                    <span className="svc-photo"><img src={servicePhoto(r)} alt="" loading="lazy" /></span>
+                    <span className="svc-body">
+                      <span className="svc-icon"><Icon name={rs.icon} size={18} /></span>
+                      <strong>{rs.title}</strong>
+                      <small>{rs.card}</small>
+                      <span className="svc-more">Explore <Icon name="arrow" size={14} /></span>
+                    </span>
+                  </Link>
+                </motion.div>
               );
             })}
-          </Stagger>
+          </div>
         </div>
       </section>
 

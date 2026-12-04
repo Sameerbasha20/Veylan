@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
 import {
   seo, stock, testimonials, services, featuredServices, servicePhoto, industries, industryImages,
@@ -74,6 +74,7 @@ export default function Home() {
   const [videoOpen, setVideoOpen] = useState(false);
   const fix = useSwipe(problems.length);
   const tst = useSwipe(testimonials.length);
+  const [active, setActive] = useState(0);
   return (
     <div className="home">
       <HeroShowcase onWatch={() => setVideoOpen(true)} />
@@ -130,21 +131,48 @@ export default function Home() {
       <section className="hsec hsec-mist">
         <div className="container">
           <Head eyebrow="Industries" title="Built for the way your sector works." to="/industries" label="All industries" />
-          <div className="ind-grid">
-            {industries.map((ind, i) => (
-              <motion.div key={ind.title} {...rise(i)}>
-                <Link to={`/industries#industry-${i + 1}`} className="ind-row">
-                  <span className="ind-thumb"><img src={industryImages[ind.title]} alt="" loading="lazy" /></span>
-                  <span className="ind-text">
-                    <span className="ind-kicker"><Icon name={ind.icon} size={15} /> {String(i + 1).padStart(2, '0')}</span>
-                    <strong>{ind.title}</strong>
-                    <small>{ind.short}</small>
-                    <span className="ind-work">{ind.work.slice(0, 3).join(' · ')}</span>
-                    <span className="ind-more">How we help <Icon name="arrow" size={14} /></span>
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
+          <div className="hind">
+            <ul className="hind-list">
+              {industries.map((ind, i) => (
+                <li key={ind.title} className={i === active ? 'on' : ''}>
+                  <button type="button" className="hind-tab" aria-expanded={i === active} onClick={() => setActive(i)}>
+                    <span className="hind-num">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="hind-name"><Icon name={ind.icon} size={18} /> {ind.title}</span>
+                    <Icon name="chevron" size={16} className="hind-chev" />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {i === active && (
+                      <motion.div
+                        className="hind-detail"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease }}
+                      >
+                        <p>{ind.short}</p>
+                        <ul className="hind-work">
+                          {ind.work.slice(0, 3).map((w) => <li key={w}><Icon name="check" size={13} stroke={2.6} /> {w}</li>)}
+                        </ul>
+                        <Link to={`/industries#industry-${i + 1}`} className="hind-more">How we help {ind.title.split(/[ ,]/)[0].toLowerCase()} teams <Icon name="arrow" size={15} /></Link>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
+              ))}
+            </ul>
+            <Link to={`/industries#industry-${active + 1}`} className="hind-photo" aria-label={`Read about ${industries[active].title}`}>
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={active}
+                  src={industryImages[industries[active].title]}
+                  alt=""
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6, ease }}
+                />
+              </AnimatePresence>
+            </Link>
           </div>
         </div>
       </section>
