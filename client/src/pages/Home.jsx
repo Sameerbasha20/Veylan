@@ -41,23 +41,40 @@ function Head({ eyebrow, title, to, label, light }) {
   );
 }
 
-export default function Home() {
-  useSeo(seo.home);
-  const [videoOpen, setVideoOpen] = useState(false);
-  // Phone-only swipe row for client stories: track which card is showing for the dots.
-  const tstRef = useRef(null);
-  const [tstIndex, setTstIndex] = useState(0);
-  const onTstScroll = () => {
-    const el = tstRef.current;
+/** Phone-only swipe rows: which card is showing, for the dots under the row. */
+function useSwipe(count) {
+  const ref = useRef(null);
+  const [index, setIndex] = useState(0);
+  const onScroll = () => {
+    const el = ref.current;
     if (!el?.firstElementChild) return;
     const step = el.firstElementChild.getBoundingClientRect().width + 12;
-    setTstIndex(Math.min(testimonials.length - 1, Math.round(el.scrollLeft / step)));
+    setIndex(Math.min(count - 1, Math.round(el.scrollLeft / step)));
   };
-  const goTst = (i) => {
-    const el = tstRef.current;
+  const go = (i) => {
+    const el = ref.current;
     const card = el?.children[i];
     if (card) el.scrollTo({ left: card.offsetLeft - el.firstElementChild.offsetLeft, behavior: 'smooth' });
   };
+  return { ref, index, onScroll, go, count };
+}
+
+function SwipeDots({ swipe, label, dark }) {
+  return (
+    <div className={`swipe-dots ${dark ? 'is-dark' : ''}`} role="tablist" aria-label={label}>
+      {Array.from({ length: swipe.count }, (_, i) => (
+        <button key={i} type="button" role="tab" aria-selected={i === swipe.index} aria-label={`${i + 1} of ${swipe.count}`} className={i === swipe.index ? 'on' : ''} onClick={() => swipe.go(i)} />
+      ))}
+    </div>
+  );
+}
+
+export default function Home() {
+  useSeo(seo.home);
+  const [videoOpen, setVideoOpen] = useState(false);
+  const ind = useSwipe(industries.length);
+  const fix = useSwipe(problems.length);
+  const tst = useSwipe(testimonials.length);
   return (
     <div className="home">
       <HeroShowcase onWatch={() => setVideoOpen(true)} />
@@ -114,7 +131,7 @@ export default function Home() {
       <section className="hsec hsec-mist">
         <div className="container">
           <Head eyebrow="Industries" title="Built for the way your sector works." to="/industries" label="All industries" />
-          <div className="ind-grid">
+          <div className="ind-grid swipe" ref={ind.ref} onScroll={ind.onScroll}>
             {industries.map((ind, i) => (
               <motion.div key={ind.title} {...rise(i)}>
                 <Link to={`/industries#industry-${i + 1}`} className="ind-card">
@@ -130,6 +147,7 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+          <SwipeDots swipe={ind} label="Industries" />
         </div>
       </section>
 
@@ -137,7 +155,7 @@ export default function Home() {
       <section className="hsec hsec-dark">
         <div className="container">
           <Head light eyebrow="What we fix" title="The problems we hear about most." to="/contact" label="Talk it through" />
-          <div className="fix-grid">
+          <div className="fix-grid swipe" ref={fix.ref} onScroll={fix.onScroll}>
             {problems.map((p, i) => (
               <motion.article key={p.title} className="fix-card" {...rise(i, 0.08)}>
                 <span className="fix-num">{String(i + 1).padStart(2, '0')}</span>
@@ -150,6 +168,7 @@ export default function Home() {
               </motion.article>
             ))}
           </div>
+          <SwipeDots swipe={fix} label="Problems we fix" dark />
         </div>
       </section>
 
@@ -157,8 +176,10 @@ export default function Home() {
       <section className="hsec">
         <div className="container hcase">
           <motion.div className="hcase-photo" initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={view} transition={{ duration: 0.7, ease }}>
-            <img src={caseStudy.image} alt="" loading="lazy" />
-            <span className="hcase-client">{caseStudy.client}</span>
+            <Link to={caseStudy.to} aria-label={`Read the case study: ${caseStudy.title}`}>
+              <img src={caseStudy.image} alt="" loading="lazy" />
+              <span className="hcase-client">{caseStudy.client}</span>
+            </Link>
           </motion.div>
           <div className="hcase-body">
             <div className="quote-meta"><span>{caseStudy.label}</span><SampleTag /></div>
@@ -174,6 +195,7 @@ export default function Home() {
                 </motion.li>
               ))}
             </ul>
+            <Link to={caseStudy.to} className="hcase-more">Read the full case study <Icon name="arrow" size={16} /></Link>
           </div>
         </div>
       </section>
@@ -182,7 +204,7 @@ export default function Home() {
       <section className="hsec hsec-mist">
         <div className="container">
           <Head eyebrow="Client stories" title="What clients say after the first month." />
-          <div className="tst-grid" ref={tstRef} onScroll={onTstScroll}>
+          <div className="tst-grid swipe" ref={tst.ref} onScroll={tst.onScroll}>
             {testimonials.map((t, i) => (
               <motion.figure key={t.name} className="tst-card" {...rise(i, 0.1)}>
                 <div className="tst-top"><Icon name="quote" size={22} /><SampleTag /></div>
@@ -194,11 +216,7 @@ export default function Home() {
               </motion.figure>
             ))}
           </div>
-          <div className="tst-dots" role="tablist" aria-label="Client stories">
-            {testimonials.map((t, i) => (
-              <button key={t.name} type="button" role="tab" aria-selected={i === tstIndex} aria-label={`Story ${i + 1} of ${testimonials.length}`} className={i === tstIndex ? 'on' : ''} onClick={() => goTst(i)} />
-            ))}
-          </div>
+          <SwipeDots swipe={tst} label="Client stories" />
         </div>
       </section>
 

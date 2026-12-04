@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
 import { useSeo } from '../hooks/useSeo.js';
-import { seo, industries, industryImages } from '../content/site.js';
+import { seo, industries, industryImages, caseStudy } from '../content/site.js';
+import SampleTag from '../components/SampleTag.jsx';
 import { motion } from 'motion/react';
 import { SplitHeading } from '../components/motion.jsx';
 import CtaBand from '../components/CtaBand.jsx';
@@ -82,6 +83,20 @@ export default function Industries() {
                     <StaggerItem as="li" key={w}>{w}</StaggerItem>
                   ))}
                 </Stagger>
+                {ind.title === caseStudy.industry && (
+                  <article id="case-clinics" className="ind-case">
+                    <p className="ind-case-label">{caseStudy.label} <SampleTag /></p>
+                    <h3>{caseStudy.title}</h3>
+                    <p className="ind-case-client">{caseStudy.client}</p>
+                    <dl>
+                      <div><dt>Challenge</dt><dd>{caseStudy.challenge}</dd></div>
+                      <div><dt>Approach</dt><dd>{caseStudy.approach}</dd></div>
+                    </dl>
+                    <ul>
+                      {caseStudy.outcomes.map((o) => <li key={o}><Icon name="check" size={15} stroke={2.6} /> {o}</li>)}
+                    </ul>
+                  </article>
+                )}
               </div>
             </Reveal>
           ))}

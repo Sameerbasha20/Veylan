@@ -805,6 +805,9 @@ export const testimonials = [
 
 export const caseStudy = {
   label: 'Case study',
+  // The case study sits inside this industry's section on the Industries page.
+  industry: 'Clinics and practices',
+  to: '/industries#case-clinics',
   client: 'Regional healthcare practice, 85 staff across 4 sites',
   title: 'From recurring outages to a stable, secure and documented environment in 30 days',
   image: stock.caseStudy,
