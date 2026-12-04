@@ -5,9 +5,16 @@ import { motion } from 'motion/react';
 import ServicesIndexHero from '../components/heroes/ServicesIndexHero.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
-import { Reveal, Stagger, StaggerItem } from '../components/motion.jsx';
+import { Reveal } from '../components/motion.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
+
+// One plain-spoken line per group about who usually asks for it.
+const groupNotes = [
+  'Usually where people start: the everyday stuff that keeps a team working.',
+  'For when the old server is on its last legs, or the cloud bill keeps creeping up.',
+  'Bigger pieces of work, each with a written scope and a fixed price before we begin.',
+];
 const rise = (i) => ({
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
@@ -23,35 +30,42 @@ export default function Services() {
 
       {serviceGroups.map((g, gi) => (
         <section key={g.title} id={`group-${gi + 1}`} className={`sg ${gi % 2 ? 'sg-mist' : ''}`}>
-          <div className="container">
-            <div className="sg-head">
-              <div>
-                <p className="sg-num">0{gi + 1} <span>/ {g.slugs.length} services</span></p>
-                <Reveal as="h2" className="h2">{g.title}</Reveal>
-              </div>
+          <div className="container sg-grid">
+            <div className="sg-side">
+              <p className="sg-num">Part {gi + 1} of {serviceGroups.length}</p>
+              <Reveal as="h2" className="sg-title">{g.title}</Reveal>
               <Reveal as="p" className="sg-blurb" delay={0.08}>{g.blurb}</Reveal>
+              <p className="sg-note">{groupNotes[gi]}</p>
+              <Link to="/contact" className="sg-ask">Ask us about these <Icon name="arrow" size={15} /></Link>
             </div>
-            <div className={`sg-bento ${gi % 2 ? 'sg-flip' : ''}`}>
+
+            <div className="sg-list">
               {g.slugs.map((slug, i) => {
                 const s = serviceBySlug[slug];
-                const kind = i === 0 ? 'big' : i < 3 ? 'small' : 'wide';
+                if (i === 0) {
+                  return (
+                    <motion.figure key={slug} className="sg-lead" {...rise(0)}>
+                      <Link to={`/services/${slug}`} className="sg-lead-photo">
+                        <img src={servicePhoto(slug)} alt="" loading="lazy" />
+                      </Link>
+                      <figcaption>
+                        <h3><Link to={`/services/${slug}`}>{s.title}</Link></h3>
+                        <p>{s.card}</p>
+                        <p className="sg-points">{serviceHighlights[slug].join(' / ')}</p>
+                        <Link to={`/services/${slug}`} className="sg-link">Read about {s.title.toLowerCase()} <Icon name="arrow" size={14} /></Link>
+                      </figcaption>
+                    </motion.figure>
+                  );
+                }
                 return (
-                  <motion.div key={slug} className={`sg-cell sg-${kind}`} {...rise(i)}>
-                    <Link to={`/services/${slug}`} className="sg-card">
-                      <span className="sg-photo"><img src={servicePhoto(slug)} alt="" loading="lazy" /></span>
-                      <span className="sg-body">
-                        <span className="sg-icon"><Icon name={s.icon} size={18} /></span>
+                  <motion.div key={slug} {...rise(i)}>
+                    <Link to={`/services/${slug}`} className="sg-row">
+                      <span className="sg-row-photo"><img src={servicePhoto(slug)} alt="" loading="lazy" /></span>
+                      <span className="sg-row-text">
                         <strong>{s.title}</strong>
-                        <small>{kind === 'big' ? s.card : s.menu}</small>
-                        {kind === 'big' && (
-                          <span className="sg-checks">
-                            {serviceHighlights[slug].map((h) => (
-                              <span key={h}><Icon name="check" size={13} stroke={2.6} /> {h}</span>
-                            ))}
-                          </span>
-                        )}
-                        <span className="sg-more">Explore <Icon name="arrow" size={14} /></span>
+                        <small>{s.menu}</small>
                       </span>
+                      <Icon name="arrow" size={18} className="sg-row-arrow" />
                     </Link>
                   </motion.div>
                 );
@@ -61,23 +75,23 @@ export default function Services() {
         </section>
       ))}
 
-      <section className="section section-dark needs-section">
-        <div className="container">
-          <div className="section-head">
-            <Reveal as="p" className="eyebrow light">By challenge</Reveal>
-            <Reveal as="h2" className="h2">Start with the problem, not the service name</Reveal>
+      <section className="sp">
+        <div className="container sp-grid">
+          <div>
+            <p className="sg-num">Not sure where to start?</p>
+            <Reveal as="h2" className="sg-title">Start with what's going wrong.</Reveal>
+            <p className="sg-blurb">Most people don't call us asking for "IT compliance consulting". They call because something is annoying them. Find yours below.</p>
           </div>
-          <Stagger className="needs-grid" gap={0.05}>
+          <ul className="sp-list">
             {challenges.map((c) => (
-              <StaggerItem key={c.label}>
-                <Link to={`/services/${c.slug}`} className="need-link">
+              <li key={c.label}>
+                <Link to={`/services/${c.slug}`}>
                   <span>{c.label}</span>
-                  <small>{serviceBySlug[c.slug].title}</small>
-                  <Icon name="arrowUpRight" size={18} className="need-arrow" />
+                  <small>{serviceBySlug[c.slug].title} <Icon name="arrow" size={13} /></small>
                 </Link>
-              </StaggerItem>
+              </li>
             ))}
-          </Stagger>
+          </ul>
         </div>
       </section>
 
