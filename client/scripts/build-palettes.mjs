@@ -56,6 +56,42 @@ const palettes = {
     blue: '#3f6e55', 'blue-600': '#335b46', 'blue-soft': '#b4d3c1', cyan: '#c2d9cb', 'blue-tint': '#edf4f0', tint: '#e1ece6',
     ink: '#131a22', slate: '#4a535e', muted: '#737b86', line: '#e2e7e4', mist: '#f5f7f6',
   },
+  // Deep plum base with an antique gold accent: premium, boutique.
+  plum: {
+    'navy-950': '#140a16', 'navy-900': '#1d1020', 'navy-800': '#2a172e', 'navy-700': '#3a213f', 'navy-600': '#4f2f55',
+    blue: '#8a5a12', 'blue-600': '#734a0e', 'blue-soft': '#e8c98f', cyan: '#e2c59a', 'blue-tint': '#f8f1e6', tint: '#f0e6dc',
+    ink: '#1c141e', slate: '#544a57', muted: '#7d7380', line: '#e9e3e8', mist: '#f8f5f7',
+  },
+  // Indigo base with a coral accent: friendly and current, still serious.
+  indigo: {
+    'navy-950': '#0d0c24', 'navy-900': '#141235', 'navy-800': '#1d1a47', 'navy-700': '#29255c', 'navy-600': '#3a3577',
+    blue: '#c2413a', 'blue-600': '#a5352f', 'blue-soft': '#f5b3ad', cyan: '#f0bdb5', 'blue-tint': '#fcefed', tint: '#f6e2df',
+    ink: '#16152a', slate: '#4c4b62', muted: '#75748a', line: '#e5e4ec', mist: '#f6f6f9',
+  },
+  // Deep teal base with an amber accent: confident, a little unexpected.
+  ocean: {
+    'navy-950': '#03181a', 'navy-900': '#062226', 'navy-800': '#0b3036', 'navy-700': '#123f46', 'navy-600': '#1d535c',
+    blue: '#a85d00', 'blue-600': '#8d4e00', 'blue-soft': '#f3c88a', cyan: '#ecc995', 'blue-tint': '#fbf1e4', tint: '#f3e6d4',
+    ink: '#0e1d20', slate: '#43555a', muted: '#6c7d81', line: '#dfe8e8', mist: '#f3f7f7',
+  },
+  // Espresso brown base with a burnt orange accent: warm, grounded, very un-"tech".
+  espresso: {
+    'navy-950': '#140e0a', 'navy-900': '#1d1510', 'navy-800': '#2a1f18', 'navy-700': '#3a2c22', 'navy-600': '#503e31',
+    blue: '#b4501d', 'blue-600': '#984318', 'blue-soft': '#f2b993', cyan: '#e9c3a6', 'blue-tint': '#fbf0e9', tint: '#f3e5da',
+    ink: '#1d1612', slate: '#564b43', muted: '#80756c', line: '#ebe4de', mist: '#f9f6f3',
+  },
+  // Royal blue base with a bright sky accent: brighter, energetic corporate blue.
+  royal: {
+    'navy-950': '#06123a', 'navy-900': '#0a1a4d', 'navy-800': '#10245f', 'navy-700': '#183275', 'navy-600': '#24448f',
+    blue: '#1a5fd0', 'blue-600': '#144fb0', 'blue-soft': '#9cc2ff', cyan: '#b3d1ff', 'blue-tint': '#eaf2ff', tint: '#dde9fb',
+    ink: '#0f1630', slate: '#46506a', muted: '#707a92', line: '#e1e6ef', mist: '#f4f7fc',
+  },
+  // Near-black base with a crimson accent: bold and high-contrast.
+  onyx: {
+    'navy-950': '#08080a', 'navy-900': '#0f0f12', 'navy-800': '#18181c', 'navy-700': '#232328', 'navy-600': '#323238',
+    blue: '#c8102e', 'blue-600': '#a80d26', 'blue-soft': '#f5a3b0', cyan: '#f0b3bc', 'blue-tint': '#fdecef', tint: '#f6e0e4',
+    ink: '#131316', slate: '#4b4b52', muted: '#75757c', line: '#e6e6e8', mist: '#f6f6f7',
+  },
 };
 export const names = Object.keys(palettes);
 

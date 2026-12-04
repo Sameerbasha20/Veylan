@@ -171,3 +171,117 @@
   --line: #e2e7e4;
   --mist: #f5f7f6;
 }
+
+:root[data-palette='plum'] {
+  --navy-950: #140a16; --navy-950-rgb: 20, 10, 22;
+  --navy-900: #1d1020; --navy-900-rgb: 29, 16, 32;
+  --navy-800: #2a172e; --navy-800-rgb: 42, 23, 46;
+  --navy-700: #3a213f; --navy-700-rgb: 58, 33, 63;
+  --navy-600: #4f2f55; --navy-600-rgb: 79, 47, 85;
+  --blue: #8a5a12; --blue-rgb: 138, 90, 18;
+  --blue-600: #734a0e; --blue-600-rgb: 115, 74, 14;
+  --blue-soft: #e8c98f; --blue-soft-rgb: 232, 201, 143;
+  --cyan: #e2c59a; --cyan-rgb: 226, 197, 154;
+  --blue-tint: #f8f1e6; --blue-tint-rgb: 248, 241, 230;
+  --tint: #f0e6dc; --tint-rgb: 240, 230, 220;
+  --ink: #1c141e;
+  --slate: #544a57;
+  --muted: #7d7380;
+  --line: #e9e3e8;
+  --mist: #f8f5f7;
+}
+
+:root[data-palette='indigo'] {
+  --navy-950: #0d0c24; --navy-950-rgb: 13, 12, 36;
+  --navy-900: #141235; --navy-900-rgb: 20, 18, 53;
+  --navy-800: #1d1a47; --navy-800-rgb: 29, 26, 71;
+  --navy-700: #29255c; --navy-700-rgb: 41, 37, 92;
+  --navy-600: #3a3577; --navy-600-rgb: 58, 53, 119;
+  --blue: #c2413a; --blue-rgb: 194, 65, 58;
+  --blue-600: #a5352f; --blue-600-rgb: 165, 53, 47;
+  --blue-soft: #f5b3ad; --blue-soft-rgb: 245, 179, 173;
+  --cyan: #f0bdb5; --cyan-rgb: 240, 189, 181;
+  --blue-tint: #fcefed; --blue-tint-rgb: 252, 239, 237;
+  --tint: #f6e2df; --tint-rgb: 246, 226, 223;
+  --ink: #16152a;
+  --slate: #4c4b62;
+  --muted: #75748a;
+  --line: #e5e4ec;
+  --mist: #f6f6f9;
+}
+
+:root[data-palette='ocean'] {
+  --navy-950: #03181a; --navy-950-rgb: 3, 24, 26;
+  --navy-900: #062226; --navy-900-rgb: 6, 34, 38;
+  --navy-800: #0b3036; --navy-800-rgb: 11, 48, 54;
+  --navy-700: #123f46; --navy-700-rgb: 18, 63, 70;
+  --navy-600: #1d535c; --navy-600-rgb: 29, 83, 92;
+  --blue: #a85d00; --blue-rgb: 168, 93, 0;
+  --blue-600: #8d4e00; --blue-600-rgb: 141, 78, 0;
+  --blue-soft: #f3c88a; --blue-soft-rgb: 243, 200, 138;
+  --cyan: #ecc995; --cyan-rgb: 236, 201, 149;
+  --blue-tint: #fbf1e4; --blue-tint-rgb: 251, 241, 228;
+  --tint: #f3e6d4; --tint-rgb: 243, 230, 212;
+  --ink: #0e1d20;
+  --slate: #43555a;
+  --muted: #6c7d81;
+  --line: #dfe8e8;
+  --mist: #f3f7f7;
+}
+
+:root[data-palette='espresso'] {
+  --navy-950: #140e0a; --navy-950-rgb: 20, 14, 10;
+  --navy-900: #1d1510; --navy-900-rgb: 29, 21, 16;
+  --navy-800: #2a1f18; --navy-800-rgb: 42, 31, 24;
+  --navy-700: #3a2c22; --navy-700-rgb: 58, 44, 34;
+  --navy-600: #503e31; --navy-600-rgb: 80, 62, 49;
+  --blue: #b4501d; --blue-rgb: 180, 80, 29;
+  --blue-600: #984318; --blue-600-rgb: 152, 67, 24;
+  --blue-soft: #f2b993; --blue-soft-rgb: 242, 185, 147;
+  --cyan: #e9c3a6; --cyan-rgb: 233, 195, 166;
+  --blue-tint: #fbf0e9; --blue-tint-rgb: 251, 240, 233;
+  --tint: #f3e5da; --tint-rgb: 243, 229, 218;
+  --ink: #1d1612;
+  --slate: #564b43;
+  --muted: #80756c;
+  --line: #ebe4de;
+  --mist: #f9f6f3;
+}
+
+:root[data-palette='royal'] {
+  --navy-950: #06123a; --navy-950-rgb: 6, 18, 58;
+  --navy-900: #0a1a4d; --navy-900-rgb: 10, 26, 77;
+  --navy-800: #10245f; --navy-800-rgb: 16, 36, 95;
+  --navy-700: #183275; --navy-700-rgb: 24, 50, 117;
+  --navy-600: #24448f; --navy-600-rgb: 36, 68, 143;
+  --blue: #1a5fd0; --blue-rgb: 26, 95, 208;
+  --blue-600: #144fb0; --blue-600-rgb: 20, 79, 176;
+  --blue-soft: #9cc2ff; --blue-soft-rgb: 156, 194, 255;
+  --cyan: #b3d1ff; --cyan-rgb: 179, 209, 255;
+  --blue-tint: #eaf2ff; --blue-tint-rgb: 234, 242, 255;
+  --tint: #dde9fb; --tint-rgb: 221, 233, 251;
+  --ink: #0f1630;
+  --slate: #46506a;
+  --muted: #707a92;
+  --line: #e1e6ef;
+  --mist: #f4f7fc;
+}
+
+:root[data-palette='onyx'] {
+  --navy-950: #08080a; --navy-950-rgb: 8, 8, 10;
+  --navy-900: #0f0f12; --navy-900-rgb: 15, 15, 18;
+  --navy-800: #18181c; --navy-800-rgb: 24, 24, 28;
+  --navy-700: #232328; --navy-700-rgb: 35, 35, 40;
+  --navy-600: #323238; --navy-600-rgb: 50, 50, 56;
+  --blue: #c8102e; --blue-rgb: 200, 16, 46;
+  --blue-600: #a80d26; --blue-600-rgb: 168, 13, 38;
+  --blue-soft: #f5a3b0; --blue-soft-rgb: 245, 163, 176;
+  --cyan: #f0b3bc; --cyan-rgb: 240, 179, 188;
+  --blue-tint: #fdecef; --blue-tint-rgb: 253, 236, 239;
+  --tint: #f6e0e4; --tint-rgb: 246, 224, 228;
+  --ink: #131316;
+  --slate: #4b4b52;
+  --muted: #75757c;
+  --line: #e6e6e8;
+  --mist: #f6f6f7;
+}

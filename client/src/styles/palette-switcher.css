@@ -6,7 +6,7 @@
 .pal-dots { display: inline-flex; flex: none; }
 .pal-dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; margin-left: -5px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
 .pal-dots i:first-child { margin-left: 0; }
-.pal-list { list-style: none; margin: 0; padding: 0 8px 8px; display: grid; gap: 2px; }
+.pal-list { list-style: none; margin: 0; padding: 0 8px 8px; display: grid; gap: 2px; max-height: min(62vh, 560px); overflow-y: auto; overscroll-behavior: contain; }
 .pal-list button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; border: 1px solid transparent; border-radius: 10px; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 .pal-list button:hover { background: #f5f5f5; }
 .pal-list button.on { border-color: #16181b; background: #fafafa; }

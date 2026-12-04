@@ -15,6 +15,12 @@ export const PALETTES = [
   { id: 'copper', name: 'Copper', note: 'Navy + copper', swatch: ['#0f1a2a', '#a4512b', '#e3bfa8'] },
   { id: 'steel', name: 'Steel', note: 'Navy + steel blue', swatch: ['#111a26', '#3a6383', '#c3d2de'] },
   { id: 'sage', name: 'Sage', note: 'Navy + sage green', swatch: ['#0f1a27', '#3f6e55', '#c2d9cb'] },
+  { id: 'plum', name: 'Plum', note: 'Plum + antique gold', swatch: ['#1d1020', '#8a5a12', '#e2c59a'] },
+  { id: 'indigo', name: 'Indigo', note: 'Indigo + coral', swatch: ['#141235', '#c2413a', '#f0bdb5'] },
+  { id: 'ocean', name: 'Ocean', note: 'Deep teal + amber', swatch: ['#062226', '#a85d00', '#ecc995'] },
+  { id: 'espresso', name: 'Espresso', note: 'Brown + burnt orange', swatch: ['#1d1510', '#b4501d', '#e9c3a6'] },
+  { id: 'royal', name: 'Royal', note: 'Royal blue + sky', swatch: ['#0a1a4d', '#1a5fd0', '#b3d1ff'] },
+  { id: 'onyx', name: 'Onyx', note: 'Black + crimson', swatch: ['#0f0f12', '#c8102e', '#f0b3bc'] },
 ];
 const KEY = 'veylan-palette';
 const valid = (id) => PALETTES.some((p) => p.id === id);
