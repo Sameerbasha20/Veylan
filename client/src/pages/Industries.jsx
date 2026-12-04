@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
 import { useSeo } from '../hooks/useSeo.js';
 import { seo, industries, industryImages, caseStudy } from '../content/site.js';
 import SampleTag from '../components/SampleTag.jsx';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { SplitHeading } from '../components/motion.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
@@ -16,6 +16,9 @@ export default function Industries() {
   useSeo(seo.industries);
   const { hash } = useLocation();
   const lenis = useLenis();
+  // The case study opens by itself when someone arrives from a "Read the full case study" link.
+  const [caseOpen, setCaseOpen] = useState(hash === '#case-clinics');
+  useEffect(() => { if (hash === '#case-clinics') setCaseOpen(true); }, [hash]);
   // Arriving from a menu link such as /industries#industry-2: scroll to that industry once the page has rendered.
   useEffect(() => {
     if (!hash) return undefined;
@@ -69,12 +72,10 @@ export default function Industries() {
             <Reveal key={ind.title} id={`industry-${i + 1}`} className={`industry-detail tone-p${i}`} y={50}>
               <div className="industry-detail-art">
                 <img className="industry-detail-img" src={industryImages[ind.title]} alt="" loading="lazy" />
-                <span className="art art-tint" aria-hidden="true" />
-                <span className="art-card-icon"><Icon name={ind.icon} size={26} stroke={1.7} /></span>
-                <span className="industry-detail-num">0{i + 1}</span>
-                <h2>{ind.title}</h2>
               </div>
               <div className="industry-detail-body">
+                <p className="industry-detail-kicker"><Icon name={ind.icon} size={16} /> Industry 0{i + 1}</p>
+                <h2 className="industry-detail-title">{ind.title}</h2>
                 <p className="industry-short">{ind.short}</p>
                 <p className="lead">{ind.body}</p>
                 <p className="mini-label">Typical work</p>
@@ -84,17 +85,33 @@ export default function Industries() {
                   ))}
                 </Stagger>
                 {ind.title === caseStudy.industry && (
-                  <article id="case-clinics" className="ind-case">
+                  <article id="case-clinics" className={`ind-case ${caseOpen ? 'open' : ''}`}>
                     <p className="ind-case-label">{caseStudy.label} <SampleTag /></p>
                     <h3>{caseStudy.title}</h3>
                     <p className="ind-case-client">{caseStudy.client}</p>
-                    <dl>
-                      <div><dt>Challenge</dt><dd>{caseStudy.challenge}</dd></div>
-                      <div><dt>Approach</dt><dd>{caseStudy.approach}</dd></div>
-                    </dl>
-                    <ul>
-                      {caseStudy.outcomes.map((o) => <li key={o}><Icon name="check" size={15} stroke={2.6} /> {o}</li>)}
-                    </ul>
+                    <AnimatePresence initial={false}>
+                      {caseOpen && (
+                        <motion.div
+                          id="case-clinics-more"
+                          className="ind-case-more"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease }}
+                        >
+                          <dl>
+                            <div><dt>Challenge</dt><dd>{caseStudy.challenge}</dd></div>
+                            <div><dt>Approach</dt><dd>{caseStudy.approach}</dd></div>
+                          </dl>
+                          <ul>
+                            {caseStudy.outcomes.map((o) => <li key={o}><Icon name="check" size={15} stroke={2.6} /> {o}</li>)}
+                          </ul>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                    <button type="button" className="ind-case-toggle" aria-expanded={caseOpen} aria-controls="case-clinics-more" onClick={() => setCaseOpen((o) => !o)}>
+                      {caseOpen ? 'Show less' : 'Read more'} <Icon name="chevron" size={15} />
+                    </button>
                   </article>
                 )}
               </div>

@@ -72,7 +72,6 @@ function SwipeDots({ swipe, label, dark }) {
 export default function Home() {
   useSeo(seo.home);
   const [videoOpen, setVideoOpen] = useState(false);
-  const ind = useSwipe(industries.length);
   const fix = useSwipe(problems.length);
   const tst = useSwipe(testimonials.length);
   return (
@@ -131,23 +130,22 @@ export default function Home() {
       <section className="hsec hsec-mist">
         <div className="container">
           <Head eyebrow="Industries" title="Built for the way your sector works." to="/industries" label="All industries" />
-          <div className="ind-grid swipe" ref={ind.ref} onScroll={ind.onScroll}>
+          <div className="ind-grid">
             {industries.map((ind, i) => (
               <motion.div key={ind.title} {...rise(i)}>
-                <Link to={`/industries#industry-${i + 1}`} className="ind-card">
-                  <img src={industryImages[ind.title]} alt="" loading="lazy" />
-                  <span className="ind-shade" aria-hidden="true" />
-                  <span className="ind-body">
-                    <span className="ind-icon"><Icon name={ind.icon} size={18} /></span>
+                <Link to={`/industries#industry-${i + 1}`} className="ind-row">
+                  <span className="ind-thumb"><img src={industryImages[ind.title]} alt="" loading="lazy" /></span>
+                  <span className="ind-text">
+                    <span className="ind-kicker"><Icon name={ind.icon} size={15} /> {String(i + 1).padStart(2, '0')}</span>
                     <strong>{ind.title}</strong>
                     <small>{ind.short}</small>
-                    <span className="ind-tags">{ind.work.slice(0, 3).map((w) => <em key={w}>{w}</em>)}</span>
+                    <span className="ind-work">{ind.work.slice(0, 3).join(' · ')}</span>
+                    <span className="ind-more">How we help <Icon name="arrow" size={14} /></span>
                   </span>
                 </Link>
               </motion.div>
             ))}
           </div>
-          <SwipeDots swipe={ind} label="Industries" />
         </div>
       </section>
 
