@@ -11,19 +11,17 @@ import './styles/footer.css';
 import './styles/pages.css';
 import './styles/pages2.css';
 import './styles/plain.css';
-import './styles/palette-switcher.css';
-import PaletteSwitcher, { applyStoredPalette } from './components/PaletteSwitcher.jsx';
 
 // The app manages scroll position itself (see ScrollReset in App.jsx).
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-const palette = applyStoredPalette();
+// Clear any palette preview left over from client review.
+try { localStorage.removeItem('veylan-palette'); } catch { /* private mode */ }
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <App />
-      <PaletteSwitcher initial={palette} />
     </BrowserRouter>
   </StrictMode>,
 );
