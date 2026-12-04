@@ -1,17 +1,17 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
-import { services, servicePhoto as photoFor } from '../../content/site.js';
+import { motion } from 'motion/react';
+import { services, serviceGroups, serviceBySlug, servicePhoto } from '../../content/site.js';
 import { SplitHeading } from '../motion.jsx';
 import Icon from '../Icon.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
 
-
-/** Light "service index": every service as a numbered row, with a photo preview that follows the hovered row. */
+/** Services hero: headline, then one photo tile per service group that jumps to that group. */
 export default function ServicesIndexHero() {
-  const [active, setActive] = useState(0);
-  const s = services[active];
+  const jump = (e, id) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   return (
     <section className="sx-hero">
       <div className="container">
@@ -31,50 +31,32 @@ export default function ServicesIndexHero() {
           </motion.div>
         </div>
 
-        <div className="sx-body">
-          <ol className="sx-list">
-            {services.map((x, i) => (
-              <motion.li
-                key={x.slug}
-                initial={{ opacity: 0, y: 18 }}
+        <div className="sx-tiles">
+          {serviceGroups.map((g, i) => {
+            const lead = serviceBySlug[g.slugs[0]];
+            return (
+              <motion.a
+                key={g.title}
+                href={`#group-${i + 1}`}
+                onClick={(e) => jump(e, `group-${i + 1}`)}
+                className="sx-tile"
+                initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 + i * 0.04, ease }}
+                transition={{ duration: 0.7, delay: 0.35 + i * 0.1, ease }}
               >
-                <Link
-                  to={`/services/${x.slug}`}
-                  className={`sx-row ${i === active ? 'on' : ''}`}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                >
-                  <span className="sx-num">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="sx-name">{x.title}</span>
-                  <span className="sx-menu">{x.menu}</span>
-                  <Icon name="arrowUpRight" size={18} className="sx-arrow" />
-                </Link>
-              </motion.li>
-            ))}
-          </ol>
-
-          <div className="sx-preview" aria-hidden="true">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.img
-                key={s.slug}
-                src={photoFor(s.slug)}
-                alt=""
-                initial={{ opacity: 0, scale: 1.08 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, ease }}
-              />
-            </AnimatePresence>
-            <div className="sx-preview-card">
-              <span className="sx-preview-icon"><Icon name={s.icon} size={20} /></span>
-              <div>
-                <strong>{s.title}</strong>
-                <small>{s.card}</small>
-              </div>
-            </div>
-          </div>
+                <span className="sx-tile-photo">
+                  <img src={servicePhoto(lead.slug)} alt="" />
+                  <span className="sx-tile-count">{g.slugs.length} services</span>
+                </span>
+                <span className="sx-tile-body">
+                  <span className="sx-tile-num">0{i + 1}</span>
+                  <strong>{g.title}</strong>
+                  <small>{g.slugs.map((sl) => serviceBySlug[sl].title).join(' · ')}</small>
+                </span>
+                <span className="sx-tile-go" aria-hidden="true"><Icon name="arrow" size={16} /></span>
+              </motion.a>
+            );
+          })}
         </div>
       </div>
     </section>

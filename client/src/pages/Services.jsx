@@ -1,11 +1,19 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '../hooks/useSeo.js';
-import { seo, services, serviceGroups, serviceBySlug, challenges, serviceHighlights } from '../content/site.js';
-import ArtCard from '../components/ArtCard.jsx';
+import { seo, serviceGroups, serviceBySlug, challenges, serviceHighlights, servicePhoto } from '../content/site.js';
+import { motion } from 'motion/react';
 import ServicesIndexHero from '../components/heroes/ServicesIndexHero.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
 import { Reveal, Stagger, StaggerItem } from '../components/motion.jsx';
+
+const ease = [0.22, 1, 0.36, 1];
+const rise = (i) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '0px 0px -8% 0px' },
+  transition: { duration: 0.55, delay: i * 0.07, ease },
+});
 
 export default function Services() {
   useSeo(seo.services);
@@ -14,31 +22,41 @@ export default function Services() {
       <ServicesIndexHero />
 
       {serviceGroups.map((g, gi) => (
-        <section key={g.title} className={`section svc-group ${gi % 2 ? 'section-mist' : ''}`}>
-          <div className="container svc-group-grid">
-            <div className="svc-group-head">
-              <Reveal as="span" className="svc-group-num">0{gi + 1}</Reveal>
-              <Reveal as="h2" className="h2">{g.title}</Reveal>
-              <Reveal as="p" className="lead" delay={0.08}>{g.blurb}</Reveal>
+        <section key={g.title} id={`group-${gi + 1}`} className={`sg ${gi % 2 ? 'sg-mist' : ''}`}>
+          <div className="container">
+            <div className="sg-head">
+              <div>
+                <p className="sg-num">0{gi + 1} <span>/ {g.slugs.length} services</span></p>
+                <Reveal as="h2" className="h2">{g.title}</Reveal>
+              </div>
+              <Reveal as="p" className="sg-blurb" delay={0.08}>{g.blurb}</Reveal>
             </div>
-            <Stagger className="svc-group-cards" gap={0.1}>
-              {g.slugs.map((slug) => {
+            <div className={`sg-bento ${gi % 2 ? 'sg-flip' : ''}`}>
+              {g.slugs.map((slug, i) => {
                 const s = serviceBySlug[slug];
+                const kind = i === 0 ? 'big' : i < 3 ? 'small' : 'wide';
                 return (
-                  <StaggerItem key={slug}>
-                    <ArtCard
-                      to={`/services/${slug}`}
-                      tone={services.findIndex((x) => x.slug === slug)}
-                      icon={s.icon}
-                      title={s.title}
-                      text={s.card}
-                      items={serviceHighlights[slug]}
-                      cta={`Explore ${s.title.toLowerCase()}`}
-                    />
-                  </StaggerItem>
+                  <motion.div key={slug} className={`sg-cell sg-${kind}`} {...rise(i)}>
+                    <Link to={`/services/${slug}`} className="sg-card">
+                      <span className="sg-photo"><img src={servicePhoto(slug)} alt="" loading="lazy" /></span>
+                      <span className="sg-body">
+                        <span className="sg-icon"><Icon name={s.icon} size={18} /></span>
+                        <strong>{s.title}</strong>
+                        <small>{kind === 'big' ? s.card : s.menu}</small>
+                        {kind === 'big' && (
+                          <span className="sg-checks">
+                            {serviceHighlights[slug].map((h) => (
+                              <span key={h}><Icon name="check" size={13} stroke={2.6} /> {h}</span>
+                            ))}
+                          </span>
+                        )}
+                        <span className="sg-more">Explore <Icon name="arrow" size={14} /></span>
+                      </span>
+                    </Link>
+                  </motion.div>
                 );
               })}
-            </Stagger>
+            </div>
           </div>
         </section>
       ))}
