@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 /**
  * Colour preview for the client. Hidden for normal visitors.
- * Open any page with ?palette=harbor (or evergreen, graphite, tidewater, original) to turn it on;
+ * Open any page with ?palette=harbor (or any id in PALETTES below) to turn it on;
  * the choice sticks while browsing. ?palette=off, or the x button, ends the preview.
  */
 export const PALETTES = [
@@ -11,6 +11,10 @@ export const PALETTES = [
   { id: 'evergreen', name: 'Evergreen', note: 'Forest + sage', swatch: ['#081c16', '#1f7a5c', '#b8dccb'] },
   { id: 'graphite', name: 'Graphite', note: 'Charcoal + signal orange', swatch: ['#121417', '#c4461a', '#e8b590'] },
   { id: 'tidewater', name: 'Tidewater', note: 'Slate + teal', swatch: ['#0d1d24', '#0f7c80', '#a9d6d2'] },
+  { id: 'oxford', name: 'Oxford', note: 'Navy + burgundy', swatch: ['#0f192d', '#9b2f3e', '#dfb9be'] },
+  { id: 'copper', name: 'Copper', note: 'Navy + copper', swatch: ['#0f1a2a', '#a4512b', '#e3bfa8'] },
+  { id: 'steel', name: 'Steel', note: 'Navy + steel blue', swatch: ['#111a26', '#3a6383', '#c3d2de'] },
+  { id: 'sage', name: 'Sage', note: 'Navy + sage green', swatch: ['#0f1a27', '#3f6e55', '#c2d9cb'] },
 ];
 const KEY = 'veylan-palette';
 const valid = (id) => PALETTES.some((p) => p.id === id);

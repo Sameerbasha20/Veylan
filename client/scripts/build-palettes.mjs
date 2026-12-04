@@ -32,6 +32,30 @@ const palettes = {
     blue: '#0f7c80', 'blue-600': '#0b6669', 'blue-soft': '#93d3d1', cyan: '#a9d6d2', 'blue-tint': '#e6f4f4', tint: '#d8eeee',
     ink: '#0f1c21', slate: '#44545a', muted: '#6d7b80', line: '#e0e7e9', mist: '#f3f7f8',
   },
+  // Navy with a deep burgundy accent: traditional, law-firm calm.
+  oxford: {
+    'navy-950': '#0a1120', 'navy-900': '#0f192d', 'navy-800': '#16233c', 'navy-700': '#203250', 'navy-600': '#2d4366',
+    blue: '#9b2f3e', 'blue-600': '#822634', 'blue-soft': '#e6b3ba', cyan: '#dfb9be', 'blue-tint': '#f8edef', tint: '#f1e2e4',
+    ink: '#131a26', slate: '#4b5262', muted: '#747b89', line: '#e7e3e4', mist: '#f7f5f5',
+  },
+  // Navy with a copper accent: warmer than brass, a little more modern.
+  copper: {
+    'navy-950': '#0a111d', 'navy-900': '#0f1a2a', 'navy-800': '#16253a', 'navy-700': '#20334d', 'navy-600': '#2d4565',
+    blue: '#a4512b', 'blue-600': '#8a4322', 'blue-soft': '#eebb9f', cyan: '#e3bfa8', 'blue-tint': '#faefe8', tint: '#f3e4da',
+    ink: '#141a24', slate: '#4b5260', muted: '#747a86', line: '#e8e3df', mist: '#f8f5f2',
+  },
+  // Navy with a quiet steel blue: the closest to Veylan navy, softer and greyer.
+  steel: {
+    'navy-950': '#0b1119', 'navy-900': '#111a26', 'navy-800': '#192535', 'navy-700': '#233347', 'navy-600': '#31465e',
+    blue: '#3a6383', 'blue-600': '#2f526e', 'blue-soft': '#b2c6d6', cyan: '#c3d2de', 'blue-tint': '#edf2f6', tint: '#e2e9ef',
+    ink: '#121923', slate: '#4a5361', muted: '#737b88', line: '#e2e6ea', mist: '#f5f7f8',
+  },
+  // Navy with a muted sage green: fresh, calm and still corporate.
+  sage: {
+    'navy-950': '#0a121c', 'navy-900': '#0f1a27', 'navy-800': '#162637', 'navy-700': '#20344a', 'navy-600': '#2d4762',
+    blue: '#3f6e55', 'blue-600': '#335b46', 'blue-soft': '#b4d3c1', cyan: '#c2d9cb', 'blue-tint': '#edf4f0', tint: '#e1ece6',
+    ink: '#131a22', slate: '#4a535e', muted: '#737b86', line: '#e2e7e4', mist: '#f5f7f6',
+  },
 };
 export const names = Object.keys(palettes);
 
