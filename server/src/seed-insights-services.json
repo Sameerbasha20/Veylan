@@ -1,0 +1,189 @@
+[
+ {
+  "slug": "what-a-good-help-desk-does",
+  "category": "Managed IT",
+  "date": "2026-11-27",
+  "cover": "/media/stock/photo-1758873268745-dd2cf0d677b5.webp",
+  "title": "What a good IT help desk does in the first five minutes",
+  "excerpt": "The first few minutes of a support call decide whether a problem takes ten minutes or ruins an afternoon. Here is what should happen.",
+  "body": "Most people judge an IT help desk on one thing: how long it took to get back to work. That number is mostly decided in the first five minutes of the call, long before anyone fixes anything.\n\n## Someone picks up who knows your setup\n\nThe worst start to a support call is explaining your business from scratch. A good help desk already knows which laptop you use, which systems you rely on and who to call at your internet provider. That context comes from documentation, not memory, so it is there whoever answers.\n\n## The problem gets a priority, out loud\n\n\"Nobody in the office can print\" and \"one person can't print\" are different problems. A good engineer asks how many people are affected and whether work has stopped, then tells you the priority and what that means for response time. You should never have to guess whether someone is working on it.\n\n## They connect to your screen, with your permission\n\nMost problems are faster to see than to describe. Remote access tools let an engineer look at your screen in seconds, and a good one asks first and tells you when they disconnect.\n\n## You get a ticket, even for small things\n\nA ticket feels like admin, but it is how repeat problems get noticed. If the same printer fails every Tuesday, the ticket history shows it, and someone can fix the cause instead of the symptom.\n\n## Questions to ask any help desk\n\n- Who answers the phone, and do they know our setup?\n- What counts as urgent, and how fast do you respond to it?\n- Can we see our open tickets and their status?\n- What happens out of hours?\n\nIf the answers are vague, the first five minutes of every call will be too.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "why-office-wifi-is-slow",
+  "category": "Managed IT",
+  "date": "2026-11-20",
+  "cover": "/media/stock/photo-1680992046626-418f7e910589.webp",
+  "title": "Why your office Wi-Fi is slow, and the five usual causes",
+  "excerpt": "Slow Wi-Fi is rarely about the internet speed you pay for. These are the causes we find most often, roughly in order.",
+  "body": "When the Wi-Fi is slow, the first instinct is to call the internet provider and pay for a faster line. Sometimes that helps. Far more often, the problem is inside the building.\n\n## 1. One access point trying to cover the whole office\n\nA single wireless router in a back room was fine for eight people. With twenty-five people, phones, a TV in the meeting room and a printer, it runs out of capacity. Two or three properly placed access points usually fix more than a faster line ever could.\n\n## 2. Everything on one network\n\nStaff laptops, guest phones, card readers and the smart TV all share the same network. One busy device slows everyone, and it is a security risk too. Separate networks for staff, guests and payment devices solve both problems.\n\n## 3. Old equipment and old firmware\n\nRouters and access points need updates like laptops do. Equipment that hasn't been updated in years is slower, less reliable and easier to break into.\n\n## 4. Interference from neighbours\n\nIn shared buildings, every office has its own Wi-Fi on the same few channels. A quick survey shows which channels are crowded, and moving to a quieter one can make a noticeable difference.\n\n## 5. Something on the network using all the bandwidth\n\nCloud backups running during the day, a large software update, or one person streaming video can fill the line. Monitoring shows what is using the connection and when.\n\n## What to do first\n\n- Walk the office with a phone speed test and note where it is slow.\n- Count the devices that connect, including phones and printers.\n- Check when your router and access points were last updated.\n\nIf that points to the building rather than the line, a proper network survey will save you paying for speed you can't use.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "microsoft-365-settings-to-change",
+  "category": "Managed IT",
+  "date": "2026-11-13",
+  "cover": "/media/stock/photo-1497366754035-f200968a6e72.webp",
+  "title": "Ten Microsoft 365 settings most small businesses never change",
+  "excerpt": "Microsoft 365 works out of the box, but the defaults are not set up for a business that wants to stay secure and organised.",
+  "body": "Microsoft 365 is easy to start using, which is part of the problem. Most businesses sign up, add users and never revisit the settings. These are the ten we change most often.\n\n## Security\n\n- Turn on two-step sign-in for every account, including the owner's.\n- Block sign-ins from old email apps that can't use two-step sign-in.\n- Stop staff forwarding company email to personal addresses automatically.\n- Turn on alerts for suspicious sign-ins and mailbox rule changes.\n\n## Sharing and files\n\n- Decide whether files can be shared with people outside the company, and set it once.\n- Move shared files out of one person's OneDrive and into SharePoint, so they don't disappear when that person leaves.\n- Set a retention policy so deleted files can be recovered for longer than the default.\n\n## Licences and accounts\n\n- Remove licences from people who have left. Unused licences are one of the most common ways small businesses overpay.\n- Convert leavers' mailboxes to shared mailboxes so their email stays available without a paid licence.\n- Keep at least two admin accounts, and don't use them for everyday work.\n\n## Where to start\n\nIf you only do one thing this week, turn on two-step sign-in for everyone. It blocks most account takeovers on its own. The rest can be worked through over a month, ideally with a short note of what was changed and why, so the next person doesn't undo it.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "security-basics-that-stop-most-attacks",
+  "category": "Security",
+  "date": "2026-11-06",
+  "cover": "/media/stock/photo-1757466762489-52fea38071ad.webp",
+  "title": "The security basics that stop most attacks on small businesses",
+  "excerpt": "Most attacks on small businesses are not clever. They rely on a missing basic. Here are the ones that matter most.",
+  "body": "Small businesses often assume they are too small to be a target. Attackers don't pick targets by size. They send the same phishing email to thousands of companies and see who clicks. That's why the basics matter more than anything advanced.\n\n## Two-step sign-in on every account\n\nStolen passwords are the most common way in. A second step, usually an app on your phone, stops a stolen password from being enough. Start with email, then the accounting system and anything that holds client data.\n\n## Updates that actually get installed\n\nLaptops, servers, routers and phones all need updates. The risk is not the update you skip once, it's the device that hasn't been updated in a year because nobody owns the job.\n\n## Backups you have tested\n\nRansomware turns a bad day into a disaster when there's no clean backup to restore from. Backups should be automatic, kept somewhere the attacker can't reach, and tested by actually restoring something.\n\n## Staff who know what a fake email looks like\n\nShort, regular training works better than a yearly lecture. A few minutes a month, with simulated phishing emails, makes people noticeably more careful.\n\n## Protection on every device\n\nModern endpoint protection watches for suspicious behaviour, not just known viruses, and someone should be watching the alerts. A warning nobody reads protects nobody.\n\n## A simple checklist\n\n- Two-step sign-in on email and key systems\n- Updates installed within a few weeks of release\n- Backups tested in the last three months\n- Staff phishing training at least quarterly\n- Endpoint protection on every laptop, with alerts monitored\n\nIf you can tick all five, you are ahead of most businesses your size.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "soc-2-hipaa-pci-where-to-start",
+  "category": "Security",
+  "date": "2026-10-30",
+  "cover": "/media/stock/photo-1614064641938-3bbee52942c7.webp",
+  "title": "SOC 2, HIPAA, PCI: which one applies to you, and where to start",
+  "excerpt": "Compliance frameworks sound alike and are often confused. A plain guide to which one you need and the first steps for each.",
+  "body": "A customer asks for your SOC 2 report. Your insurer asks about HIPAA. Your card processor sends a PCI questionnaire. They sound similar, but they apply for different reasons.\n\n## HIPAA: if you handle patient health information\n\nHIPAA applies to healthcare providers and the businesses that handle patient data on their behalf. It requires a written risk assessment, access controls, staff training and agreements with vendors who touch that data. The risk assessment is the usual starting point, and it is required, not optional.\n\n## PCI DSS: if you take card payments\n\nAny business that takes card payments has PCI obligations. For most small businesses, the work is keeping payment devices on their own network, using a processor that keeps card numbers off your systems, and completing the yearly questionnaire honestly.\n\n## SOC 2: if your customers ask for it\n\nSOC 2 is not a law. It's a report from an independent auditor that shows your controls work, and larger customers often ask for it before they sign. Most companies start with a Type 1 report, which checks controls at a point in time, then move to Type 2, which checks them over several months.\n\n## Where to start, whichever applies\n\n- Write down what sensitive data you hold and where it lives.\n- Find the gaps against the framework with a short assessment.\n- Fix the biggest risks first, not the easiest paperwork.\n- Keep evidence as you go: screenshots, logs and signed policies.\n\nCompliance is far less painful when the evidence is collected as part of normal work, rather than in a rush the week before an audit.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "moving-off-an-old-office-server",
+  "category": "Cloud",
+  "date": "2026-10-23",
+  "cover": "/media/stock/photo-1784652852605-6945598f2af3.webp",
+  "title": "Moving off an old office server: a weekend plan that works",
+  "excerpt": "The server in the cupboard is ageing and nobody wants to touch it. Here is how a move to the cloud usually goes, step by step.",
+  "body": "Many offices still have a server in a cupboard holding shared files, email or an old application. It works, mostly, but it's out of warranty and nobody is quite sure what's on it. Moving off it is less dramatic than it sounds.\n\n## Step 1: find out what the server actually does\n\nBefore moving anything, list every job the server does: shared drives, user logins, printing, backups, an accounting database, a scanner that saves files to it. The surprises are always in this list, so it's worth being thorough.\n\n## Step 2: decide where each piece goes\n\nFiles usually move to SharePoint and OneDrive. Logins move to Microsoft Entra ID. Some line-of-business applications have a cloud version; others need a small cloud server. Not everything has to move in one go.\n\n## Step 3: tidy before you move\n\nOld folders, duplicate copies and files nobody has opened in five years don't need to come along. A clean-up before the move makes the new setup easier to use and cheaper to store.\n\n## Step 4: move over a weekend\n\nFiles are copied in advance and synced again on the final evening. Over the weekend, laptops are pointed at the new locations and everything is tested. On Monday, people log in and their files are where they expect.\n\n## Step 5: be there on Monday morning\n\nSomeone should be on hand for questions on the first day, in person or on the phone. Most issues are small, like a mapped drive or a shortcut, and are fixed in minutes if someone is ready.\n\n## What it should cost\n\nA move like this should have a fixed price agreed before you start, based on what's on the server. If a provider can't give you one, they haven't looked closely enough yet.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "why-your-cloud-bill-keeps-growing",
+  "category": "Cloud",
+  "date": "2026-10-16",
+  "cover": "/media/stock/photo-1695668548342-c0c1ad479aee.webp",
+  "title": "Why your AWS or Azure bill keeps growing, and how to bring it down",
+  "excerpt": "Cloud bills creep up quietly. These are the usual reasons, and the reviews that bring them back under control.",
+  "body": "Cloud platforms make it easy to start something and easy to forget about it. That's why so many AWS and Azure bills grow a little every month without anyone deciding they should.\n\n## Servers that are bigger than they need to be\n\nServers are often sized for a busy day that never came. Looking at actual usage over a month usually shows several that can be made smaller, with no difference anyone notices.\n\n## Things nobody turned off\n\nTest servers, old snapshots, unattached storage and forgotten databases keep costing money after the project ends. A monthly review of what's running and who owns it catches most of this.\n\n## Paying full price for steady workloads\n\nIf a server runs all day, every day, reserved instances or savings plans cost much less than paying by the hour. The catch is committing for a year or more, so it only makes sense for workloads you're sure about.\n\n## Data moving where it doesn't need to\n\nMoving data out of a cloud platform, or between regions, is charged separately and is easy to overlook. Keeping related services in the same region avoids most of it.\n\n## A simple monthly review\n\n- Tag every resource with an owner and a project.\n- Look at the ten most expensive items and ask whether each is still needed.\n- Check servers that average under 20% of their capacity.\n- Set a budget alert so surprises show up in days, not on the invoice.\n\nNone of this needs a big project. An hour a month, done consistently, keeps the bill tied to what the business actually uses.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "build-or-buy-custom-software",
+  "category": "Software",
+  "date": "2026-10-09",
+  "cover": "/media/stock/photo-1557804506-669a67965ba0.webp",
+  "title": "Build or buy? How to decide before you spend on custom software",
+  "excerpt": "Custom software can be the best investment a business makes, or an expensive detour. A few questions make the decision clearer.",
+  "body": "When a process is stuck in spreadsheets and email, it's tempting to build something. Sometimes that's right. Often, an existing product does 90% of the job for a fraction of the cost. These questions help decide.\n\n## Is this how you compete?\n\nIf the process is what makes your business different, like how you quote or schedule or serve clients, custom software can be worth it. If it's the same for every business, like payroll or accounting, buy a product.\n\n## Does a product already do most of it?\n\nSpend a week trialling the two or three best-known products before writing any code. Write down exactly what they can't do. If the list is short, adapting your process to the product is usually cheaper than building.\n\n## Who will look after it?\n\nSoftware needs updates, security fixes and small changes for as long as you use it. Budget for that from the start; roughly 15 to 20% of the build cost each year is a common rule of thumb.\n\n## Can it start small?\n\nThe best custom projects start with the smallest useful version: one workflow, a few users, in front of real people within weeks. Everything after that is shaped by how they actually use it.\n\n## Questions to ask a developer\n\n- Will we own the code and the data?\n- Can we see working software every two weeks?\n- What does it cost to change something after launch?\n- How is it backed up and kept secure?\n\nIf you build, agree a fixed scope and price for the first version. It keeps everyone honest about what matters most.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "erp-implementation-before-you-sign",
+  "category": "Software",
+  "date": "2026-10-02",
+  "cover": "/media/stock/photo-1758518731706-be5d5230e5a5.webp",
+  "title": "ERP implementation: what to sort out before you sign",
+  "excerpt": "Most ERP projects that go wrong were in trouble before they started. These are the decisions to make first.",
+  "body": "An ERP system brings finance, stock, orders and reporting into one place. When it works, it removes a huge amount of manual work. When it goes wrong, it's usually for reasons that were visible before anyone signed a contract.\n\n## Agree what problem you're solving\n\n\"We need an ERP\" isn't a goal. \"We want to stop keying orders twice\" or \"we need stock levels we can trust\" is. Write down three to five outcomes, and use them to judge every decision.\n\n## Map how work actually happens today\n\nNot how it's supposed to happen, how it actually does. The workarounds, the spreadsheets and the person who fixes things at month-end all need to be understood before they can be replaced.\n\n## Clean the data first\n\nCustomer lists, product codes and supplier records carry years of duplicates and mistakes. Moving bad data into a new system gives you a more expensive version of the same problem.\n\n## Name an owner inside the business\n\nThe implementation partner can configure the system, but someone in your business needs to make decisions quickly and own the result. Without that person, projects stall.\n\n## Plan training and the first month\n\n- Train people on their own tasks, with your own data.\n- Run old and new side by side for at least one month-end if you can.\n- Keep a short list of known issues and fix them weekly.\n\nChoosing the software is the easy part. Preparing the business for it is what decides whether the project succeeds.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "what-a-12-month-it-roadmap-includes",
+  "category": "Strategy",
+  "date": "2026-09-25",
+  "cover": "/media/stock/photo-1758691736407-02406d18df6c.webp",
+  "title": "What a 12-month IT roadmap should include",
+  "excerpt": "A useful IT roadmap fits on a page or two and answers simple questions. Here is what to put in it.",
+  "body": "An IT roadmap doesn't need to be a long document. The useful ones answer a few plain questions: what are we doing, when, what will it cost, and why does it matter to the business?\n\n## Start with the business, not the technology\n\nWhat's changing in the next year? New hires, a new office, a new service, an audit, a big client. Each of these has IT consequences, and the roadmap should start there.\n\n## List what needs replacing\n\nLaptops past their fourth year, servers out of warranty, software reaching end of support. Putting dates against these avoids the surprise of everything failing in the same quarter.\n\n## Rank the risks\n\nSome gaps are urgent, like no tested backups or no two-step sign-in. Others can wait. Put the biggest risks in the first quarter, even if they're less exciting than new projects.\n\n## Put a cost against each item\n\nA roadmap without numbers is a wish list. Rough costs, split into one-off and monthly, let the business decide what to do now and what to defer.\n\n## Keep it to a page per quarter\n\n- What we'll do this quarter\n- What it costs\n- Who owns it\n- What the business gets from it\n\n## Review it every quarter\n\nPlans change. A short review every three months keeps the roadmap honest and stops it becoming a document nobody opens after the first meeting.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "choosing-business-software",
+  "category": "Strategy",
+  "date": "2026-09-18",
+  "cover": "/media/stock/photo-1758518731462-d091b0b4ed0d.webp",
+  "title": "How to choose business software without regretting it a year later",
+  "excerpt": "Most software regrets come from choosing on a demo. A simple process makes it far more likely you will still be happy in a year.",
+  "body": "Software demos are designed to impress. They show the best features with perfect data. The questions that decide whether you'll be happy a year later usually aren't asked until after you've signed.\n\n## Write down what you need before any demo\n\nList the five to ten things the software must do, in your own words. Bring the list to every demo and ask the vendor to show each one, with your examples rather than theirs.\n\n## Talk to the people who'll use it\n\nThe people doing the work every day know the edge cases. Include one or two of them in the shortlist demos, and listen when they hesitate.\n\n## Check how it connects to everything else\n\nAsk how it works with email, accounting, your CRM and anything else you rely on. \"We have an API\" isn't an answer; ask what's already built and who maintains it.\n\n## Ask about the exit before you enter\n\n- Can we export all our data, in a usable format?\n- What happens to our data if we cancel?\n- How much notice is needed to leave?\n\n## Look at the total cost\n\nLicences are only part of it. Add setup, training, integrations and the time your team will spend changing how they work. A cheaper product that needs more workarounds can easily cost more.\n\nAn independent view helps here. A consultant who doesn't sell the software can ask the uncomfortable questions for you.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "why-it-projects-run-late",
+  "category": "Strategy",
+  "date": "2026-09-11",
+  "cover": "/media/stock/photo-1573164574572-cb89e39749b4.webp",
+  "title": "Why IT projects run late, and the simple habits that keep them on track",
+  "excerpt": "Office moves, migrations and rollouts slip for the same few reasons. A handful of habits keeps most of them on schedule.",
+  "body": "Office moves, system migrations and new software rollouts have one thing in common: they almost always take longer than planned. The reasons are rarely technical.\n\n## Nobody owns the whole thing\n\nProjects often involve an internet provider, a software vendor, a building manager and your own staff. When each looks after their own part, the gaps between them are where delays happen. One named person needs to own the whole plan.\n\n## Lead times are underestimated\n\nNew internet lines can take weeks to install. Hardware can be back-ordered. Vendors have their own queues. Ask for lead times on day one and plan backwards from them.\n\n## Decisions wait for meetings\n\nSmall decisions that sit for a week, waiting for the next meeting, add up quickly. Agree who can make which decisions, and how fast.\n\n## Scope grows quietly\n\n\"While we're at it\" is how a two-week project becomes a two-month one. Keep a list of new ideas, and decide at the end which become the next project.\n\n## Habits that help\n\n- A short written plan with dates and owners\n- A weekly update in plain language, even when nothing has changed\n- A list of risks, reviewed every week\n- A clear definition of \"done\" agreed at the start\n\nNone of this is complicated. It just needs someone whose job it is to do it every week until the project is finished.",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "case-study-healthcare-practice-stabilised",
+  "date": "2026-11-29",
+  "cover": "/media/stock/photo-1758691462863-9e1b8a863140.webp",
+  "title": "A regional healthcare practice: from recurring outages to a stable, secure setup in 30 days",
+  "excerpt": "Sample case study. 85 staff across four clinics, unreliable Wi-Fi, untested backups and one contractor holding every admin password.",
+  "body": "## At a glance\n\n- Industry: healthcare, four clinic sites\n- Team size: 85 staff\n- Services: network configuration and monitoring, cybersecurity, help desk support, IT compliance consulting\n- Timeline: 30 days to stable, then ongoing support\n\n## The situation\n\nThe practice had grown from one clinic to four in five years. Its IT had grown the same way: a different setup at each site, Wi-Fi that dropped during appointments, and backups that nobody had tested. One external contractor held every admin password, and when he became hard to reach, nobody could make changes.\n\n## What we did\n\nWe started with a two-week assessment, visiting each site and documenting every device, account and connection. The first priority was recovering admin access and moving every password into a vault the practice owns.\n\nWe then agreed a fixed-price plan. The networks at the two worst sites were replaced, with separate networks for staff, patients and medical devices. Backups were moved to a daily schedule with a restore test every month. Two-step sign-in was turned on for every account, and the HIPAA risk assessment was brought up to date.\n\n## The result\n\n- Admin access recovered and stored in a vault the practice owns\n- Daily backups with a monthly restore test\n- Two-step sign-in enforced for all staff\n- One accountable partner for IT and vendors\n\nThe practice manager now has one number to call, and a written record of how everything is set up.",
+  "category": "Case studies",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "case-study-accounting-firm-microsoft-365",
+  "date": "2026-10-26",
+  "cover": "/media/stock/photo-1758518731462-d091b0b4ed0d.webp",
+  "title": "A 40-person accounting firm moves to Microsoft 365 before tax season",
+  "excerpt": "Sample case study. An ageing file server, shared passwords and a hard deadline: everything had to work before the busiest months of the year.",
+  "body": "## At a glance\n\n- Industry: accounting and advisory\n- Team size: 40 staff, one office plus remote work\n- Services: cloud migration, Microsoft 365 support, cybersecurity\n- Timeline: six weeks, finished a month before tax season\n\n## The situation\n\nThe firm kept client files on a server in the office, reached from home through a slow remote connection. Several staff shared logins to tax software, and the server was out of warranty. The partners wanted everything settled before the busiest part of the year.\n\n## What we did\n\nWe mapped every shared folder and who used it, then agreed a new structure in SharePoint organised by client and year. Old files were archived rather than moved, so the new setup started clean.\n\nThe move happened over one weekend. On Monday, staff opened their files from Teams and SharePoint, from the office or from home. Shared logins were replaced with individual accounts and two-step sign-in, and permissions were set so each team only saw the clients they worked on.\n\n## The result\n\n- File server retired, with files available anywhere\n- Individual accounts and two-step sign-in for every person\n- Client folders with clear permissions and a retention policy\n- Staff trained in short sessions before the switch\n\nTax season ran on the new setup without any IT emergencies.",
+  "category": "Case studies",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "case-study-retailer-store-networks",
+  "date": "2026-09-28",
+  "cover": "/media/stock/photo-1771033834141-023d630b3965.webp",
+  "title": "A three-store retailer separates payment Wi-Fi and gets PCI-ready",
+  "excerpt": "Sample case study. Card readers, guest Wi-Fi and staff tablets all shared one network in each store, and the card processor had started asking questions.",
+  "body": "## At a glance\n\n- Industry: retail, three stores and an online shop\n- Team size: 30 staff\n- Services: network configuration and monitoring, IT compliance consulting, help desk support\n- Timeline: three stores upgraded over five weeks, out of hours\n\n## The situation\n\nIn each store, the card readers, the guest Wi-Fi and the staff tablets were all on the same network. On busy Saturdays the tills slowed down, and the yearly PCI questionnaire from the card processor had become hard to answer honestly.\n\n## What we did\n\nWe surveyed each store and designed one standard layout: a separate network for payment devices, one for staff and one for guests, with the guest network limited so it couldn't slow down the tills. New access points were installed out of hours, one store at a time, so trading was never interrupted.\n\nMonitoring was set up for every store, with alerts if a card reader or connection drops. We then worked through the PCI questionnaire with the owner, fixed the remaining gaps and kept the evidence on file.\n\n## The result\n\n- Payment devices on their own network in every store\n- Guest Wi-Fi that can't affect the tills\n- 24/7 monitoring with alerts for each store\n- PCI questionnaire completed with evidence ready for next year\n\nBusy Saturdays now run on the same network as quiet Tuesdays, and the owner gets an alert before staff notice a problem.",
+  "category": "Case studies",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "case-study-startup-cloud-costs-soc-2",
+  "date": "2026-08-31",
+  "cover": "/media/stock/photo-1758873269811-4e62e346b4b7.webp",
+  "title": "A software startup brings its AWS bill under control and gets ready for SOC 2",
+  "excerpt": "Sample case study. A fast-growing team, a cloud bill rising every month, and a large customer asking for a SOC 2 report.",
+  "body": "## At a glance\n\n- Industry: software startup\n- Team size: 25, fully remote\n- Services: AWS, Azure and GCP services, cybersecurity, IT compliance consulting\n- Timeline: cost review in two weeks, SOC 2 readiness over four months\n\n## The situation\n\nThe startup had built quickly on AWS. Test environments were left running, servers were sized for a launch-day spike that never came, and the bill grew every month. At the same time, a large prospective customer asked for a SOC 2 report before signing.\n\n## What we did\n\nWe started with a cost review: tagging every resource with an owner, shutting down forgotten test environments and resizing servers to match actual use. Steady workloads moved to savings plans, and budget alerts were set so surprises show up within days.\n\nFor SOC 2, we ran a gap assessment and fixed the biggest issues first: two-step sign-in everywhere, laptop encryption, access reviews and written policies in plain language. Evidence was collected as part of normal work, so the audit didn't turn into a scramble.\n\n## The result\n\n- Every cloud resource tagged with an owner\n- Forgotten environments removed and servers resized\n- Budget alerts in place for the whole account\n- Ready for a SOC 2 Type 1 audit, with evidence on file\n\nThe founders now review cloud costs in a short monthly meeting, and the customer contract went ahead.",
+  "category": "Case studies",
+  "status": "published",
+  "featured": false
+ },
+ {
+  "slug": "case-study-distributor-erp",
+  "date": "2026-07-27",
+  "cover": "/media/stock/photo-1557804506-669a67965ba0.webp",
+  "title": "A wholesale distributor replaces spreadsheets with an ERP in 16 weeks",
+  "excerpt": "Sample case study. Orders keyed twice, stock levels nobody trusted and a month-end that took a week.",
+  "body": "## At a glance\n\n- Industry: wholesale distribution\n- Team size: 60 staff, one warehouse\n- Services: software services (ERP implementation), IT project management, technology consulting\n- Timeline: 16 weeks from selection to go-live\n\n## The situation\n\nOrders arrived by email and were keyed into the accounting system, then again into a stock spreadsheet. Stock levels were rarely right, and month-end took the finance team most of a week.\n\n## What we did\n\nWe started by mapping how orders, stock and invoicing actually worked, including every workaround. With three clear goals agreed (one entry per order, stock levels people trust, and a faster month-end), we helped the business compare two ERP products and choose one.\n\nCustomer and product data was cleaned before anything moved. Staff were trained on their own tasks using their own data, and the old and new systems ran side by side for one month-end. One project manager owned the plan, the vendors and a weekly written update.\n\n## The result\n\n- Orders entered once, then flowing through to stock and invoicing\n- Stock levels checked against the warehouse every week\n- Month-end reporting from the ERP instead of spreadsheets\n- A short list of improvements for the next phase\n\nThe finance team now closes the month in days rather than a week, and the warehouse trusts the numbers on screen.",
+  "category": "Case studies",
+  "status": "published",
+  "featured": false
+ }
+]

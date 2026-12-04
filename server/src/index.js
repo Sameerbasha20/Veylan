@@ -179,6 +179,7 @@ async function validateArticle(body = {}, id = 0) {
     date: str(body.date, 10),
     featured: body.featured === true,
     status: str(body.status, 20) || 'draft',
+    cover: str(body.cover, 500),
   };
   if (!a.title) errors.title = 'Add a title.';
   if (!SLUG_RE.test(a.slug)) errors.slug = 'Use lowercase letters, numbers and hyphens only.';
@@ -188,6 +189,7 @@ async function validateArticle(body = {}, id = 0) {
   if (!a.body) errors.body = 'The article needs some text.';
   if (!DATE_RE.test(a.date) || Number.isNaN(Date.parse(a.date))) errors.date = 'Choose a valid date.';
   if (!ARTICLE_STATUSES.includes(a.status)) errors.status = 'Choose draft or published.';
+  if (a.cover && !/^(https:\/\/|\/)[^\s"'<>]+$/.test(a.cover)) errors.cover = 'Use an image address starting with https:// or /, or leave it empty.';
   return { a, errors };
 }
 

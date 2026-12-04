@@ -644,3 +644,15 @@ img[src$='.webp'].is-loaded, img[src$='.jpg'].is-loaded { animation: none; backg
   .sp-list a { padding: 13px 0; }
   .sp-list a span { font-size: 16px; }
 }
+
+/* Insights: show more, and topic filters that scroll sideways on phones */
+.insights-more { margin-top: 36px; display: flex; justify-content: center; }
+.insights-more span { color: var(--muted); font-weight: 500; }
+@media (max-width: 720px) {
+  .insights-toolbar .faq-tabs {
+    flex-wrap: nowrap !important; overflow-x: auto; max-width: 100%; border-radius: 999px !important;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .insights-toolbar .faq-tabs::-webkit-scrollbar { display: none; }
+  .insights-toolbar .faq-tab { flex: none; white-space: nowrap; }
+}

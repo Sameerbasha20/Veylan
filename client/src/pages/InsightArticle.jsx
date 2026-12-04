@@ -5,7 +5,8 @@ import { useSeo } from '../hooks/useSeo.js';
 import { fetchArticle, fetchArticles } from '../content/insights.js';
 import { ArticleSkeleton } from '../components/Skeleton.jsx';
 import ArticleBody from '../components/ArticleBody.jsx';
-import { categoryCovers } from '../content/site.js';
+import { articleCover } from '../content/site.js';
+import SampleTag from '../components/SampleTag.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Icon from '../components/Icon.jsx';
 import NotFound from './NotFound.jsx';
@@ -42,6 +43,7 @@ export default function InsightArticle() {
           <motion.div className="rx-top" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
             <Link to="/insights" className="rx-back"><Icon name="arrow" size={15} className="flip-x" /> All insights</Link>
             <span className="rx-cat">{a.category}</span>
+            {a.category === 'Case studies' && <SampleTag />}
           </motion.div>
           <SplitHeading as="h1" className="rx-title" text={a.title} delay={0.1} />
           <motion.p className="rx-meta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>
@@ -50,7 +52,7 @@ export default function InsightArticle() {
           </motion.p>
         </div>
         <motion.div className="container rx-cover" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.25, ease }}>
-          <img src={categoryCovers[a.category] || categoryCovers['Managed IT']} alt="" />
+          <img src={articleCover(a)} alt="" />
         </motion.div>
       </header>
 

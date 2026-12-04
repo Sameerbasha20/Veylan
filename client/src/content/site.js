@@ -814,7 +814,12 @@ export const categoryCovers = {
   Cloud: unsplash('photo-1784652852605-6945598f2af3', 1200), // fImCPTZ026U
   'Managed IT': unsplash('photo-1758873268745-dd2cf0d677b5', 1200), // UikYLDQj9_I
   Strategy: unsplash('photo-1758691736407-02406d18df6c', 1200), // 6CfjB_bQ_FY
+  Software: unsplash('photo-1557804506-669a67965ba0', 1200), // wD1LRb9OeEo
+  'Case studies': unsplash('photo-1695668548342-c0c1ad479aee', 1400), // 2JJ3wBHu4_0
 };
+
+/** Cover photo for an article: its own cover if the admin set one, otherwise its topic's photo. */
+export const articleCover = (a) => (a && a.cover) || categoryCovers[a?.category] || categoryCovers['Managed IT'];
 
 // Photo for any service; services without their own photo borrow the closest match.
 export function servicePhoto(slug) {

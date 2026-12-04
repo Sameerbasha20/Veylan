@@ -74,7 +74,7 @@ export default function CaseStudyModal({ open, onClose }) {
               </ul>
               <div className="csm-actions">
                 <Link to="/contact" className="btn btn-primary" onClick={onClose}>Talk about a similar project <Icon name="arrow" size={16} /></Link>
-                <button type="button" className="btn btn-ghost" onClick={onClose}>Close</button>
+                <Link to="/insights?topic=Case%20studies" className="btn btn-ghost" onClick={onClose}>More case studies</Link>
               </div>
             </div>
           </motion.div>

@@ -40,13 +40,60 @@ async function run(sql, args = []) {
 // ---------- schema and first-run setup ----------
 
 export const STATUSES = ['new', 'contacted', 'call_booked', 'won', 'not_a_fit'];
-export const ARTICLE_CATEGORIES = ['Security', 'Cloud', 'Managed IT', 'Strategy'];
+export const ARTICLE_CATEGORIES = ['Managed IT', 'Security', 'Cloud', 'Software', 'Strategy', 'Case studies'];
 export const ARTICLE_STATUSES = ['draft', 'published'];
 
 /** Estimated reading time: about 200 words a minute, at least 1. */
 export function readingMinutes(text) {
   const words = String(text).trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 200));
+}
+
+const insertArticleSql =
+  'INSERT INTO articles (slug, title, category, excerpt, body, date, minutes, featured, status, cover) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+const articleArgs = (a) => [a.slug, a.title, a.category, a.excerpt, a.body, a.date, readingMinutes(a.body), a.featured ? 1 : 0, a.status, a.cover || ''];
+
+/**
+ * Starter content. Each seed file is loaded once: its name is recorded in seed_log, so articles
+ * deleted or edited in the admin are never brought back. Slugs that already exist are skipped.
+ */
+const SEED_FILES = ['seed-insights.json', 'seed-insights-services.json'];
+async function seedArticles() {
+  await run('CREATE TABLE IF NOT EXISTS seed_log (name TEXT PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT (' + NOW + '))');
+  const { n } = await one('SELECT COUNT(*) AS n FROM articles');
+  const done = new Set((await all('SELECT name FROM seed_log')).map((r) => r.name));
+  // A database that already had articles before seed_log existed has had the first file.
+  if (Number(n) > 0 && !done.size) {
+    await run('INSERT OR IGNORE INTO seed_log (name) VALUES (?)', [SEED_FILES[0]]);
+    done.add(SEED_FILES[0]);
+  }
+  for (const name of SEED_FILES) {
+    if (done.has(name)) continue;
+    const seed = JSON.parse(readFileSync(resolve(here, name), 'utf8'));
+    const existing = new Set((await all('SELECT slug FROM articles')).map((r) => r.slug));
+    const fresh = seed.filter((a) => !existing.has(a.slug));
+    const stmts = fresh.map((a) => ({ sql: insertArticleSql, args: articleArgs(a) }));
+    stmts.push({ sql: 'INSERT INTO seed_log (name) VALUES (?)', args: [name] });
+    await db.batch(stmts, 'write');
+    console.log(`[db] Loaded ${fresh.length} articles from ${name}.`);
+  }
+  // One-time: give the first starter articles their own cover photos (only where none is set).
+  if (!done.has('covers-v1')) {
+    const covers = {
+      'signs-you-have-outgrown-your-it': 'photo-1758873269811-4e62e346b4b7',
+      'fake-invoice-emails': 'photo-1757466762489-52fea38071ad',
+      'microsoft-365-backup': 'photo-1784652852605-6945598f2af3',
+      'switching-it-providers': 'photo-1573164574572-cb89e39749b4',
+      'one-page-it-budget': 'photo-1758691736407-02406d18df6c',
+      'cyber-insurance-questionnaire': 'photo-1758518731462-d091b0b4ed0d',
+    };
+    const stmts = Object.entries(covers).map(([slug, id]) => ({
+      sql: "UPDATE articles SET cover = ? WHERE slug = ? AND cover = ''",
+      args: [`/media/stock/${id}.webp`, slug],
+    }));
+    stmts.push({ sql: 'INSERT INTO seed_log (name) VALUES (?)', args: ['covers-v1'] });
+    await db.batch(stmts, 'write');
+  }
 }
 
 /** Creates tables if needed and loads the starter articles on an empty database. Call once at startup. */
@@ -87,18 +134,11 @@ export async function initDb() {
     CREATE INDEX IF NOT EXISTS idx_articles_status_date ON articles(status, date);
   `);
 
-  const { n } = await one('SELECT COUNT(*) AS n FROM articles');
-  if (Number(n) === 0) {
-    const seed = JSON.parse(readFileSync(resolve(here, 'seed-insights.json'), 'utf8'));
-    await db.batch(
-      seed.map((a) => ({
-        sql: 'INSERT INTO articles (slug, title, category, excerpt, body, date, minutes, featured, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        args: [a.slug, a.title, a.category, a.excerpt, a.body, a.date, readingMinutes(a.body), a.featured ? 1 : 0, a.status],
-      })),
-      'write',
-    );
-    console.log(`[db] Seeded ${seed.length} starter articles.`);
-  }
+  // Older databases: add the optional cover image column.
+  const cols = await all('PRAGMA table_info(articles)');
+  if (!cols.some((c) => c.name === 'cover')) await run("ALTER TABLE articles ADD COLUMN cover TEXT NOT NULL DEFAULT ''");
+
+  await seedArticles();
   await initPartners();
   console.log(`[db] Connected to ${usingTurso ? 'Turso' : 'local SQLite file'}.`);
 }
@@ -163,8 +203,8 @@ const articleRow = (r) => (r ? { ...r, featured: Boolean(r.featured) } : r);
 
 export async function listArticles({ publishedOnly = false } = {}) {
   const sql = publishedOnly
-    ? "SELECT id, slug, title, category, excerpt, date, minutes, featured, status FROM articles WHERE status = 'published' ORDER BY date DESC, id DESC"
-    : 'SELECT id, slug, title, category, excerpt, date, minutes, featured, status, updated_at FROM articles ORDER BY date DESC, id DESC';
+    ? "SELECT id, slug, title, category, excerpt, date, minutes, featured, status, cover FROM articles WHERE status = 'published' ORDER BY date DESC, id DESC"
+    : 'SELECT id, slug, title, category, excerpt, date, minutes, featured, status, cover, updated_at FROM articles ORDER BY date DESC, id DESC';
   return (await all(sql)).map(articleRow);
 }
 
@@ -186,10 +226,7 @@ async function clearOtherFeatured(id) {
 }
 
 export async function createArticle(a) {
-  const { lastId } = await run(
-    'INSERT INTO articles (slug, title, category, excerpt, body, date, minutes, featured, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-    [a.slug, a.title, a.category, a.excerpt, a.body, a.date, readingMinutes(a.body), a.featured ? 1 : 0, a.status],
-  );
+  const { lastId } = await run(insertArticleSql, articleArgs(a));
   if (a.featured && a.status === 'published') await clearOtherFeatured(lastId);
   return getArticle(lastId);
 }
@@ -198,8 +235,8 @@ export async function updateArticle(id, a) {
   if (!(await getArticle(id))) return null;
   await run(
     `UPDATE articles SET slug = ?, title = ?, category = ?, excerpt = ?, body = ?, date = ?, minutes = ?, featured = ?, status = ?,
-     updated_at = ${NOW} WHERE id = ?`,
-    [a.slug, a.title, a.category, a.excerpt, a.body, a.date, readingMinutes(a.body), a.featured ? 1 : 0, a.status, id],
+     cover = ?, updated_at = ${NOW} WHERE id = ?`,
+    [...articleArgs(a), id],
   );
   if (a.featured && a.status === 'published') await clearOtherFeatured(id);
   return getArticle(id);

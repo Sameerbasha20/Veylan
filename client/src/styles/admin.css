@@ -189,3 +189,11 @@
 .logo-inputs .or { font-size: 13px; color: var(--muted); font-weight: 500; }
 .a-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 640px) { .a-row2, .logo-preview-row { grid-template-columns: 1fr; } .logo-inputs { flex-wrap: wrap; } }
+
+/* Cover photo picker */
+.cover-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin: 8px 0 10px; }
+.cover-pick { position: relative; aspect-ratio: 4 / 3; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: clip; background: #f1f3f6; cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; color: var(--slate, #4a5263); }
+.cover-pick img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-pick.on { border-color: #2b5797; box-shadow: 0 0 0 3px rgba(43, 87, 151, 0.2); }
+.cover-pick:hover { border-color: rgba(43, 87, 151, 0.5); }
+.preview-cover { display: block; width: 100%; height: 180px; object-fit: cover; }

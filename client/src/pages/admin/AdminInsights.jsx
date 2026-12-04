@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import Icon from '../../components/Icon.jsx';
 import ArticleBody from '../../components/ArticleBody.jsx';
 import { api } from './adminApi.js';
+import { coverChoices } from '../../content/insights.js';
+import { articleCover } from '../../content/site.js';
 
 const ease = [0.22, 1, 0.36, 1];
 const today = () => new Date().toISOString().slice(0, 10);
@@ -10,7 +12,7 @@ const slugify = (t) => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]
 const readMinutes = (t) => Math.max(1, Math.ceil(String(t).trim().split(/\s+/).filter(Boolean).length / 200));
 const fmt = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
-const blank = { title: '', slug: '', category: '', date: today(), status: 'draft', featured: false, excerpt: '', body: '' };
+const blank = { title: '', slug: '', category: '', date: today(), status: 'draft', featured: false, excerpt: '', body: '', cover: '' };
 
 export default function AdminInsights({ onAuth }) {
   const [items, setItems] = useState(null);
@@ -137,7 +139,7 @@ function Editor({ initial, categories, onAuth, onClose }) {
   const [view, setView] = useState('write'); // small screens: write | preview
   const bodyRef = useRef(null);
 
-  const fields = ['title', 'slug', 'category', 'date', 'status', 'featured', 'excerpt', 'body'];
+  const fields = ['title', 'slug', 'category', 'date', 'status', 'featured', 'excerpt', 'body', 'cover'];
   const dirty = fields.some((k) => form[k] !== saved[k]);
   const isNew = !form.id;
 
@@ -284,6 +286,20 @@ function Editor({ initial, categories, onAuth, onClose }) {
             <span>Feature this article at the top of the Insights page <small>(replaces the current featured article)</small></span>
           </label>
 
+          <div className="a-field">
+            <span className="body-label">Cover photo <small>Optional. Without one, the topic's photo is used.</small></span>
+            <div className="cover-picks">
+              <button type="button" className={`cover-pick none ${!form.cover ? 'on' : ''}`} onClick={() => setForm((f) => ({ ...f, cover: '' }))}>Topic photo</button>
+              {coverChoices.map((src) => (
+                <button type="button" key={src} className={`cover-pick ${form.cover === src ? 'on' : ''}`} onClick={() => setForm((f) => ({ ...f, cover: src }))} aria-label="Use this photo">
+                  <img src={src} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+            <input value={form.cover || ''} onChange={set('cover')} placeholder="Or paste an image address, e.g. https://..." />
+            {err('cover')}
+          </div>
+
           <label className="a-field">
             Summary <small className="counter">{form.excerpt.length}/320</small>
             <textarea rows={3} maxLength={320} value={form.excerpt} onChange={set('excerpt')} placeholder="One or two sentences shown on the article card and at the top of the article." />
@@ -320,6 +336,7 @@ function Editor({ initial, categories, onAuth, onClose }) {
         <aside className="editor-preview" aria-label="Preview">
           <p className="preview-label">Preview</p>
           <div className="preview-card">
+            <img className="preview-cover" src={articleCover(form)} alt="" />
             <div className="preview-hero">
               {form.category && <span className="preview-chip">{form.category}</span>}
               <h2>{form.title || 'Article title'}</h2>
