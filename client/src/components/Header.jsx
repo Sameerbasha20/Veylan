@@ -187,8 +187,8 @@ function ServicesMega() {
 function IndustriesMega() {
   return (
     <div className="nx-mega-industries">
-      {industries.map((ind) => (
-        <Link key={ind.title} to="/industries" className="nx-ind-card">
+      {industries.map((ind, i) => (
+        <Link key={ind.title} to={`/industries#industry-${i + 1}`} className="nx-ind-card">
           <span className="nx-ind-img"><img src={industryImages[ind.title]} alt="" loading="lazy" /></span>
           <span className="nx-ind-text">
             <strong><Icon name={ind.icon} size={16} /> {ind.title}</strong>
@@ -230,7 +230,7 @@ function MobileMenu({ onClose }) {
   const item = { hidden: { opacity: 0, y: 14 }, show: (i) => ({ opacity: 1, y: 0, transition: { delay: 0.05 * i + 0.1, duration: 0.35, ease } }) };
   const groups = {
     services: [{ to: '/services', label: 'All services' }, ...services.map((s) => ({ to: `/services/${s.slug}`, label: s.title }))],
-    industries: [{ to: '/industries', label: 'All industries' }, ...industries.map((i) => ({ to: '/industries', label: i.title }))],
+    industries: [{ to: '/industries', label: 'All industries' }, ...industries.map((ind, i) => ({ to: `/industries#industry-${i + 1}`, label: ind.title }))],
     company: companyLinks.map((c) => ({ to: c.to, label: c.title })),
   };
   return (

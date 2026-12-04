@@ -348,3 +348,17 @@ img[src$='.webp'].is-loaded, img[src$='.jpg'].is-loaded { animation: none; backg
 .partner-logo-item { padding: 0; height: 52px; }
 .partner-logo-item img { max-width: 150px; max-height: 40px; }
 @media (max-width: 900px) { .partner-strip .static-row { justify-content: center; } }
+
+/* Services page: compact group cards */
+.svc-group { padding: 64px 0; }
+.svc-group-cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; gap: 14px; }
+.svc-group-cards .art-card-top { height: 76px; border-bottom-width: 2px; }
+.svc-group-cards .art-card-icon { left: 18px; bottom: 14px; width: 40px; height: 40px; border-radius: 11px; }
+.svc-group-cards .art-card-icon svg { width: 19px; height: 19px; }
+.svc-group-cards .art-card-body { gap: 8px; padding: 18px 20px 20px; }
+.svc-group-cards .art-card-body h3 { font-size: 18px; line-height: 1.25; }
+.svc-group-cards .art-card-body p { font-size: 14.5px; line-height: 1.5; }
+.svc-group-cards .art-card-body ul { gap: 6px; }
+.svc-group-cards .art-card-body li { font-size: 13.5px; align-items: flex-start; }
+.svc-group-cards .art-card-body li svg { margin-top: 2px; }
+.svc-group-cards .card-link { font-size: 14px; }

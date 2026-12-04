@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useLenis } from 'lenis/react';
 import { useSeo } from '../hooks/useSeo.js';
 import { seo, industries, industryImages } from '../content/site.js';
 import { motion } from 'motion/react';
@@ -11,6 +13,19 @@ const ease = [0.22, 1, 0.36, 1];
 
 export default function Industries() {
   useSeo(seo.industries);
+  const { hash } = useLocation();
+  const lenis = useLenis();
+  // Arriving from a menu link such as /industries#industry-2: scroll to that industry once the page has rendered.
+  useEffect(() => {
+    if (!hash) return undefined;
+    const t = setTimeout(() => {
+      const el = document.querySelector(hash);
+      if (!el) return;
+      if (lenis) lenis.scrollTo(el, { offset: -120 });
+      else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 450);
+    return () => clearTimeout(t);
+  }, [hash, lenis]);
   return (
     <>
       <section className="ix-hero">
