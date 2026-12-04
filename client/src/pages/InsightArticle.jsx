@@ -79,7 +79,12 @@ export default function InsightArticle() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand
+        variant="note"
+        title="Found this useful?"
+        text="We can look at your own setup and tell you what to fix first."
+        label="Get in touch"
+      />
     </>
   );
 }

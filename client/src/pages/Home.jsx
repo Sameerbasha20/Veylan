@@ -263,6 +263,7 @@ export default function Home() {
       </section>
 
       <CtaBand
+        variant="photo"
         title="Let's talk about your IT."
         text="A 30-minute call, then written next steps. No obligation."
         label="Contact us"

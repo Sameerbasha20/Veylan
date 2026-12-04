@@ -96,6 +96,7 @@ export default function Services() {
       </section>
 
       <CtaBand
+        variant="steps"
         title="Not sure which one you need?"
         text="That's normal. Talk to one of our consultants and we'll recommend where to start, based on your environment and priorities."
       />

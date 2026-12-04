@@ -186,7 +186,7 @@ export default function About() {
           </div>
         </section>
       )}
-      <CtaBand />
+      <CtaBand variant="contact" title="Come and say hello." label="Send us a message" />
     </>
   );
 }

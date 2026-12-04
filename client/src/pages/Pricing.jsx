@@ -78,7 +78,12 @@ export default function Pricing() {
           <Reveal delay={0.1}><Accordion items={pricingFaq} /></Reveal>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand
+        variant="quote"
+        title="Need something that doesn't fit a plan?"
+        text="Projects, part-time cover or a mix of services. Tell us what you need and we'll send a fixed quote."
+        label="Get a custom quote"
+      />
     </>
   );
 }

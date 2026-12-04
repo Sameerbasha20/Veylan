@@ -71,7 +71,7 @@ export default function Faq() {
           )}
         </div>
       </section>
-      <CtaBand title="Still have a question?" text="There's no such thing as a silly IT question. Ask us and we'll give you a straight answer." />
+      <CtaBand variant="ask" title="Still have a question?" text="There's no such thing as a silly IT question. Ask us and we'll give you a straight answer." />
     </>
   );
 }

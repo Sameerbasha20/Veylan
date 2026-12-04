@@ -164,6 +164,8 @@ export default function Insights() {
       )}
 
       <CtaBand
+        variant="editorial"
+        label="Talk to us"
         title="Want advice for your own setup?"
         text="Articles only go so far. Our consultants can review your actual environment and recommend what to prioritize."
       />

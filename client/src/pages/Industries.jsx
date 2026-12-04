@@ -110,18 +110,12 @@ export default function Industries() {
         </section>
       ))}
 
-      <section className="section section-dark">
-        <div className="container narrow center">
-          <Reveal as="h2" className="h2">Don't see your industry?</Reveal>
-          <Reveal as="p" className="lead dark-lead" delay={0.08}>
-            We work with all kinds of businesses with 10 to 500 people. If downtime hurts, we can probably help. Book a call and we'll tell you straight whether we're a good fit.
-          </Reveal>
-          <Reveal delay={0.15}>
-            <Link to="/contact" className="btn btn-primary btn-lg">Book a call <Icon name="arrow" size={18} /></Link>
-          </Reveal>
-        </div>
-      </section>
-      <CtaBand />
+      <CtaBand
+        variant="person"
+        title="Tell me what's slowing your team down, and I'll tell you honestly whether we can help."
+        text="Don't see your industry above? We work with all kinds of businesses with 10 to 500 people. A short call is usually enough to know if we're the right fit."
+        label="Book a call"
+      />
       <CaseStudyModal open={caseOpen} onClose={closeCase} />
     </>
   );
