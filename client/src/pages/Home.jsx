@@ -74,7 +74,10 @@ export default function Home() {
   const [videoOpen, setVideoOpen] = useState(false);
   const fix = useSwipe(problems.length);
   const tst = useSwipe(testimonials.length);
+  // Which industry row is open (-1 = none) and which photo is showing (stays on the last one opened).
   const [active, setActive] = useState(0);
+  const [shown, setShown] = useState(0);
+  const toggleIndustry = (i) => { setActive((a) => (a === i ? -1 : i)); setShown(i); };
   return (
     <div className="home">
       <HeroShowcase onWatch={() => setVideoOpen(true)} />
@@ -135,7 +138,7 @@ export default function Home() {
             <ul className="hind-list">
               {industries.map((ind, i) => (
                 <li key={ind.title} className={i === active ? 'on' : ''}>
-                  <button type="button" className="hind-tab" aria-expanded={i === active} onClick={() => setActive(i)}>
+                  <button type="button" className="hind-tab" aria-expanded={i === active} onClick={() => toggleIndustry(i)}>
                     <span className="hind-num">{String(i + 1).padStart(2, '0')}</span>
                     <span className="hind-name"><Icon name={ind.icon} size={18} /> {ind.title}</span>
                     <Icon name="chevron" size={16} className="hind-chev" />
@@ -160,11 +163,11 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <Link to={`/industries#industry-${active + 1}`} className="hind-photo" aria-label={`Read about ${industries[active].title}`}>
+            <Link to={`/industries#industry-${shown + 1}`} className="hind-photo" aria-label={`Read about ${industries[shown].title}`}>
               <AnimatePresence initial={false}>
                 <motion.img
-                  key={active}
-                  src={industryImages[industries[active].title]}
+                  key={shown}
+                  src={industryImages[industries[shown].title]}
                   alt=""
                   initial={{ opacity: 0, scale: 1.04 }}
                   animate={{ opacity: 1, scale: 1 }}
