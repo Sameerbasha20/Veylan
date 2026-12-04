@@ -572,27 +572,6 @@ img[src$='.webp'].is-loaded, img[src$='.jpg'].is-loaded { animation: none; backg
   .sd-note { grid-template-columns: 1fr; padding: 26px 22px; gap: 16px; }
 }
 
-/* ---------- Services page: hero tiles ---------- */
-.sx-tiles { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.sx-tile {
-  position: relative; display: flex; flex-direction: column; overflow: clip; border-radius: 22px; background: #fff;
-  border: 1px solid var(--line); color: var(--ink); transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.3s;
-}
-.sx-tile:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
-.sx-tile-photo { position: relative; display: block; height: 230px; overflow: clip; background: var(--tint); }
-.sx-tile-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
-.sx-tile:hover .sx-tile-photo img { transform: scale(1.06); }
-.sx-tile-count { position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: 999px; background: #fff; font-size: 12.5px; font-weight: 600; color: var(--ink); }
-.sx-tile-body { display: flex; flex-direction: column; gap: 6px; padding: 20px 64px 22px 22px; }
-.sx-tile-num { font-size: 13px; font-weight: 600; color: var(--blue); }
-.sx-tile-body strong { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
-.sx-tile-body small { font-size: 13.5px; line-height: 1.5; color: var(--slate); }
-.sx-tile-go {
-  position: absolute; right: 18px; bottom: 22px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
-  background: var(--blue-tint); color: var(--blue); transform: rotate(90deg); transition: background 0.3s, color 0.3s;
-}
-.sx-tile:hover .sx-tile-go { background: var(--blue); color: #fff; }
-
 /* ---------- Services page: one photo grid per group ---------- */
 .sg { padding: 88px 0; background: #fff; scroll-margin-top: 90px; }
 .sg-mist { background: var(--mist); }
@@ -642,8 +621,6 @@ img[src$='.webp'].is-loaded, img[src$='.jpg'].is-loaded { animation: none; backg
 .sg-wide .sg-icon { position: static; margin-bottom: 4px; width: 36px; height: 36px; border-radius: 10px; }
 
 @media (max-width: 1080px) {
-  .sx-tiles { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-  .sx-tile-photo { height: 160px; }
   .sg-head { flex-direction: column; align-items: flex-start; gap: 12px; }
   .sg-bento { grid-template-columns: 1fr 1fr; }
   .sg-big, .sg-flip .sg-big { grid-column: 1 / -1; grid-row: auto; }
@@ -654,14 +631,6 @@ img[src$='.webp'].is-loaded, img[src$='.jpg'].is-loaded { animation: none; backg
   .sg-wide .sg-body { padding: 30px 20px 20px; }
 }
 @media (max-width: 720px) {
-  .sx-tiles { grid-template-columns: 1fr; margin-top: 32px; gap: 10px; }
-  .sx-tile { flex-direction: row; border-radius: 16px; }
-  .sx-tile-photo { width: 112px; height: auto; min-height: 112px; flex: none; }
-  .sx-tile-count { display: none; }
-  .sx-tile-body { padding: 14px 52px 14px 16px; gap: 3px; }
-  .sx-tile-body strong { font-size: 17px; }
-  .sx-tile-body small { font-size: 12.5px; }
-  .sx-tile-go { right: 12px; bottom: auto; top: 50%; margin-top: -16px; width: 32px; height: 32px; }
   .sg { padding: 56px 0; }
   .sg-head { margin-bottom: 24px; }
   .sg-blurb { font-size: 15.5px; }
