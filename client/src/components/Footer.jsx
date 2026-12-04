@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { company, serviceGroups, serviceBySlug } from '../content/site.js';
 import Icon from './Icon.jsx';
@@ -22,7 +23,23 @@ const supportLinks = [
   ['/contact', 'Contact'],
 ];
 
+/** A link column. On phones the heading is a button that opens and closes the list; on larger screens it's always open. */
+function Col({ id, title, label, open, onToggle, children }) {
+  return (
+    <div className={`ft-col ${open ? 'open' : ''}`}>
+      <h4 title={title}>
+        <button type="button" className="ft-col-head" aria-expanded={open} aria-controls={`ft-${id}`} onClick={onToggle}>
+          {label}<Icon name="plus" size={16} className="ft-col-icon" />
+        </button>
+      </h4>
+      <ul id={`ft-${id}`}>{children}</ul>
+    </div>
+  );
+}
+
 export default function Footer() {
+  const [openCol, setOpenCol] = useState(null);
+  const toggle = (id) => () => setOpenCol((c) => (c === id ? null : id));
   const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   return (
     <footer className="ft">
@@ -42,27 +59,20 @@ export default function Footer() {
 
           <nav className="ft-links" aria-label="Footer">
             {serviceGroups.map((g, i) => (
-              <div key={g.title} className="ft-col">
-                <h4 title={g.title}>{groupLabels[i] || g.title}</h4>
-                <ul>
-                  {g.slugs.map((slug) => (
-                    <li key={slug}><Link to={`/services/${slug}`}>{serviceBySlug[slug].title}</Link></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div className="ft-col">
-              <h4>Company</h4>
-              <ul>{companyLinks.map(([to, label]) => <li key={label}><Link to={to}>{label}</Link></li>)}</ul>
-            </div>
-            <div className="ft-col">
-              <h4>Support</h4>
-              <ul>
-                {supportLinks.map(([to, label, external]) => (
-                  <li key={label}>{external ? <a href={to}>{label}</a> : <Link to={to}>{label}</Link>}</li>
+              <Col key={g.title} id={`g${i}`} title={g.title} label={groupLabels[i] || g.title} open={openCol === `g${i}`} onToggle={toggle(`g${i}`)}>
+                {g.slugs.map((slug) => (
+                  <li key={slug}><Link to={`/services/${slug}`}>{serviceBySlug[slug].title}</Link></li>
                 ))}
-              </ul>
-            </div>
+              </Col>
+            ))}
+            <Col id="company" label="Company" open={openCol === 'company'} onToggle={toggle('company')}>
+              {companyLinks.map(([to, label]) => <li key={label}><Link to={to}>{label}</Link></li>)}
+            </Col>
+            <Col id="support" label="Support" open={openCol === 'support'} onToggle={toggle('support')}>
+              {supportLinks.map(([to, label, external]) => (
+                <li key={label}>{external ? <a href={to}>{label}</a> : <Link to={to}>{label}</Link>}</li>
+              ))}
+            </Col>
           </nav>
         </div>
 

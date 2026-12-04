@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useSeo } from '../hooks/useSeo.js';
@@ -44,6 +44,20 @@ function Head({ eyebrow, title, to, label, light }) {
 export default function Home() {
   useSeo(seo.home);
   const [videoOpen, setVideoOpen] = useState(false);
+  // Phone-only swipe row for client stories: track which card is showing for the dots.
+  const tstRef = useRef(null);
+  const [tstIndex, setTstIndex] = useState(0);
+  const onTstScroll = () => {
+    const el = tstRef.current;
+    if (!el?.firstElementChild) return;
+    const step = el.firstElementChild.getBoundingClientRect().width + 12;
+    setTstIndex(Math.min(testimonials.length - 1, Math.round(el.scrollLeft / step)));
+  };
+  const goTst = (i) => {
+    const el = tstRef.current;
+    const card = el?.children[i];
+    if (card) el.scrollTo({ left: card.offsetLeft - el.firstElementChild.offsetLeft, behavior: 'smooth' });
+  };
   return (
     <div className="home">
       <HeroShowcase onWatch={() => setVideoOpen(true)} />
@@ -168,7 +182,7 @@ export default function Home() {
       <section className="hsec hsec-mist">
         <div className="container">
           <Head eyebrow="Client stories" title="What clients say after the first month." />
-          <div className="tst-grid">
+          <div className="tst-grid" ref={tstRef} onScroll={onTstScroll}>
             {testimonials.map((t, i) => (
               <motion.figure key={t.name} className="tst-card" {...rise(i, 0.1)}>
                 <div className="tst-top"><Icon name="quote" size={22} /><SampleTag /></div>
@@ -178,6 +192,11 @@ export default function Home() {
                   <span><strong>{t.name}</strong>{t.title}, {t.company}</span>
                 </figcaption>
               </motion.figure>
+            ))}
+          </div>
+          <div className="tst-dots" role="tablist" aria-label="Client stories">
+            {testimonials.map((t, i) => (
+              <button key={t.name} type="button" role="tab" aria-selected={i === tstIndex} aria-label={`Story ${i + 1} of ${testimonials.length}`} className={i === tstIndex ? 'on' : ''} onClick={() => goTst(i)} />
             ))}
           </div>
         </div>

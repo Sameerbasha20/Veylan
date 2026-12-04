@@ -24,6 +24,8 @@
 .ft-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
 .ft-col h4 { margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
 .ft-col ul { display: flex; flex-direction: column; gap: 8px; }
+.ft-col-head { all: unset; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; cursor: default; }
+.ft-col-icon { display: none; }
 .ft-col a { font-size: 14px; line-height: 1.4; transition: color 0.2s; }
 .ft-col a:hover { color: #fff; }
 
@@ -43,7 +45,20 @@
   .ft-main { grid-template-columns: 1fr; gap: 32px; }
 }
 @media (max-width: 700px) {
-  .ft { padding-top: 44px; }
-  .ft-links { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
-  .ft-bottom { flex-direction: column-reverse; align-items: flex-start; }
+  .ft { padding-top: 40px; }
+  .ft-main { gap: 28px; padding-bottom: 24px; }
+  .ft-logo { width: 128px; }
+  .ft-contact { gap: 12px; }
+  /* Link columns become a tidy list of tap-to-open sections */
+  .ft-links { grid-template-columns: 1fr; gap: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+  .ft-col { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .ft-col h4 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  .ft-col-head { padding: 16px 0; cursor: pointer; }
+  .ft-col-head:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+  .ft-col-icon { display: block; color: var(--cyan); transition: transform 0.3s var(--ease); }
+  .ft-col.open .ft-col-icon { transform: rotate(45deg); }
+  .ft-col ul { display: none; gap: 2px; padding: 0 0 14px; }
+  .ft-col.open ul { display: flex; }
+  .ft-col a { display: block; padding: 7px 0; font-size: 15px; }
+  .ft-bottom { flex-direction: column-reverse; align-items: center; text-align: center; gap: 14px; padding: 20px 0 24px; border-top: 0; }
 }

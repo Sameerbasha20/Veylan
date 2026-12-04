@@ -268,6 +268,7 @@ h3, h4, h3[class], h4[class], .h3 { font-weight: 600 !important; letter-spacing:
 
 /* Testimonials */
 .tst-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.tst-dots { display: none; }
 .tst-card {
   margin: 0; display: flex; flex-direction: column; padding: 28px; border-radius: 20px; background: #fff; border: 1px solid var(--line);
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
@@ -313,7 +314,20 @@ h3, h4, h3[class], h4[class], .h3 { font-weight: 600 !important; letter-spacing:
   .tabs-panel { grid-template-columns: 1fr; }
   .statement { margin: 0 6px; border-radius: 20px; padding: 88px 0; }
   .quote-grid { grid-template-columns: 1fr; gap: 32px; }
-  .steps-row, .fix-grid, .tst-grid, .hcase-outcomes { grid-template-columns: 1fr; }
+  .steps-row, .fix-grid, .hcase-outcomes { grid-template-columns: 1fr; }
+  /* Client stories: swipe sideways, one card at a time with the next one peeking in */
+  .tst-grid {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin: 0 -20px; padding: 4px 20px 12px; scroll-padding: 0 20px; scrollbar-width: none;
+  }
+  .tst-grid::-webkit-scrollbar { display: none; }
+  .tst-grid > * { flex: 0 0 86%; scroll-snap-align: start; }
+  .tst-card { padding: 22px; }
+  .tst-card blockquote { font-size: 17px; margin: 14px 0 18px; }
+  .tst-card:hover { transform: none; }
+  .tst-dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+  .tst-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--line); cursor: pointer; transition: width 0.3s var(--ease), background 0.3s; }
+  .tst-dots button.on { width: 22px; background: var(--blue); }
   .fix-card { min-height: 0; }
 }
 
